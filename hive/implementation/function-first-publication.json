@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "status": "PARTIAL_AWAITING_VISUAL_ACCEPTANCE",
+  "source_commit": "63a32e28c14bfa0cb221628ed063bb8d8a8ec08f",
+  "code_commit": "312dae344f564acb4a7c0c45b474acd50c5e7905",
+  "branch": "build/prototype",
+  "branch_status": "local repository; no public git remote",
+  "campaign_id": "c5d-20261128",
+  "runtime_version": "function-first source checkpoint 63a32e2",
+  "code_published": true,
+  "function_complete": false,
+  "task_accepted": false,
+  "learning_gain_demonstrated": false,
+  "parameter_learning_gain_demonstrated": false,
+  "download": "downloads/HIVE_Function_First_Source_63a32e2.zip",
+  "download_bytes": 36136165,
+  "download_sha256": "87ced46f6496073186c19146e7b5a010a7c00522300e9bf041f12a01994da64b",
+  "package_contents": "existing export_snapshot.py public allowlist: 1329 tracked files, clean source and fixture evidence; no stores, ledgers, private campaign evaluations or signing keys; capability-laboratory assets outside the allowlist are omitted",
+  "source_snapshot_manifest": "implementation/function-first-20261129/SOURCE_SNAPSHOT_MANIFEST.json",
+  "package_scope": "source checkpoint for the bounded source workflow; not a newly accepted general runtime release",
+  "launch": "implementation/function-first-20261129/RUNTIME_RUNBOOK.md",
+  "provisional_mom_artifact": {
+    "download": "downloads/MOM_Banner_Review_sj-10b4b5a5cc5b.zip",
+    "bytes": 11362103,
+    "sha256": "915e73d7f9926381edae00a4646ac67fc38b2e9a5bd7eede92c46d4411f599ca",
+    "status": "AWAITING_CHECK / PROVISIONAL",
+    "job_id": "sj-10b4b5a5cc5b",
+    "source_revision": "80eaa4bbc7e6e5b63879d9b60452b4d6eaced2a4",
+    "ordinary_checks": "Gradle unit tests + APK build, allowed-file boundary, pristine patch application and byte-exact rollback passed",
+    "visual_acceptance": "MISSING",
+    "release_feed_modified": false
+  },
+  "verification": {
+    "focused_integration": "99 passed, 1 skipped",
+    "after_training_activation_fix": "42 passed, 1 skipped; overlaps integration checks",
+    "exported_source": "11 passed; fixture CLI status launched; no model calls",
+    "cli_e2e": "1 passed; Tester Army 0.21.1; zero model calls",
+    "historical_g2_regression": "1 passed",
+    "continuation_adjacent_checks": "46 passed",
+    "formal_evaluation": "not started: functional milestone incomplete"
+  },
+  "unmet": [
+    "device visual acceptance of first real MOM job",
+    "grounded real skill capture and fresh-process related invocation",
+    "accepted varied real training episodes and real specialist checkpoint",
+    "normal quality verdict on retained continuation variants",
+    "unattended scheduler launch receipt"
+  ],
+  "money": "$130.7223 known Claude configured list-price estimate; invoice and overseer cost unknown; $500 ceiling and $125/$50 allocations preserved; paid runtime blocked",
+  "files": {
+    "implementation/function-first-20261129/checkpoint.json": "d407c91029345a6ee3baf341c15d3c81da422dc1c175d345509a89af6fa288ef",
+    "implementation/function-first-20261129/exported-source-checks.xml": "d534a8ed7d0f353daba69e032cce16c9d12465687e1995179a5b6cad26cea16c",
+    "implementation/function-first-20261129/fixture-checkpoint.json": "e42c51a83c0ae8520e1e52d6dcf1a8e6a3cfbc8d474672237196bac96a9e8fcf",
+    "implementation/function-first-20261129/fixture-dataset.json": "3705fc551697b32c133af0c12f94245f7c8718ffe46bb46e494a2980dd74764b",
+    "implementation/function-first-20261129/fixture-training-receipt.json": "9e54ef869e64be280ed5ac2dfee7e0b44a5c01087fdd1ce2d1b7658335d8b8cb",
+    "implementation/function-first-20261129/FUNCTION_FIRST_CHECKPOINT.md": "cb568bbbae03fc3bd0360de20682fc922ae5ae2eeee124fb5763c45aace99943",
+    "implementation/function-first-20261129/overseer-integrated-checks.xml": "a91bc7c7c67bd7c45e9c711871fe74180a09cffb9f5314d2fc78ab27344a97b6",
+    "implementation/function-first-20261129/overseer-training-activation.xml": "b4e744a42e7bb6ee3371b638c42a1861ec4206f7db9985de1f762ea298cddce3",
+    "implementation/function-first-20261129/RUNTIME_RUNBOOK.md": "7eded86496f7b1277cff530436171af8e62d3b198f936816baae7f98b39676ba",
+    "implementation/function-first-20261129/SOURCE_SNAPSHOT_MANIFEST.json": "68318221ed020d9b929fe4ba9e4d26bab27888a5c0e8cf1d9f249dc74c52850f"
+  }
+}
