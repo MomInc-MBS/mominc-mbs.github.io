@@ -137,13 +137,14 @@ def main():
     # One authoritative current-status record drives every "current" pointer (home, STATUS, llms.txt, manifest).
     # It keeps three different things apart: accepted evidence, the packaged runtime, and operational readiness.
     current_status = json.loads((OUT / 'CURRENT_STATUS.json').read_text(encoding='utf-8'))
+    status_rows = [('Latest accepted evidence', current_status['latest_accepted_evidence']),
+                   ('Latest packaged runtime', current_status['latest_packaged_runtime']),
+                   ('Operational readiness', current_status['operational_readiness'])]
+    if checkpoint := current_status.get('latest_engineering_checkpoint'):
+        status_rows.append(('Latest engineering checkpoint', checkpoint))
     cs_rows = ''.join(
         f'<p><strong>{esc(label)}:</strong> <a href="{url(nodes[row["note_id"]])}">{esc(row["title"])}</a> · {esc(row["summary"])}</p>'
-        for label, row in (('Latest accepted evidence', current_status['latest_accepted_evidence']),
-                           ('Latest packaged runtime', current_status['latest_packaged_runtime']),
-                           ('Operational readiness', current_status['operational_readiness']),
-                           *((('Latest engineering checkpoint (not packaged)', current_status['latest_engineering_checkpoint']),)
-                             if 'latest_engineering_checkpoint' in current_status else ())))
+        for label, row in status_rows)
     release_block = (f'<section class="release-pointer"><h2>Current status ({esc(current_status["as_of"])})</h2>{cs_rows}'
                      f'<p><a href="{BASE}CURRENT_STATUS.json">Authoritative status record</a></p></section>') + release_block
     navigation = list(NAV)
@@ -407,7 +408,7 @@ Original package: {ORIGIN}/hive/downloads/HIVE_Framework_Research_Vault.zip
 ## Current status (read first)
 
 Authoritative record: {ORIGIN}/hive/CURRENT_STATUS.json (as of {current_status['as_of']}).
-{''.join(f'- {label}: /hive/notes/' + row['note_id'] + '/. ' + row['summary'] + chr(10) for label, row in (('Latest accepted evidence', current_status['latest_accepted_evidence']), ('Latest packaged runtime', current_status['latest_packaged_runtime']), ('Operational readiness', current_status['operational_readiness'])))}
+{''.join(f'- {label}: /hive/notes/' + row['note_id'] + '/. ' + row['summary'] + chr(10) for label, row in status_rows)}
 Older notes below keep their original claims and dates; they are history, not current status.
 
 ## Reading rules

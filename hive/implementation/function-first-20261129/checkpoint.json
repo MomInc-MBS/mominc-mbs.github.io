@@ -1,0 +1,226 @@
+{
+  "schema": "hive-function-first-checkpoint-v1",
+  "as_of": "2026-11-29",
+  "code_commit": "312dae344f564acb4a7c0c45b474acd50c5e7905",
+  "campaign_id": "c5d-20261128",
+  "policy": "A1-resource-leases v2",
+  "status": "PARTIAL_AWAITING_VISUAL_ACCEPTANCE",
+  "function_complete": false,
+  "task_accepted": false,
+  "learning_gain_demonstrated": false,
+  "parameter_learning_gain_demonstrated": false,
+  "formal_evaluation": "NOT_STARTED: functional milestone incomplete",
+  "checks": [
+    {
+      "receipt": "overseer-integrated-checks.xml",
+      "tests": 100,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "sha256": "a91bc7c7c67bd7c45e9c711871fe74180a09cffb9f5314d2fc78ab27344a97b6"
+    },
+    {
+      "receipt": "overseer-training-activation.xml",
+      "tests": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "sha256": "b4e744a42e7bb6ee3371b638c42a1861ec4206f7db9985de1f762ea298cddce3"
+    }
+  ],
+  "cli_e2e": {
+    "passed": 1,
+    "model_calls": 0,
+    "runner": "Tester Army 0.21.1"
+  },
+  "legacy_g2_exact_regression": {
+    "passed": 1
+  },
+  "discovery_adjacent_checks": {
+    "passed": 46
+  },
+  "resources": {
+    "settled": {
+      "active_s": 474.189,
+      "calls": 65,
+      "in": 189429,
+      "out": 36104
+    },
+    "reserved": {
+      "active_s": 0.0,
+      "calls": 0,
+      "in": 0,
+      "out": 0
+    },
+    "remaining": {
+      "in": 7810571,
+      "out": 963896,
+      "active_s": 425.811,
+      "tokens_calibration": 10128
+    },
+    "calibration": {
+      "active_s": 900,
+      "applies": true,
+      "consumed_against_envelope": true,
+      "granted_tokens": 0,
+      "interpretation": "calibration = <=900 active s AND <=32768 combined in+out tokens of NEW usage (after the inherited baseline), counted against this persisted record; carried campaign token ceilings stay as outer limits; it never renews",
+      "renewed": false,
+      "renews": false,
+      "total_tokens": 32768,
+      "used_only_for": "a dimension with no carried numeric ceiling"
+    },
+    "live_leases": [],
+    "unknown_leases": [],
+    "window_end": "2026-12-02T19:48:24Z"
+  },
+  "attempts": {
+    "total": 256,
+    "used": 76,
+    "remaining": 180,
+    "today": 1,
+    "per_day": [
+      {
+        "day": 0,
+        "cap": 48,
+        "used": 13,
+        "remaining": 35
+      },
+      {
+        "day": 1,
+        "cap": 64,
+        "used": 63,
+        "remaining": 1
+      },
+      {
+        "day": 2,
+        "cap": 64,
+        "used": 0,
+        "remaining": 64
+      },
+      {
+        "day": 3,
+        "cap": 48,
+        "used": 0,
+        "remaining": 48
+      },
+      {
+        "day": 4,
+        "cap": 32,
+        "used": 0,
+        "remaining": 32
+      }
+    ],
+    "intact": true
+  },
+  "spending": {
+    "label": "configured list-price estimates; not invoice settlement",
+    "prior_c5d_list_estimate_usd": 105.95,
+    "claude_lanes": [
+      {
+        "session": "d28d7daf-ad12-498f-a5ba-bcbeb705a84d",
+        "estimated_list_usd": 5.1546,
+        "usage": {
+          "claude-sonnet-5-5": {
+            "uncached_input": 182,
+            "cache_write": 336473,
+            "cached_read": 23030301,
+            "output": 150528,
+            "messages": 91
+          }
+        }
+      },
+      {
+        "session": "f635fb62-1bec-4e2b-a249-56b4b9e0c91e",
+        "estimated_list_usd": 5.629,
+        "usage": {
+          "claude-sonnet-5-5": {
+            "uncached_input": 180,
+            "cache_write": 355822,
+            "cached_read": 25649765,
+            "output": 164040,
+            "messages": 90
+          }
+        }
+      },
+      {
+        "session": "870eaa68-48fd-4c4e-ad3f-78d85890b0b6",
+        "estimated_list_usd": 7.2735,
+        "usage": {
+          "claude-sonnet-5-5": {
+            "uncached_input": 296,
+            "cache_write": 388288,
+            "cached_read": 41013500,
+            "output": 161842,
+            "messages": 147
+          }
+        }
+      },
+      {
+        "session": "285b780e-ab57-44ec-bee7-1c8e9d6a1798",
+        "estimated_list_usd": 6.7152,
+        "usage": {
+          "claude-sonnet-5-5": {
+            "uncached_input": 256,
+            "cache_write": 354349,
+            "cached_read": 34227408,
+            "output": 187455,
+            "messages": 127
+          }
+        }
+      }
+    ],
+    "cumulative_known_claude_list_estimate_usd": 130.7223,
+    "invoice_cost": "UNKNOWN",
+    "codex_overseer_cost": "not exposed by this harness, not assumed zero",
+    "campaign_ceiling_usd": 500,
+    "protected_verification_allocation_usd": 125,
+    "recovery_allocation_usd": 50,
+    "paid_runtime_dispatch": "BLOCKED: missing reconciled invoice accounting"
+  },
+  "real_specialist": {
+    "state": "COLLECTING_DATA",
+    "checkpoint": null,
+    "dataset_version": "5d4d1f5cf36f9991",
+    "readiness": {
+      "ready": false,
+      "n": 0,
+      "positives": 0,
+      "negatives": 0,
+      "groups": 0,
+      "real": 0,
+      "bootstrap": 0,
+      "by_kind": {},
+      "excluded_non_real": 0,
+      "fixture_store": false,
+      "demonstration_only": false,
+      "gaps": [
+        "12 more labelled examples",
+        "4 more verified skill executions (label 1): run retained skills on new contracts",
+        "4 more negatives: grounded-mismatch declines (record_decline_outcome) or executed skill faults",
+        "3 more source groups (grouped validation needs 3)",
+        "6 more real (non-fixture, non-stub, non-bootstrap) examples"
+      ]
+    },
+    "excluded": {},
+    "trained_on": null,
+    "stale": false,
+    "bootstrap_only": false,
+    "evidence_class": null,
+    "campaign_qualified": false
+  },
+  "fixture_specialist": {
+    "dataset": "fixture-dataset.json",
+    "checkpoint": "fixture-checkpoint.json",
+    "receipt": "fixture-training-receipt.json",
+    "data_kind": "stub",
+    "evidence_class": "demonstration_only",
+    "post_training_shadow": {
+      "labelled": 4,
+      "ranker_correct": 0,
+      "prior_correct": 4,
+      "unlabelled": 1
+    }
+  },
+  "next_connection": "Visual acceptance of sj-10b4b5a5cc5b on emulator/device, then invoke its grounded skill on the related contract",
+  "supervisor": "STOPPED; scheduler registration staged only"
+}

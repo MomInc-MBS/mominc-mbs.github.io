@@ -1,0 +1,435 @@
+{
+  "version": "6fe150b1b273b926",
+  "feature_schema": 1,
+  "features": [
+    "prior_score",
+    "kw_overlap",
+    "ext_match",
+    "repo_match",
+    "log_files",
+    "log_checks",
+    "log_verified",
+    "log_failed",
+    "prereq_ok"
+  ],
+  "examples": [
+    {
+      "id": "080127a598ee4ad3af9ec41d2c118b96",
+      "x": [
+        0.5,
+        1.0,
+        0.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        2.302585092994046,
+        1.6094379124341003,
+        1.0
+      ],
+      "label": 0,
+      "source_group": "g1",
+      "provenance": {
+        "kind": "justified_decline",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": null,
+        "episode_ref": null,
+        "decline_evidence": "artifacts/94c8c99a83f04d787aa4eebce7839be6bfd73149f659b0b324aaf46072386e7c.json"
+      }
+    },
+    {
+      "id": "080a72c74c7742469a5fcaeafddf4340",
+      "x": [
+        0.75,
+        1.0,
+        1.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        1.6094379124341003,
+        0.0,
+        1.0
+      ],
+      "label": 1,
+      "source_group": "g4",
+      "provenance": {
+        "kind": "verified_execution",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": "sj-8b64f201c578",
+        "episode_ref": "artifacts/f2ccb557ce5782f170a78df98fd66526e3a3974891a72c0b01ba0a50fb3c1ebf.json",
+        "decline_evidence": null
+      }
+    },
+    {
+      "id": "35b65edee2d64f6cb092f26cb9091d28",
+      "x": [
+        0.5,
+        1.0,
+        0.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        2.302585092994046,
+        1.6094379124341003,
+        1.0
+      ],
+      "label": 0,
+      "source_group": "g0",
+      "provenance": {
+        "kind": "justified_decline",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": null,
+        "episode_ref": null,
+        "decline_evidence": "artifacts/9fec02d23798d73ac8f122ead6a6e6a0d3efa97416c6d778823300e34acb19eb.json"
+      }
+    },
+    {
+      "id": "4040454c7134408e811335b3e3a09338",
+      "x": [
+        0.5,
+        1.0,
+        0.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        2.302585092994046,
+        1.6094379124341003,
+        1.0
+      ],
+      "label": 0,
+      "source_group": "g3",
+      "provenance": {
+        "kind": "justified_decline",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": null,
+        "episode_ref": null,
+        "decline_evidence": "artifacts/b649881c556868ced411a91dc6b575684ae134fd68daaff2a118f5a557e1c474.json"
+      }
+    },
+    {
+      "id": "4388896184714356b495e910067a3e7e",
+      "x": [
+        0.75,
+        1.0,
+        1.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        2.302585092994046,
+        0.0,
+        1.0
+      ],
+      "label": 0,
+      "source_group": "g4",
+      "provenance": {
+        "kind": "executed_ineffective",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": "sj-fc19c70cc0de!FAILED:3",
+        "episode_ref": null,
+        "decline_evidence": null
+      }
+    },
+    {
+      "id": "47429745b617406fb0255491fc343b87",
+      "x": [
+        0.75,
+        1.0,
+        1.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        0.6931471805599453,
+        0.0,
+        1.0
+      ],
+      "label": 1,
+      "source_group": "g1",
+      "provenance": {
+        "kind": "verified_execution",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": "sj-5ebf953f2ad9",
+        "episode_ref": "artifacts/3c82528f45a45c2d4a6b52aff51f0bed0717d9594731e46454b232b321bc674f.json",
+        "decline_evidence": null
+      }
+    },
+    {
+      "id": "55686d0d8f9d40eb9961ac8f91303094",
+      "x": [
+        0.75,
+        1.0,
+        1.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        1.0986122886681098,
+        0.0,
+        1.0
+      ],
+      "label": 1,
+      "source_group": "g2",
+      "provenance": {
+        "kind": "verified_execution",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": "sj-e8f8e4eb9ea9",
+        "episode_ref": "artifacts/8513f2368066474ba66cb889b1ce56d8847ad82a8fcabaab4df217ec0f04dc7b.json",
+        "decline_evidence": null
+      }
+    },
+    {
+      "id": "76eaedec43424550b8f41bc07aeafc7d",
+      "x": [
+        0.75,
+        1.0,
+        1.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        2.0794415416798357,
+        0.0,
+        1.0
+      ],
+      "label": 1,
+      "source_group": "g2",
+      "provenance": {
+        "kind": "verified_execution",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": "sj-b697d8a7e77e",
+        "episode_ref": "artifacts/c3d04fef8ff61bf549df99530227d266c0de8cadcf62f2f0621ee661f73842f9.json",
+        "decline_evidence": null
+      }
+    },
+    {
+      "id": "899d677a26f7437887ad89d11d4e11aa",
+      "x": [
+        0.75,
+        1.0,
+        1.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        2.302585092994046,
+        1.0986122886681098,
+        1.0
+      ],
+      "label": 0,
+      "source_group": "g1",
+      "provenance": {
+        "kind": "executed_ineffective",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": "sj-34b738880f4b!FAILED:3",
+        "episode_ref": null,
+        "decline_evidence": null
+      }
+    },
+    {
+      "id": "b792afdc8b4f4658a44aa7b7636e80cd",
+      "x": [
+        0.75,
+        1.0,
+        1.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        2.1972245773362196,
+        0.0,
+        1.0
+      ],
+      "label": 1,
+      "source_group": "g3",
+      "provenance": {
+        "kind": "verified_execution",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": "sj-d97e7c9cf378",
+        "episode_ref": "artifacts/54a1ebe1510f5b6bd429cd2a7df01b69dda083be0e88e9e4f7c04802f7606202.json",
+        "decline_evidence": null
+      }
+    },
+    {
+      "id": "bd459f2bb1154eb6bd99f8f8749a7faf",
+      "x": [
+        0.5,
+        1.0,
+        0.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        2.302585092994046,
+        1.6094379124341003,
+        1.0
+      ],
+      "label": 0,
+      "source_group": "g4",
+      "provenance": {
+        "kind": "justified_decline",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": null,
+        "episode_ref": null,
+        "decline_evidence": "artifacts/bbec760497a99dfeb93952b4f19b4cc97b5e478c42b86ec187f1a73981dce9a8.json"
+      }
+    },
+    {
+      "id": "e0124c2b6ac34843885fb7e0436bf4c7",
+      "x": [
+        0.75,
+        1.0,
+        1.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        2.302585092994046,
+        1.3862943611198906,
+        1.0
+      ],
+      "label": 0,
+      "source_group": "g2",
+      "provenance": {
+        "kind": "executed_ineffective",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": "sj-96558c31dd9a!FAILED:3",
+        "episode_ref": null,
+        "decline_evidence": null
+      }
+    },
+    {
+      "id": "e0641abfd42240c6969a8bb774a36332",
+      "x": [
+        0.75,
+        1.0,
+        1.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        1.9459101490553132,
+        0.0,
+        1.0
+      ],
+      "label": 1,
+      "source_group": "g1",
+      "provenance": {
+        "kind": "verified_execution",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": "sj-d5626f595bb6",
+        "episode_ref": "artifacts/187ba75f5a810396a4700b1d3901944f2f2b410f31f1873f0d8fea2e87e545e0.json",
+        "decline_evidence": null
+      }
+    },
+    {
+      "id": "e12788901e4d44fba1966c52982290ed",
+      "x": [
+        0.75,
+        1.0,
+        1.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        1.3862943611198906,
+        0.0,
+        1.0
+      ],
+      "label": 1,
+      "source_group": "g3",
+      "provenance": {
+        "kind": "verified_execution",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": "sj-97088f7dfda0",
+        "episode_ref": "artifacts/ed833ca0269461260bc2704d5bd55fa1d9689e8bc01259d86f0600c4b0b25b2e.json",
+        "decline_evidence": null
+      }
+    },
+    {
+      "id": "e47bbb77fda8472db75c5ece449123e7",
+      "x": [
+        0.75,
+        1.0,
+        1.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        2.302585092994046,
+        0.6931471805599453,
+        1.0
+      ],
+      "label": 0,
+      "source_group": "g0",
+      "provenance": {
+        "kind": "executed_ineffective",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": "sj-fcd83c286d26!FAILED:3",
+        "episode_ref": null,
+        "decline_evidence": null
+      }
+    },
+    {
+      "id": "e941df40cf1c4cb9badde26d9e0b72e0",
+      "x": [
+        0.75,
+        1.0,
+        1.0,
+        0.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        1.791759469228055,
+        0.0,
+        1.0
+      ],
+      "label": 1,
+      "source_group": "g0",
+      "provenance": {
+        "kind": "verified_execution",
+        "data_kind": "stub",
+        "grounded": true,
+        "skill_id": "sk-8b0d07ed29a7",
+        "skill_version": 1,
+        "episode_job_id": "sj-085895dc70a0",
+        "episode_ref": "artifacts/31ae406a46571ab638bdf69252c065317d9df6588e3bcc0af028f8588599c9cf.json",
+        "decline_evidence": null
+      }
+    }
+  ],
+  "scope": "stub-only fixture demonstration, not campaign evidence",
+  "recovery": "reconstructed from retained invocation records, excluding five post-training invocations; version hash exactly matches original checkpoint"
+}

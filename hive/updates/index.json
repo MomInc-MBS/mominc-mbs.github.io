@@ -647,6 +647,25 @@
     "prototype",
     "evidence"
    ]
+  },
+  {
+   "id": "FUNCTIONFIRST",
+   "source_id": "HIVE-FUNCTION-FIRST-2026-11-29",
+   "path": "updates/HIVE_Function_First_Checkpoint_2026-11-29.md",
+   "title": "Function-first checkpoint: real MOM builds and grounded learning gates (partial)",
+   "type": "framework",
+   "status": "measured",
+   "evidence_status": "measured_engineering_result",
+   "implementation_status": "partial",
+   "date": "2026-11-29",
+   "citation_label": "HIVE function-first checkpoint (29 November 2026)",
+   "sha256": "098df9aa00e117f01f9dbd16406917cc5af7d56c23436962e2842c20b4aecd3d",
+   "tags": [
+    "hive",
+    "function-first",
+    "prototype",
+    "evidence"
+   ]
   }
  ],
  "edges": [
@@ -1523,6 +1542,16 @@
   {
    "source": "C4G3",
    "target": "PROTOFINAL",
+   "relation": "related_to"
+  },
+  {
+   "source": "STATUS",
+   "target": "FUNCTIONFIRST",
+   "relation": "related_to"
+  },
+  {
+   "source": "PROTOFINAL",
+   "target": "FUNCTIONFIRST",
    "relation": "related_to"
   }
  ],

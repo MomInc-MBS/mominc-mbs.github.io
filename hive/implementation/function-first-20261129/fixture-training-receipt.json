@@ -1,0 +1,63 @@
+{
+  "scope": "stub-only mechanism demonstration; no campaign gain",
+  "original_checkpoint_ref": "artifacts/e42c51a83c0ae8520e1e52d6dcf1a8e6a3cfbc8d474672237196bac96a9e8fcf.json",
+  "dataset_version": "6fe150b1b273b926",
+  "training": {
+    "bootstrap_only": false,
+    "checkpoint_ref": "artifacts/e42c51a83c0ae8520e1e52d6dcf1a8e6a3cfbc8d474672237196bac96a9e8fcf.json",
+    "dataset_version": "6fe150b1b273b926",
+    "evidence_class": "demonstration_only",
+    "loss_after": 0.20858,
+    "loss_before": 0.693147,
+    "previous_checkpoint": null,
+    "readiness": {
+      "bootstrap": 0,
+      "by_kind": {
+        "stub": 16
+      },
+      "demonstration_only": true,
+      "excluded_non_real": 0,
+      "fixture_store": true,
+      "gaps": [],
+      "groups": 5,
+      "n": 16,
+      "negatives": 8,
+      "positives": 8,
+      "ready": true,
+      "real": 0
+    },
+    "reload": {
+      "fresh_process": true,
+      "match": true,
+      "max_abs_diff": 0.0,
+      "n": 16
+    },
+    "status": "TRAINED",
+    "validation": {
+      "evidence_class": "demonstration_only",
+      "folds": 5,
+      "heldout_gain_reportable": false,
+      "majority": 0.375,
+      "n": 16,
+      "note": "leave-one-source-group-out on the training data; includes fixture/stub/synthetic/bootstrap examples: a mechanism demonstration, NOT campaign work and not an untouched held-out gain",
+      "prior_baseline": 0.5,
+      "ranker": 0.9375
+    },
+    "weight_delta_l2": 2.468728
+  },
+  "shadow_report": {
+    "receipts": 5,
+    "n": 4,
+    "ranker_correct": 0,
+    "prior_correct": 4,
+    "unlabelled": 1,
+    "by_data_kind": {
+      "stub": {
+        "n": 4,
+        "ranker_correct": 0,
+        "prior_correct": 4
+      }
+    },
+    "campaign_evidence": false
+  }
+}
