@@ -1,0 +1,73 @@
+{
+  "examples": [
+    {
+      "id": "alarm-banner-cutout-skill-1",
+      "x": [
+        0.7,
+        0.4,
+        1.0,
+        1.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        0.6931471805599453,
+        0.0,
+        1.0
+      ],
+      "label": 0,
+      "source_group": "mom-ui-layout",
+      "provenance": {
+        "kind": "executed_ineffective",
+        "data_kind": "real",
+        "grounded": true,
+        "skill_id": "sk-d5874fbcac51",
+        "skill_version": 1,
+        "episode_job_id": "sj-b1d9707dd247",
+        "episode_ref": null,
+        "failure_evidence_ref": null,
+        "decline_evidence": null
+      }
+    },
+    {
+      "id": "alarm-banner-cutout-skill-line-continuation-1",
+      "x": [
+        0.7,
+        0.4,
+        1.0,
+        1.0,
+        0.6931471805599453,
+        0.6931471805599453,
+        0.6931471805599453,
+        0.0,
+        1.0
+      ],
+      "label": 1,
+      "source_group": "mom-ui-layout",
+      "provenance": {
+        "kind": "verified_execution",
+        "data_kind": "real",
+        "grounded": true,
+        "skill_id": "sk-d5874fbcac51",
+        "skill_version": 1,
+        "episode_job_id": "sj-d535ad2bd121",
+        "episode_ref": "artifacts/2c093034c0d98a4c35d83b846ef911342e0c858ef3b16f95188ee17d9048fa13.json",
+        "failure_evidence_ref": null,
+        "decline_evidence": null
+      }
+    }
+  ],
+  "excluded": [],
+  "excluded_counts": {},
+  "version": "4e1046a28dd29345",
+  "feature_schema": 1,
+  "features": [
+    "prior_score",
+    "kw_overlap",
+    "ext_match",
+    "repo_match",
+    "log_files",
+    "log_checks",
+    "log_verified",
+    "log_failed",
+    "prereq_ok"
+  ]
+}

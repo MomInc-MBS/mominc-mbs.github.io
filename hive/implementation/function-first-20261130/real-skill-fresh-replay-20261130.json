@@ -1,0 +1,58 @@
+{
+  "at": "2026-11-30T23:29:49+00:00",
+  "job": {
+    "job_id": "sj-d535ad2bd121",
+    "leases": [
+      "rl-09565453d4f4",
+      "rl-94a6668cea54"
+    ],
+    "outcome": "VERIFIED",
+    "skills": {
+      "invoked": "sk-d5874fbcac51",
+      "retrieval": {
+        "ids": [
+          "sk-d5874fbcac51"
+        ],
+        "route": null,
+        "state": "ok"
+      },
+      "retrieved": [
+        "sk-d5874fbcac51"
+      ]
+    },
+    "state": "DELIVERED",
+    "usage": {
+      "active_s": 15.303,
+      "calls": 2,
+      "in": 1508,
+      "out": 410
+    }
+  },
+  "op": "alarm-banner-cutout-skill-line-continuation-1",
+  "result": {
+    "capture": {
+      "data_kind": "real",
+      "episode_ref": "artifacts/c5702a04ad6713c0574bbb89f150d3e70b728edcb17cb1268d04530416df6315.json",
+      "grounded": true,
+      "skill_id": "sk-d5874fbcac51",
+      "state": "EVIDENCE_ADDED",
+      "version": 1
+    },
+    "failure_class": null,
+    "job_id": "sj-d535ad2bd121",
+    "reason": null,
+    "resource_usage": null,
+    "route": null,
+    "state": "VERIFIED"
+  },
+  "retrieved": [
+    {
+      "score": 0.7,
+      "skill_id": "sk-d5874fbcac51",
+      "version": 1
+    }
+  ],
+  "selected": "sk-d5874fbcac51",
+  "stub": false,
+  "replay": true
+}

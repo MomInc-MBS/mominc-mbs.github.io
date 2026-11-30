@@ -70,3 +70,5 @@ hive/implementation/coop-c4g3-evidence/** -text
 
 # Prototype continuation evidence: copies bound to the publication manifest digests.
 hive/implementation/proto-final-evidence/** -text
+# Preserve the exact evidence bytes and hashes in the 30 November checkpoint.
+hive/implementation/function-first-20261130/** -text whitespace=cr-at-eol

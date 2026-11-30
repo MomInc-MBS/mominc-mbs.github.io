@@ -1,0 +1,25 @@
+{
+  "schema": "hive-scheduled-launch-recovery-v1",
+  "at": "2026-11-30T23:39:38.234490+00:00",
+  "task": "HIVE-supervisor-c5d",
+  "first_pid": 4748,
+  "first_started_local": "2026-11-30 15:37:55",
+  "first_graceful_exit_local": "2026-11-30 15:38:25",
+  "last_exit_code": 0,
+  "second_started_local": "2026-11-30 15:38:57",
+  "current": {
+    "control": {
+      "pause": false,
+      "stop": false
+    },
+    "pid": 37880,
+    "alive": true,
+    "heartbeat_at": 1796081976.3825076,
+    "episodes": 13,
+    "maintenance_runs": 8,
+    "source_jobs": 6
+  },
+  "launcher": "C:/hive-work/cmp/build/campaign-5d/ops/run-supervisor.cmd",
+  "canonical_store": "C:/hive-work/demo/c5d",
+  "scope": "Scheduled Task start, heartbeat, graceful stop, new scheduled process. Live-model work and completed-step restart had separate receipts. This does not simulate a host reboot. Both start/stop observations were made while paused; resumed afterward under same limits."
+}

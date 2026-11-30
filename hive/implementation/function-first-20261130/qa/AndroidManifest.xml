@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.mominc.hive.bannerprobe">
+  <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="37" />
+  <application android:label="HIVE banner probe" android:debuggable="true" />
+  <instrumentation android:name="com.mominc.hive.bannerprobe.BannerProbe" android:targetPackage="com.mominc.alarm2048" android:functionalTest="true" />
+</manifest>

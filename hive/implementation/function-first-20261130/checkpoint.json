@@ -1,0 +1,346 @@
+{
+  "schema": "hive-function-first-checkpoint-v2",
+  "as_of": "2026-11-30T23:41:35.374671+00:00",
+  "code_commit": "4f28035dcda3c55888c76587bb58f3a79ca3187a",
+  "campaign_id": "c5d-20261128",
+  "policy": "A1-resource-leases v2",
+  "status": "CORE_WORKFLOW_CONNECTED_SPECIALIST_COLLECTING_DATA",
+  "function_complete": false,
+  "task_accepted": true,
+  "accepted_scope": "First top-inset Android development artifact and narrowed related side-inset artifact, verified emulator screenshots and native callbacks; signed app feed unchanged",
+  "learning_gain_demonstrated": false,
+  "parameter_learning_gain_demonstrated": false,
+  "formal_evaluation": "NOT_STARTED: real specialist connection incomplete",
+  "jobs": [
+    {
+      "job_id": "sj-10b4b5a5cc5b",
+      "state": "DELIVERED",
+      "outcome": "VERIFIED",
+      "episode_id": "sj-10b4b5a5cc5b#visual",
+      "blocker": null
+    },
+    {
+      "job_id": "sj-206f16fc3b21",
+      "state": "AWAITING_CHECK",
+      "outcome": "PROVISIONAL",
+      "episode_id": "sj-206f16fc3b21",
+      "blocker": null
+    },
+    {
+      "job_id": "sj-b1d9707dd247",
+      "state": "FAILED",
+      "outcome": "FAILED",
+      "episode_id": null,
+      "blocker": {
+        "items": [],
+        "kind": "failed",
+        "reason": "RuntimeError: no verified change after 3 attempts; last diagnostic: gradle-unit-tests-and-debug-build CHECK_FAILED (exit 1, 21.63s)"
+      }
+    },
+    {
+      "job_id": "sj-d535ad2bd121",
+      "state": "DELIVERED",
+      "outcome": "VERIFIED",
+      "episode_id": "sj-d535ad2bd121",
+      "blocker": null
+    },
+    {
+      "job_id": "sj-ee1ff475256b",
+      "state": "BLOCKED",
+      "outcome": null,
+      "episode_id": null,
+      "blocker": {
+        "items": [],
+        "kind": "resource",
+        "reason": "resource gate: calibration token allocation remaining 3249 is below the 3475 combined tokens this work reserves; a larger allocation needs an explicit grant"
+      }
+    },
+    {
+      "job_id": "sj-0021f6fd2873",
+      "state": "BLOCKED",
+      "outcome": null,
+      "episode_id": null,
+      "blocker": {
+        "items": [],
+        "kind": "resource",
+        "reason": "resource gate: calibration token allocation remaining 3249 is below the 3475 combined tokens this work reserves; a larger allocation needs an explicit grant"
+      }
+    }
+  ],
+  "resources": {
+    "mode": "canonical",
+    "accounting_store": "C:\\hive-work\\demo\\c5d",
+    "amendment": {
+      "id": "A1-resource-leases",
+      "version": 2,
+      "campaign_id": "c5d-20261128",
+      "at": "2026-11-29T20:38:08+00:00",
+      "supersedes": {
+        "improvement_experiments_per_incumbent": 2,
+        "model_using_improvement_experiments_per_day": 4
+      },
+      "grants": 0
+    },
+    "ceilings": {
+      "active_s": 900,
+      "in": 8000000,
+      "out": 1000000
+    },
+    "ceiling_source": {
+      "active_s": "calibration",
+      "in": "carried:campaign limits",
+      "out": "carried:campaign limits"
+    },
+    "settled": {
+      "active_s": 525.479,
+      "calls": 71,
+      "in": 194112,
+      "out": 38300
+    },
+    "reserved": {
+      "active_s": 0.0,
+      "calls": 0,
+      "in": 0,
+      "out": 0
+    },
+    "remaining": {
+      "in": 7805888,
+      "out": 961700,
+      "active_s": 374.521,
+      "tokens_calibration": 3249
+    },
+    "imported_actual": {
+      "active_s": 99.012,
+      "calls": 18,
+      "in": 5100,
+      "out": 1111
+    },
+    "stub_counters": {
+      "active_s": 0.592,
+      "calls": 17,
+      "in": 11900,
+      "out": 1530
+    },
+    "calibration": {
+      "active_s": 900,
+      "applies": true,
+      "consumed_against_envelope": true,
+      "granted_tokens": 0,
+      "interpretation": "calibration = <=900 active s AND <=32768 combined in+out tokens of NEW usage (after the inherited baseline), counted against this persisted record; carried campaign token ceilings stay as outer limits; it never renews",
+      "renewed": false,
+      "renews": false,
+      "total_tokens": 32768,
+      "used_only_for": "a dimension with no carried numeric ceiling"
+    },
+    "window_end": "2026-12-02T19:48:24Z",
+    "lease_s": 1800,
+    "live_leases": [],
+    "unknown_leases": [],
+    "throughput": {
+      "tokens_per_active_s": 56.18,
+      "samples": 71
+    },
+    "retired_caps_history": {
+      "experiments": 16,
+      "improvement_experiments": 4,
+      "improvements_per_incumbent": {
+        "site.ref-extract@1": 2,
+        "site.ref-resolve@1": 2
+      },
+      "usage": {
+        "active_s": 592.315,
+        "calls": 32,
+        "in": 171333,
+        "out": 31560
+      }
+    },
+    "money": {
+      "authorized_usd": 500,
+      "coding_estimate_list_price_usd": 105.95,
+      "invoice_costs": "unknown",
+      "paid_runtime": false,
+      "protected_final_verification_usd": 125,
+      "recovery_allocation_usd": 50,
+      "paid_dispatch": "blocked: no reconciled paid accounting at runtime; local inference only"
+    }
+  },
+  "attempts": {
+    "total": 256,
+    "used": 82,
+    "remaining": 174,
+    "today": 2,
+    "per_day": [
+      {
+        "day": 0,
+        "cap": 48,
+        "used": 13,
+        "remaining": 35
+      },
+      {
+        "day": 1,
+        "cap": 64,
+        "used": 63,
+        "remaining": 1
+      },
+      {
+        "day": 2,
+        "cap": 64,
+        "used": 6,
+        "remaining": 58
+      },
+      {
+        "day": 3,
+        "cap": 48,
+        "used": 0,
+        "remaining": 48
+      },
+      {
+        "day": 4,
+        "cap": 32,
+        "used": 0,
+        "remaining": 32
+      }
+    ],
+    "ledger": "C:\\Users\\ianmy\\.hive-spend\\campaign-c5d-attempts.jsonl",
+    "intact": true,
+    "problem": null
+  },
+  "real_specialist": {
+    "state": "COLLECTING_DATA",
+    "checkpoint": null,
+    "dataset_version": "4e1046a28dd29345",
+    "readiness": {
+      "ready": false,
+      "n": 2,
+      "positives": 1,
+      "negatives": 1,
+      "groups": 1,
+      "real": 2,
+      "bootstrap": 0,
+      "by_kind": {
+        "real": 2
+      },
+      "excluded_non_real": 0,
+      "fixture_store": false,
+      "demonstration_only": false,
+      "gaps": [
+        "10 more labelled examples",
+        "3 more verified skill executions (label 1): run retained skills on new contracts",
+        "3 more negatives: grounded-mismatch declines (record_decline_outcome) or executed skill faults",
+        "2 more source groups (grouped validation needs 3)",
+        "4 more real (non-fixture, non-stub, non-bootstrap) examples"
+      ]
+    },
+    "excluded": {},
+    "trained_on": null,
+    "stale": false,
+    "bootstrap_only": false,
+    "evidence_class": null,
+    "campaign_qualified": false
+  },
+  "adaptation": [
+    {
+      "imp_id": "cap-d-ad51df7f5198b8d4f166",
+      "status": "AWAITING_CHECK",
+      "candidate": {
+        "qualified": false,
+        "ref": "artifacts/dec21a7cafeb814eda635d1df18ea694fe6d0b1ec2bc32c6ba017874fb621906.json",
+        "sha256": "0d4dde2166f02caf80fa797ad2b599926e8c8dba110e650678d2583ba927a73a"
+      },
+      "verification": null,
+      "continuation": {
+        "api": "hive.discovery.open_improvement(..., continuation={'experiment_id', 'candidate_ref'})",
+        "blocked_on": "check",
+        "next_action": "for each variant in delta.suspect_order call discovery.open_improvement(store, cap_id, objective, continuation={'experiment_id': <this experiment>, 'candidate_ref': <variant ref>}) (the variant is an UNVERIFIED seed hash-bound to the current admitted parent; improve.base_body stays the admitted incumbent for honest regression checks), then run the normal public-dev + withheld qualification pipeline; a variant is admissible only if it keeps 9/9 dev, regresses 0 and still gains. Nothing about the variants' quality is verified until then.",
+        "suggested_next_variant": "revert-hunk-3"
+      }
+    },
+    {
+      "imp_id": "imp-58c1e4ab74eb0e",
+      "status": "CANDIDATE",
+      "candidate": {
+        "ref": "artifacts/7b3733b0cb99bd9bbd1359e0fffa6c726b41c9d5d3f560fd27808bf2b6af2676.json",
+        "version": 2
+      },
+      "verification": {
+        "at": "2026-11-30T23:34:34+00:00",
+        "checker_changed": false,
+        "data_kind": "real",
+        "grounded": false,
+        "results": [
+          {
+            "case": "motivating",
+            "decline": "never_saw",
+            "result": "DECLINED_AS_INTENDED"
+          },
+          {
+            "case": "regression",
+            "job_id": "sj-ee1ff475256b",
+            "result": "NOT_RUN",
+            "why": "no executed check verdict: job is BLOCKED/None without every passed step"
+          },
+          {
+            "case": "regression",
+            "job_id": "sj-0021f6fd2873",
+            "result": "NOT_RUN",
+            "why": "no executed check verdict: job is BLOCKED/None without every passed step"
+          }
+        ],
+        "status": "AWAITING_CHECK",
+        "why": "no executed check verdict: job is BLOCKED/None without every passed step"
+      },
+      "continuation": {
+        "next_action": "run the check when the executor is available"
+      }
+    }
+  ],
+  "supervisor": {
+    "control": {
+      "pause": false,
+      "stop": false
+    },
+    "pid": 37880,
+    "alive": true,
+    "heartbeat_at": 1796082093.4025903,
+    "episodes": 13,
+    "maintenance_runs": 8,
+    "source_jobs": 6
+  },
+  "scheduler": {
+    "task": "HIVE-supervisor-c5d",
+    "registered": true,
+    "observed_scheduled_start": true,
+    "observed_graceful_exit_and_new_pid": true,
+    "action": "hidden PowerShell launches existing canonical .cmd",
+    "triggers": "current-user logon plus daily PT10M repetition P1D",
+    "scope": "same host; no host reboot performed"
+  },
+  "checks": {
+    "focused_passed": 101,
+    "focused_skipped": 1,
+    "skip": "Windows file-symlink privilege",
+    "cli_e2e_passed": 1,
+    "cli_e2e_model_calls": 0,
+    "mobile": "native Instrumentation probe + agent-device screenshot/input, Android API35 emulator; physical phone not tested"
+  },
+  "new_runtime_usage": {
+    "calls": 6,
+    "in": 4683,
+    "out": 2196,
+    "active_s": 51.29
+  },
+  "assistance": {
+    "coding": "Codex parent with scoped gpt-6-luna and inherited Codex workers; native QA and narrowed related contract are teacher assistance",
+    "previous_known_claude_configured_list_estimate_usd": 130.7223,
+    "current_coding_and_overseer_cost": "UNKNOWN; harness exposes no invoice settlement, never assumed zero",
+    "paid_runtime_dispatch": "still blocked; no hosted runtime call"
+  },
+  "limitations": [
+    "Real specialist: 2 labelled rows (one positive, one negative), one source group; more varied verified work required",
+    "Candidate retained; normal regression re-runs blocked because 3249 new tokens remain versus 6144 reservation; no promotion",
+    "Related side-inset task is a derived development probe; app source stays portrait-locked, QA temporarily overrides orientation",
+    "Initial skill invocation failed after three compiler/repair attempts; narrowed continuation used two calls; no independent generalization claim",
+    "Earlier ordinary related job sj-206f16fc3b21 remains provisional; not silently accepted using a different APK",
+    "No actual update-feed/download/install path, host reboot, physical phone, broad benchmark or learning-gain evaluation performed"
+  ]
+}

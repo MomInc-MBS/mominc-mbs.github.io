@@ -9,7 +9,7 @@
   "operational_readiness_id": "CONNECTED",
   "current_status": {
     "schema_version": 1,
-    "as_of": "2026-11-29",
+    "as_of": "2026-11-30",
     "note": "Authoritative source for current pointers on the home page, STATUS, llms.txt and build-manifest.json. Older notes keep their original claims and dates.",
     "latest_accepted_evidence": {
       "note_id": "M2",
@@ -31,11 +31,11 @@
       "summary": "Usable locally on one Windows host: goals for convert, merge and inventory-diff through the console; the learning loop ran once on one real workload and ties a scripted baseline (mechanism, not advantage); trusted local scope, not production-approved; Level A not accepted, Level B untested; the owner later raised the project spending ceiling from $120 to $220 (25 Nov) and $400 (26 Nov)."
     },
     "latest_engineering_checkpoint": {
-      "note_id": "FUNCTIONFIRST",
-      "title": "Function-first source checkpoint 63a32e2 (partial)",
-      "status": "PARTIAL_AWAITING_VISUAL_ACCEPTANCE",
-      "summary": "29 Nov: two real MOM Android patches/APKs built and rollback checked; visual acceptance and real skill transfer still blocked. Fixture skill/reload/cleanup/training mechanisms run; real specialist COLLECTING_DATA. Adverse fixture shadow result: ranker 0/4 vs prior 4/4. Source checkpoint and provisional review APK published; no task acceptance or learning-gain claim.",
-      "publication_manifest": "implementation/function-first-publication.json"
+      "note_id": "FUNCTIONFIRST2",
+      "title": "Function-first source a44fd84: core workflow connected",
+      "status": "CORE_WORKFLOW_CONNECTED_SPECIALIST_COLLECTING_DATA",
+      "summary": "30 Nov: first MOM banner APK and narrowed related skill-executed artifact accepted on emulator. Real failure/success labels, idle adaptation candidate and scheduled process restart checked. 101 focused checks pass; specialist still needs varied data, candidate regression is resource-blocked; no learning-gain claim.",
+      "publication_manifest": "implementation/function-first-20261130-publication.json"
     }
   },
   "current_release": {
@@ -286,12 +286,18 @@
       "path": "updates/HIVE_Function_First_Checkpoint_2026-11-29.md",
       "date": "2026-11-29",
       "sha256": "098df9aa00e117f01f9dbd16406917cc5af7d56c23436962e2842c20b4aecd3d"
+    },
+    {
+      "id": "FUNCTIONFIRST2",
+      "path": "updates/HIVE_Function_First_Continuation_2026-11-30.md",
+      "date": "2026-11-30",
+      "sha256": "367a3ae58ad53392f0c14346ce38e3967eea14f8bb8179ee5aa8eea19195e074"
     }
   ],
   "source_zip_sha256": "2b726d055a17a25495854890d8d0001cb791006273e0f8eb5515788b7e00c61a",
   "counts": {
-    "research_pages": 323,
-    "graph_edges": 2558,
+    "research_pages": 324,
+    "graph_edges": 2560,
     "originals": 19
   },
   "scope": "Static research reference plus executable local model/tool controller evidence. No production model runtime or compounding-learning claim."

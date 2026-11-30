@@ -1,0 +1,32 @@
+{
+  "result": "pass",
+  "checker": "Codex parent overseer",
+  "method": "emulator",
+  "device": "MYR5_Pixel_API35 emulator-5554, Android API 35",
+  "captured_at": "2026-11-30T23:26:16.819224+00:00",
+  "checks": [
+    {
+      "id": "visual",
+      "result": "pass",
+      "note": "Pristine source text top20px overlaps status bar63px; exact HIVE APK text top83px clears it by20px. Native probe received agent-device tap at(540,120). Real before/after screenshots inspected."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "C:\\hive-work\\cmp\\build\\function-first\\receipts\\banner-baseline-20261130.png",
+      "sha256": "6c670f8a5163462d25cfcdbc25a596cee9c8d75f28828a2591c99f38c7b96f31",
+      "note": "pristine baseline"
+    },
+    {
+      "path": "C:\\hive-work\\cmp\\build\\function-first\\receipts\\banner-inset-verified-20261130.png",
+      "sha256": "725e8de2fd7fb38f71fe5234b722e93e5e7733042e0bc7147ba773eed844fe15",
+      "note": "HIVE-built exact APK"
+    }
+  ],
+  "bound": {
+    "patch_sha256": "8ff0c269002d556614edec1153c2a37ff5ff0e5399086d83e8ca43b0daebf380",
+    "apk_sha256": "08279b06f73d7baff2edd061afe0e1ae4d7c2812b6fcb60468dd2bc525cbc44e",
+    "evidence_ref": "artifacts/cf4b3e10fbc3b917b4774bec9bbe68da16c4456347ea6d6c5132aca2a7360de1.json"
+  },
+  "note": "Probe invokes existing private showBanner with QA text and callback; no delivered APK modification. Actual update-feed/download/install path is outside this check. Two pre-existing emulator test reminders were turned off via visible app controls to remove notification occlusion. Agent-device tap returned foreground-left because successful instrumentation finished and closed its Activity; native callback=true confirms dispatch."
+}

@@ -1,0 +1,97 @@
+{
+  "code_commit": "4f28035dcda3c55888c76587bb58f3a79ca3187a",
+  "files": {
+    "banner-baseline-20261130.png": {
+      "sha256": "6c670f8a5163462d25cfcdbc25a596cee9c8d75f28828a2591c99f38c7b96f31",
+      "bytes": 1245264
+    },
+    "banner-baseline-probe-20261130.log": {
+      "sha256": "2a3269d04086bf381e67db31433a104194b791273743fecca2edbf28c93e7d38",
+      "bytes": 1181
+    },
+    "banner-cutout-after-20261130.png": {
+      "sha256": "585dd3006a5784f81a50fe80eda1d2b6a57990bc5a53c1226a49099fe6b03e84",
+      "bytes": 1188426
+    },
+    "banner-cutout-after-probe-20261130.log": {
+      "sha256": "32f54b0d6553b29528ff14e2e7ad03511bf95cdc7a013a686d910bc76c464276",
+      "bytes": 1643
+    },
+    "banner-cutout-before-20261130.png": {
+      "sha256": "20f1938b3fe38eaf350b44629e7d992a6c016e55f34fd2dc1d815de9dd50e6b4",
+      "bytes": 1190522
+    },
+    "banner-cutout-before-probe-20261130.log": {
+      "sha256": "181827b0bbeed88f0a11d78e8413b5a9297fb63fbe0042e640252d7d05f662ca",
+      "bytes": 1641
+    },
+    "banner-inset-verified-20261130.png": {
+      "sha256": "725e8de2fd7fb38f71fe5234b722e93e5e7733042e0bc7147ba773eed844fe15",
+      "bytes": 1196765
+    },
+    "banner-probe-final-20261130.log": {
+      "sha256": "95cc6c8a85bd01dfb8e961b6d1606e9201bacd18ac5a83266bd35ee24247aa06",
+      "bytes": 1181
+    },
+    "checkpoint.json": {
+      "sha256": "201866dc59c8929ab0ccae6a9ead1ef7ae9909939ae748757896ed0fdd343405",
+      "bytes": 11614
+    },
+    "cli-e2e-report.json": {
+      "sha256": "e6817e094289bc19256485b9522f8d8f2f9b1b180aca184ad3bc9c66f3019ed3",
+      "bytes": 8533
+    },
+    "final-portrait-reminders-20261130.png": {
+      "sha256": "ad9c2c17dc2697a1cc8944417b71e688a20393ee72403c20a2c2222d1920e839",
+      "bytes": 1308960
+    },
+    "real-idle-adaptation-20261130.json": {
+      "sha256": "e2a334e87a486edda15c80bd09ec2176f5365209336da8c9d1fc1f221db8ecdc",
+      "bytes": 3522
+    },
+    "real-idle-consolidation-20261130.json": {
+      "sha256": "b8fdbf104647d301ce3428bd74ec5250952a2b9bb2084545308a5c581ea9af93",
+      "bytes": 2569
+    },
+    "real-idle-verification-20261130.json": {
+      "sha256": "72bc082d4e78cedb9b1305ec96e222b5724f0dd26e8209e6e2b830b3da3255e6",
+      "bytes": 2942
+    },
+    "real-skill-dataset-20261130.json": {
+      "sha256": "790be25257145f9ea0d62a4d6da50c82f486253711cbb091de499ce81b74c3f8",
+      "bytes": 1736
+    },
+    "real-skill-fresh-replay-20261130.json": {
+      "sha256": "56d15a87fdcca583c68c5c23765472542e4dbbe74a9bff39819577d9ed151224",
+      "bytes": 1290
+    },
+    "real-skill-line-continuation-20261130.json": {
+      "sha256": "020321286028d9ccaf8c59cec6cac9870e1b3393c3f321544869288529017b30",
+      "bytes": 1166
+    },
+    "real-skill-run-20261130.json": {
+      "sha256": "652c198a8d97ad01abe4f95a06538da607c6d74f00cdfcb3e8b4c6d3fccc9cd9",
+      "bytes": 1250
+    },
+    "related-continuation.contract.json": {
+      "sha256": "a29c37b76f19e3d408f2245575cd66c7e96833585d8463df4cab40a66b649eb1",
+      "bytes": 4706
+    },
+    "scheduled-launch-recovery-20261130.json": {
+      "sha256": "d9b5a73eb6537bb54c6ff3d779ee5688092c8278c6b9a38e90d73d604e94d284",
+      "bytes": 980
+    },
+    "sj-10b4b5a5cc5b-visual-20261130.json": {
+      "sha256": "2209a89bb35a2968f0f3de6f7a5a54ce8cc2b38e02260054fc509f12f7086f02",
+      "bytes": 1745
+    },
+    "sj-d535ad2bd121-visual-20261130.json": {
+      "sha256": "6094cb05540416c263a0b10b21581052db87ed18e40f77332c32fca3af708730",
+      "bytes": 1685
+    },
+    "takeover-focused-final-20261130.xml": {
+      "sha256": "30d0ad4fb2a932ba08f7f7371d62bcfa6f7efe6797e3bab236b7f529db07ccf0",
+      "bytes": 14146
+    }
+  }
+}

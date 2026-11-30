@@ -4,7 +4,7 @@
   {
    "id": "CODER",
    "path": "updates/HIVE_Coder_Information_Packet_2026-11-20.md",
-   "title": "Coder directions — revision 0.4",
+   "title": "Coder directions \u2014 revision 0.4",
    "type": "build",
    "status": "proposed",
    "evidence_status": "proposed_implementation",
@@ -194,7 +194,7 @@
   {
    "id": "PROTOTYPE",
    "path": "implementation/AUTONOMOUS_V01.md",
-   "title": "Autonomous local prototype — v0.1",
+   "title": "Autonomous local prototype \u2014 v0.1",
    "type": "build",
    "status": "measured",
    "evidence_status": "measured",
@@ -213,7 +213,7 @@
   {
    "id": "CONTROLLER",
    "path": "implementation/ADAPTIVE_V02.md",
-   "title": "Adaptive verified controller — v0.2",
+   "title": "Adaptive verified controller \u2014 v0.2",
    "type": "build",
    "status": "measured",
    "evidence_status": "measured",
@@ -341,7 +341,7 @@
   {
    "id": "OPERATIONAL",
    "path": "updates/HIVE_Operational_Prototype_2026-11-22.md",
-   "title": "Operational Workflow — 0.4.0.dev1",
+   "title": "Operational Workflow \u2014 0.4.0.dev1",
    "type": "build",
    "status": "measured",
    "evidence_status": "measured",
@@ -401,7 +401,7 @@
    "id": "DIRECTION",
    "source_id": "HIVE-OWNER-DECISIONS-2026-11-22",
    "path": "updates/HIVE_Owner_Decisions_2026-11-22.md",
-   "title": "Owner decisions — 22 November 2026",
+   "title": "Owner decisions \u2014 22 November 2026",
    "type": "framework",
    "status": "decided",
    "evidence_status": "owner_decision_record",
@@ -660,6 +660,25 @@
    "date": "2026-11-29",
    "citation_label": "HIVE function-first checkpoint (29 November 2026)",
    "sha256": "098df9aa00e117f01f9dbd16406917cc5af7d56c23436962e2842c20b4aecd3d",
+   "tags": [
+    "hive",
+    "function-first",
+    "prototype",
+    "evidence"
+   ]
+  },
+  {
+   "id": "FUNCTIONFIRST2",
+   "source_id": "HIVE-FUNCTION-FIRST-2026-11-30",
+   "path": "updates/HIVE_Function_First_Continuation_2026-11-30.md",
+   "title": "Function-first: verified delivery, real skill reuse and scheduled recovery",
+   "type": "framework",
+   "status": "measured",
+   "evidence_status": "measured_engineering_result",
+   "implementation_status": "partial",
+   "date": "2026-11-30",
+   "citation_label": "HIVE function-first continuation (30 November 2026)",
+   "sha256": "367a3ae58ad53392f0c14346ce38e3967eea14f8bb8179ee5aa8eea19195e074",
    "tags": [
     "hive",
     "function-first",
@@ -1552,6 +1571,16 @@
   {
    "source": "PROTOFINAL",
    "target": "FUNCTIONFIRST",
+   "relation": "related_to"
+  },
+  {
+   "source": "STATUS",
+   "target": "FUNCTIONFIRST2",
+   "relation": "related_to"
+  },
+  {
+   "source": "FUNCTIONFIRST",
+   "target": "FUNCTIONFIRST2",
    "relation": "related_to"
   }
  ],

@@ -1,0 +1,115 @@
+{
+  "ran": true,
+  "maintenance": {
+    "n": 7,
+    "state": "COMPLETE",
+    "started_at": 1796081623.074506,
+    "episodes": 13,
+    "result": {
+      "ranking": [
+        {
+          "signature": "VERIFICATION_FAILED:site.ref-extract:Independent check FAIL; output withheld",
+          "capability": "site.ref-extract",
+          "frequency": 2,
+          "impact": 2,
+          "repair_cost": 3,
+          "priority": 1.3333333328888888,
+          "samples": [
+            "j-41e9c9555733",
+            "j-83b7394f482f"
+          ],
+          "episode_ids": [
+            "episode:j-41e9c9555733",
+            "episode:j-83b7394f482f"
+          ]
+        },
+        {
+          "signature": "DISCOVERY_QUEUED:-:goal DISCOVERY_QUEUED: no typed plan from the eligible capabilities; discovery experiment d-#: BUDGE",
+          "capability": null,
+          "frequency": 1,
+          "impact": 1,
+          "repair_cost": 1,
+          "priority": 0.9999999989999999,
+          "samples": [
+            "j-98213ce7cd55"
+          ],
+          "episode_ids": [
+            "episode:j-98213ce7cd55"
+          ]
+        },
+        {
+          "signature": "OPERATOR:site.ref-resolve:wrong",
+          "capability": "site.ref-resolve",
+          "frequency": 1,
+          "impact": 1,
+          "repair_cost": 3,
+          "priority": 0.3333333332222222,
+          "samples": [
+            "fb-j-f9db14496143"
+          ],
+          "episode_ids": [
+            "episode:fb-j-f9db14496143"
+          ]
+        }
+      ],
+      "decision": "no justified change",
+      "why": "calibration token allocation remaining 3249 is below the 30000 combined tokens this work reserves; a larger allocation needs an explicit grant",
+      "unit": {
+        "tier": 1,
+        "kind": "run_improvement",
+        "id": "imp-58c1e4ab74eb0e",
+        "did_work": true,
+        "outcome": "CANDIDATE",
+        "detail": {
+          "resource_delta": {
+            "in_tokens": 764,
+            "out_tokens": 97,
+            "lease": "rl-aa01555070e1",
+            "call_state": "DONE",
+            "data_kind": "real",
+            "messages_ref": "artifacts/188e07e30cb065b2bbae0e7b33b83aaa8fa5a28bbe8ee6ed4dd5c906537bba66.json",
+            "est_in": 1203,
+            "accounting": "canonical"
+          },
+          "delta": {
+            "ops": [
+              {
+                "op": "decline.add",
+                "id": "never_saw",
+                "keywords": [
+                  "applied",
+                  "applies",
+                  "b4b5a5cc5b",
+                  "base"
+                ],
+                "extensions": []
+              }
+            ],
+            "generator": "openai/gpt-oss-20b"
+          },
+          "note": null
+        },
+        "status": "AWAITING_CHECK",
+        "next_action": "verify_candidate (re-run the failed contract and prior verified contracts through the source workflow)"
+      },
+      "status": "LOCAL_RESOURCE_LIMIT",
+      "cleanup": {
+        "store_bytes": 229271260,
+        "tmp_files_deleted": 0
+      },
+      "storage_bytes": 229271260,
+      "learning_status": {
+        "status": "READY",
+        "next_action": "verify_candidate imp-58c1e4ab74eb0e",
+        "units": [
+          {
+            "tier": 1,
+            "kind": "verify_candidate",
+            "id": "imp-58c1e4ab74eb0e"
+          }
+        ]
+      }
+    },
+    "finished_at": 1796081630.6013298
+  }
+}
