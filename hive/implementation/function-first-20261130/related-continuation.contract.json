@@ -1,0 +1,103 @@
+{
+  "schema": "hive-source-contract-v1",
+  "objective": "Continue the related banner inset task after sj-b1d9707dd247 failed compilation. Keep the verified status-bar fix. Change ONLY the existing v.setPadding call inside the banner insets listener so left and right padding are 24 plus their respective displayCutout insets. Top remains 20 + statusBar; bottom remains 20. The app is portrait-locked on this phone; landscape is a derived development probe, not an outstanding reported phone bug.",
+  "source_group": "mom-ui-layout",
+  "evidence": "Focused continuation of failed real skill invocation sj-b1d9707dd247. Same campaign, canonical resources, source and prerequisite. Changed decomposition and complete block boundary; no renewed allowance. Teacher-assisted narrowing, not an independent transfer evaluation.",
+  "repository": {
+    "path": "D:/Repos/mom-alarm-2048",
+    "revision": "80eaa4b"
+  },
+  "allowed_files": [
+    "app/src/main/java/com/mominc/alarm2048/MainActivity.kt"
+  ],
+  "constraints": [
+    "Only replace the one v.setPadding(24, 20 + statusBar, 24, 20) line. Preserve the lambda parameters, braces, declarations and returned insets exactly.",
+    "Use inline insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.displayCutout()).left and .right expressions for the side values. Use fully qualified names; no imports or new declarations."
+  ],
+  "regions": [
+    {
+      "file": "app/src/main/java/com/mominc/alarm2048/MainActivity.kt",
+      "anchor": "setOnApplyWindowInsetsListener(banner)",
+      "before": 2,
+      "after": 6,
+      "end_anchor": "border = View"
+    }
+  ],
+  "behavior": [
+    {
+      "id": "cutout-inset-read",
+      "kind": "regex",
+      "file": "app/src/main/java/com/mominc/alarm2048/MainActivity.kt",
+      "pattern": "WindowInsetsCompat\\.Type\\.displayCutout\\(\\)"
+    },
+    {
+      "id": "status-bar-inset-kept",
+      "kind": "regex",
+      "file": "app/src/main/java/com/mominc/alarm2048/MainActivity.kt",
+      "pattern": "WindowInsetsCompat\\.Type\\.statusBars\\(\\)"
+    },
+    {
+      "id": "no-api30-platform-type",
+      "kind": "absent",
+      "file": "app/src/main/java/com/mominc/alarm2048/MainActivity.kt",
+      "pattern": "(?<!Compat\\.)Type\\.(statusBars|systemBars|displayCutout)"
+    },
+    {
+      "id": "listener-still-returns-insets",
+      "kind": "regex",
+      "file": "app/src/main/java/com/mominc/alarm2048/MainActivity.kt",
+      "pattern": "setOnApplyWindowInsetsListener\\(banner\\)[\\s\\S]{0,700}insets\\s*\n\\s*\\}"
+    }
+  ],
+  "checks": [
+    {
+      "name": "gradle-unit-tests-and-debug-build",
+      "argv": [
+        "{work}/gradlew.bat",
+        "--offline",
+        "--no-daemon",
+        "testDebugUnitTest",
+        "assembleDebug"
+      ],
+      "cwd": ".",
+      "timeout_s": 900,
+      "env": {
+        "JAVA_HOME": "C:/Tools/jdk-21",
+        "ANDROID_HOME": "D:/Tools/Android"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "from": "local.properties",
+      "required": true
+    }
+  ],
+  "workdir_root": "D:/hive-source-jobs",
+  "artifacts": {
+    "preview": {
+      "glob": "app/build/outputs/apk/debug/*.apk",
+      "label": "debug APK built from the patched source"
+    },
+    "how_to_run": "Install preview/*.apk on an emulator or phone (adb install -r). Trigger the offer banner (a newer release in the update manifest, or temporarily call showBanner) and check the whole banner sits below the status bar and the tap target is its full height.",
+    "visual": "REQUIRED: emulator banner inset and tap check; landscape/cutout runtime probe is a development override because the shipped activity is portrait-locked.",
+    "limitations": "Stacked on sj-10b4b5a5cc5b's patch (base_patch); apply that patch first. Landscape/notch capture is a separate visual step."
+  },
+  "limits": {
+    "in": 3072,
+    "out": 1024,
+    "max_repairs": 1,
+    "call_timeout_s": 120,
+    "max_edits": 4
+  },
+  "base_patch": {
+    "path": "D:/hive-source-jobs/sj-10b4b5a5cc5b/deliver/change.patch",
+    "sha256": "8ff0c269002d556614edec1153c2a37ff5ff0e5399086d83e8ca43b0daebf380",
+    "from_job": "sj-10b4b5a5cc5b"
+  },
+  "operation_key": "alarm-banner-cutout-skill-line-continuation-1",
+  "after_jobs": [
+    "sj-10b4b5a5cc5b"
+  ],
+  "_how_to_use": "After the first job has genuine passing visual evidence, run hive --store C:/hive-work/demo/c5d work skill-run --contract build/function-first/jobs/alarm-banner-cutout-skill.contract.json. This uses the pinned original source revision plus the first job patch by hash; it does not require applying or committing the provisional patch to the app repository."
+}

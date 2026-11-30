@@ -1,0 +1,87 @@
+{
+  "ran": true,
+  "maintenance": {
+    "n": 6,
+    "state": "COMPLETE",
+    "started_at": 1796081601.9866614,
+    "episodes": 13,
+    "result": {
+      "ranking": [
+        {
+          "signature": "VERIFICATION_FAILED:site.ref-extract:Independent check FAIL; output withheld",
+          "capability": "site.ref-extract",
+          "frequency": 2,
+          "impact": 2,
+          "repair_cost": 3,
+          "priority": 1.3333333328888888,
+          "samples": [
+            "j-41e9c9555733",
+            "j-83b7394f482f"
+          ],
+          "episode_ids": [
+            "episode:j-41e9c9555733",
+            "episode:j-83b7394f482f"
+          ]
+        },
+        {
+          "signature": "DISCOVERY_QUEUED:-:goal DISCOVERY_QUEUED: no typed plan from the eligible capabilities; discovery experiment d-#: BUDGE",
+          "capability": null,
+          "frequency": 1,
+          "impact": 1,
+          "repair_cost": 1,
+          "priority": 0.9999999989999999,
+          "samples": [
+            "j-98213ce7cd55"
+          ],
+          "episode_ids": [
+            "episode:j-98213ce7cd55"
+          ]
+        },
+        {
+          "signature": "OPERATOR:site.ref-resolve:wrong",
+          "capability": "site.ref-resolve",
+          "frequency": 1,
+          "impact": 1,
+          "repair_cost": 3,
+          "priority": 0.3333333332222222,
+          "samples": [
+            "fb-j-f9db14496143"
+          ],
+          "episode_ids": [
+            "episode:fb-j-f9db14496143"
+          ]
+        }
+      ],
+      "decision": "no justified change",
+      "why": "calibration token allocation remaining 4110 is below the 30000 combined tokens this work reserves; a larger allocation needs an explicit grant",
+      "unit": {
+        "tier": 2,
+        "kind": "consolidate_episode",
+        "id": "sj-b1d9707dd247!FAILED:3",
+        "did_work": true,
+        "outcome": "IMPROVEMENT_QUEUED",
+        "detail": {
+          "improvement_id": "imp-58c1e4ab74eb0e"
+        }
+      },
+      "status": "LOCAL_RESOURCE_LIMIT",
+      "cleanup": {
+        "store_bytes": 229194781,
+        "tmp_files_deleted": 0
+      },
+      "storage_bytes": 229194781,
+      "learning_status": {
+        "status": "READY",
+        "next_action": "run_improvement imp-58c1e4ab74eb0e",
+        "units": [
+          {
+            "tier": 1,
+            "kind": "run_improvement",
+            "id": "imp-58c1e4ab74eb0e"
+          }
+        ]
+      }
+    },
+    "finished_at": 1796081602.6976357
+  }
+}

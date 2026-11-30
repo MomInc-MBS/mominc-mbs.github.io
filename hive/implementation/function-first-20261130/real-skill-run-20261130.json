@@ -1,0 +1,59 @@
+{
+  "op": "alarm-banner-cutout-skill-1",
+  "at": "2026-11-30T23:26:17+00:00",
+  "stub": false,
+  "retrieved": [
+    {
+      "skill_id": "sk-d5874fbcac51",
+      "version": 1,
+      "score": 0.7
+    }
+  ],
+  "selected": "sk-d5874fbcac51",
+  "result": {
+    "state": "AWAITING_CHECK",
+    "job_id": "sj-b1d9707dd247",
+    "failure_class": null,
+    "route": null,
+    "reason": null,
+    "capture": {
+      "state": "AWAITING_CHECK",
+      "why": "the contract requires visual evidence that no accepted visual check has provided"
+    },
+    "resource_usage": {
+      "active_s": 28.912,
+      "calls": 3,
+      "in": 2411,
+      "out": 1689
+    }
+  },
+  "job": {
+    "job_id": "sj-b1d9707dd247",
+    "state": "FAILED",
+    "outcome": "FAILED",
+    "skills": {
+      "invoked": "sk-d5874fbcac51",
+      "retrieval": {
+        "ids": [
+          "sk-d5874fbcac51"
+        ],
+        "route": null,
+        "state": "ok"
+      },
+      "retrieved": [
+        "sk-d5874fbcac51"
+      ]
+    },
+    "usage": {
+      "active_s": 28.912,
+      "calls": 3,
+      "in": 2411,
+      "out": 1689
+    },
+    "leases": [
+      "rl-95b3a4b179a9",
+      "rl-137291285009",
+      "rl-e75801ff9739"
+    ]
+  }
+}

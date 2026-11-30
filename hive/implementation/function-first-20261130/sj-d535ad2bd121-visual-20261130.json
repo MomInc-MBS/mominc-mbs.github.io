@@ -1,0 +1,32 @@
+{
+  "result": "pass",
+  "checker": "Codex parent overseer",
+  "method": "emulator",
+  "device": "MYR5_Pixel_API35 Android API35, Developer options Double cutout, QA runtime landscape override",
+  "captured_at": "2026-11-30T23:37:23.343675+00:00",
+  "checks": [
+    {
+      "id": "visual",
+      "result": "pass",
+      "note": "Actual emulated cutout insets84px left/right. Before: padding24px misses cutout. Exact related HIVE APK: padding108px both sides (84+24), text top83px clears status63px, native tap callback=true."
+    }
+  ],
+  "evidence": [
+    {
+      "path": "C:\\hive-work\\cmp\\build\\function-first\\receipts\\banner-cutout-before-20261130.png",
+      "sha256": "20f1938b3fe38eaf350b44629e7d992a6c016e55f34fd2dc1d815de9dd50e6b4",
+      "note": "verified first-job APK as related baseline"
+    },
+    {
+      "path": "C:\\hive-work\\cmp\\build\\function-first\\receipts\\banner-cutout-after-20261130.png",
+      "sha256": "585dd3006a5784f81a50fe80eda1d2b6a57990bc5a53c1226a49099fe6b03e84",
+      "note": "exact related skill-executed APK"
+    }
+  ],
+  "bound": {
+    "patch_sha256": "2d02e5c6e2d8976788e1de005e05efb61fd2956d06fcc084d6391d333a0b3222",
+    "apk_sha256": "594922c47c73512c5ed7356e99fbd920bcf16ebc0a84ec238086cca886275f43",
+    "evidence_ref": "artifacts/3756ca4b923f3dab1448e5c8749c15fa5488ad641c0395d614e57ae928a543e5.json"
+  },
+  "note": "Derived development task, with teacher-assisted narrowing after initial compiler failures. App stays portrait-locked in its source; QA instrumentation overrides requested orientation only at runtime. No update-feed/download/install path or independent skill-generalization claim."
+}
