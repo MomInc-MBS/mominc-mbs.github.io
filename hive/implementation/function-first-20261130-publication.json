@@ -73,6 +73,8 @@
     "implementation/function-first-20261130/sj-10b4b5a5cc5b-visual-20261130.json": "2209a89bb35a2968f0f3de6f7a5a54ce8cc2b38e02260054fc509f12f7086f02",
     "implementation/function-first-20261130/sj-d535ad2bd121-visual-20261130.json": "6094cb05540416c263a0b10b21581052db87ed18e40f77332c32fca3af708730",
     "implementation/function-first-20261130/SOURCE_SNAPSHOT_MANIFEST.json": "fda282c7151ae3c2ec16f6583cbab0cd58ba48af3f1ce18f9e47853ef33098e2",
-    "implementation/function-first-20261130/takeover-focused-final-20261130.xml": "30d0ad4fb2a932ba08f7f7371d62bcfa6f7efe6797e3bab236b7f529db07ccf0"
-  }
+    "implementation/function-first-20261130/takeover-focused-final-20261130.xml": "30d0ad4fb2a932ba08f7f7371d62bcfa6f7efe6797e3bab236b7f529db07ccf0",
+    "implementation/function-first-20261130/claude-review-addendum-20261130.json": "c58b81eb5ee8966854e2802a924ac6f44de8c1198bf246fa99bc4383388b6955"
+  },
+  "review_addendum": "implementation/function-first-20261130/claude-review-addendum-20261130.json"
 }

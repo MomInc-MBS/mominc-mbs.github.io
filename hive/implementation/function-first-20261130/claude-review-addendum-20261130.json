@@ -1,0 +1,56 @@
+{
+  "schema": "hive-claude-review-addendum-v1",
+  "at_utc": "2026-11-30T23:57:39.443748+00:00",
+  "source_checkpoint_commit": "a44fd841a523f518b50ee99c4c1e512b8671c882",
+  "code_commit": "4f28035dcda3c55888c76587bb58f3a79ca3187a",
+  "reviews": [
+    {
+      "lane": "runtime",
+      "model": "claude-haiku-5-5",
+      "verdict": "no blocking finding",
+      "scope": "Read-only source, scheduler configuration and persisted recovery receipt; reviewer did not run tests, actions or network checks."
+    },
+    {
+      "lane": "learning",
+      "model": "claude-sonnet-5-5",
+      "verdict": "no blocking label or grounding bug in checked scope",
+      "scope": "Read-only grounding, export and two-row dataset; reviewer did not run tests or independently audit all job counters."
+    }
+  ],
+  "restart_accounting": {
+    "method": "Retrospective read-only canonical Store query, not a contemporaneous before/after counter snapshot.",
+    "canonical_store": "C:/hive-work/demo/c5d",
+    "first_scheduled_start_utc": "2026-11-30T23:37:55+00:00",
+    "latest_persisted_lease_settlement_utc": "2026-11-30T23:33:50.261763+00:00",
+    "reservations_at_or_after_first_scheduled_start": 0,
+    "unsettled_leases": 0,
+    "current_settled": {
+      "active_s": 525.479,
+      "calls": 71,
+      "in": 194112,
+      "out": 38300
+    },
+    "current_reserved": {
+      "active_s": 0.0,
+      "calls": 0,
+      "in": 0,
+      "out": 0
+    },
+    "matches_published_post_restart_checkpoint": true,
+    "ceilings_match_published_checkpoint": true,
+    "calibration_matches_published_checkpoint": true,
+    "grants": 0,
+    "calibration_remaining_tokens": 3249,
+    "interpretation": "All persisted lease activity predates the scheduled restart; present counters equal the published post-restart checkpoint. The original receipt alone did not demonstrate counter preservation. No host reboot or original Task Scheduler trigger provenance is claimed."
+  },
+  "deferred_nonblocking_nits": [
+    "grounded_failure strips ! while grounded_episode strips ! and #. Current export supplies a base id; normalize before accepting a #visual caller.",
+    "_regions ignores end_anchor unless anchor is supplied. Current anchored contracts are unaffected."
+  ],
+  "limitations": [
+    "Two real labels in one source group do not support held-out evaluation or learning gain.",
+    "Candidate regression remains resource-blocked; no allowance renewed."
+  ],
+  "no_new_runtime_inference": true,
+  "function_complete": false
+}
