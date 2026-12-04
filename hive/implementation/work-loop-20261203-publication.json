@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "status": "OBSERVED_WORK_LOOP_AND_RESTART_REUSE_VERIFIED",
+  "source_commit": "afab2e6b26264c77b1523a9ba6b08600a0f718b7",
+  "branch": "build/prototype",
+  "campaign_id": "c5d-20261128",
+  "runtime_version": "work-loop source checkpoint afab2e6",
+  "function_complete": false,
+  "handoff_next_build_accepted": true,
+  "task_accepted": true,
+  "learning_gain_demonstrated": false,
+  "parameter_learning_gain_demonstrated": false,
+  "download": "downloads/HIVE_Work_Loop_Source_afab2e6.zip",
+  "download_sha256": "b571d1e916209b8ae4629bf950cf251ea354f53981d757b3fbdd9fbde05fec91",
+  "download_bytes": 42486762,
+  "source_snapshot_manifest": "implementation/work-loop-20261203/SOURCE_SNAPSHOT_MANIFEST.json",
+  "snapshot_file_count": 1376,
+  "package_scope": "Clean tracked public source checkpoint. Established allowlist excludes private stores, keys, holdouts and some historical laboratory assets. Not a replacement general runtime release.",
+  "verification": {
+    "prior_focused_regression": "85 passed before final focused fixes; overlapping count",
+    "final_focused": "20 passed",
+    "exported_source": "20 passed",
+    "cli_e2e": "2 passed; Tester Army 0.21.1; zero model calls",
+    "real_jobs": [
+      "wo-ddf09478cce9f9e2",
+      "wo-0e44258b7f959909"
+    ],
+    "scheduled_restart_reuse": true,
+    "host_reboot": false,
+    "browser_visual": false,
+    "model_improvement_evaluation": "NOT_PERFORMED"
+  },
+  "new_runtime_model_calls": 0,
+  "processed_model_tokens": 0,
+  "accepted_per_10000_tokens": null,
+  "resources": {
+    "amendment": "A1-resource-leases",
+    "remaining": {
+      "in": 7805888,
+      "out": 961700,
+      "active_s": 374.521,
+      "tokens_calibration": 3249
+    },
+    "ceilings": {
+      "active_s": 900,
+      "in": 8000000,
+      "out": 1000000
+    },
+    "live_leases": [],
+    "unknown_leases": []
+  },
+  "cost_scope": "Runtime model calls and tokens zero. Coding/review/invoice service costs unknown. No resource grant or paid runtime dispatch.",
+  "previews": [
+    {
+      "filename": "MOM_coach_setup_Preview_20261203.zip",
+      "sha256": "9a15a329ab3ba0e3b0baedcc673705a60e3c83e93cc0291a17b9cdeb7219d1c2",
+      "bytes": 11462,
+      "files": 10,
+      "download": "downloads/MOM_coach_setup_Preview_20261203.zip",
+      "job_id": "wo-ddf09478cce9f9e2"
+    },
+    {
+      "filename": "MOM_gala_Preview_20261203.zip",
+      "sha256": "a943c2aafcb5648999ee1a74ef1e82839c2058ceacc6345662079c1d3a56edb4",
+      "bytes": 1530667,
+      "files": 32,
+      "download": "downloads/MOM_gala_Preview_20261203.zip",
+      "job_id": "wo-0e44258b7f959909"
+    }
+  ],
+  "unmet": [
+    "One level of CSS references only; no srcset, nested imports, generated URLs or visual acceptance.",
+    "Missing assets are audit findings; a ZIP matching the selected folder need not be a standalone offline site.",
+    "Trusted registry tools run with local user access; opaque adapter usage is unknown, including interruption.",
+    "Rule-based action selection and retained sequences; no new model weights or autonomous adapter authoring."
+  ],
+  "files": {
+    "implementation/work-loop-20261203/acceptance.json": "465a2794d3325410273ee51e8785ed6e92fa435f7223113e3e03ddb385631b87",
+    "implementation/work-loop-20261203/checks.xml": "e438afe819f46abc3ae7d4ebdeaa7f290f051ec1acbba0a25daa56b4d3d92c43",
+    "implementation/work-loop-20261203/coach-setup-audit.json": "e4051ae2b355617eb9ae71803b60aded9fc977e07858edb04cb20ee566003b29",
+    "implementation/work-loop-20261203/coach-setup-audit.md": "a49c7a320f39898913be2b60b394d253223e0d5fc4f98e9b7c2962dce1b9e18b",
+    "implementation/work-loop-20261203/coach-setup-inventory.json": "675f0c7f2838e9d4e70358e43ebd888a69baed16b61f4195af0bd12926047e81",
+    "implementation/work-loop-20261203/e2e-report.json": "fad9d5fc48b8cda626a5c856d04a62de7869791b629d5a66b42ee95c19928986",
+    "implementation/work-loop-20261203/exported-checks.xml": "edf1be23329c8189a822cd9b6256831c0c145d50b253c8d43773d049b6da8609",
+    "implementation/work-loop-20261203/gala-audit.json": "b57cb0f7744d26e47b20f9c5c1212ff66c016ac9650b54dfab5eba9a0297a5b0",
+    "implementation/work-loop-20261203/gala-audit.md": "89f2812119875bff637849847b0e4b5a6958ce83b0ec57bfe64aab6c8f015681",
+    "implementation/work-loop-20261203/gala-inventory.json": "c115445848383385f078c734d78692a26aaa5c8ab54d6f370e37105e5f1cc1da",
+    "implementation/work-loop-20261203/SOURCE_SNAPSHOT_MANIFEST.json": "521af992433fb7ddd936789d02d0d5a03685ae6ec81dd9bc21f7dde3b012f502",
+    "implementation/work-loop-20261203/WORK_ORDER_RUNBOOK.md": "0a6db1e73a0a9faff63f529115c7561f0c7ac7262cc1e0784305fa261821b6b1"
+  }
+}

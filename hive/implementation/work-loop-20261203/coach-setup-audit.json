@@ -1,0 +1,33 @@
+{
+  "action": "styles",
+  "coverage": {
+    "css_files_examined": [
+      "onboarding.css"
+    ],
+    "css_url_level": true
+  },
+  "external": [],
+  "index_sha256": "b783429f4a29dbf53b333b156c28cc0636ca48ca9fcbd33e97104514c1fede7e",
+  "references": [
+    {
+      "path": "onboarding.css",
+      "reference": "onboarding.css",
+      "source": "html",
+      "status": "present"
+    },
+    {
+      "path": "setup.mjs",
+      "reference": "setup.mjs",
+      "source": "html",
+      "status": "present"
+    },
+    {
+      "path": "tv/retro-pointer.js",
+      "reference": "/tv/retro-pointer.js",
+      "source": "html",
+      "status": "missing"
+    }
+  ],
+  "schema": 1,
+  "scope": "index.html local href/src/poster/data; styles adds inline and linked CSS url() one level; no srcset, imports, generated URLs, or nested page traversal"
+}

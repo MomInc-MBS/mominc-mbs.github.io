@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-03",
   "note": "Authoritative source for current pointers on the home page, STATUS, llms.txt and build-manifest.json. Older notes keep their original claims and dates.",
   "latest_accepted_evidence": {
     "note_id": "M2",
@@ -22,10 +22,10 @@
     "summary": "Usable locally on one Windows host: goals for convert, merge and inventory-diff through the console; the learning loop ran once on one real workload and ties a scripted baseline (mechanism, not advantage); trusted local scope, not production-approved; Level A not accepted, Level B untested; the owner later raised the project spending ceiling from $120 to $220 (25 Nov) and $400 (26 Nov)."
   },
   "latest_engineering_checkpoint": {
-    "note_id": "FUNCTIONFIRST2",
-    "title": "Function-first source a44fd84: core workflow connected",
-    "status": "CORE_WORKFLOW_CONNECTED_SPECIALIST_COLLECTING_DATA",
-    "summary": "30 Nov: first MOM banner APK and narrowed related skill-executed artifact accepted on emulator. Real failure/success labels, idle adaptation candidate and scheduled process restart checked. 101 focused checks pass; specialist still needs varied data, candidate regression is resource-blocked; no learning-gain claim.",
-    "publication_manifest": "implementation/function-first-20261130-publication.json"
+    "note_id": "WORKLOOP",
+    "title": "Observed work loop afab2e6: real MOM delivery and restart reuse",
+    "status": "OBSERVED_WORK_LOOP_AND_RESTART_REUSE_VERIFIED",
+    "summary": "3 Dec: ordered tool jobs integrated with the existing Store and supervisor. Two real MOM folders produced verified audits, admitted inventories and byte-faithful ZIPs; second site reused the successful route after scheduled restart. Zero runtime model calls; source checkpoint and scoped evidence, no model-learning gain claim.",
+    "publication_manifest": "implementation/work-loop-20261203-publication.json"
   }
 }

@@ -9,7 +9,7 @@
   "operational_readiness_id": "CONNECTED",
   "current_status": {
     "schema_version": 1,
-    "as_of": "2026-11-30",
+    "as_of": "2026-12-03",
     "note": "Authoritative source for current pointers on the home page, STATUS, llms.txt and build-manifest.json. Older notes keep their original claims and dates.",
     "latest_accepted_evidence": {
       "note_id": "M2",
@@ -31,11 +31,11 @@
       "summary": "Usable locally on one Windows host: goals for convert, merge and inventory-diff through the console; the learning loop ran once on one real workload and ties a scripted baseline (mechanism, not advantage); trusted local scope, not production-approved; Level A not accepted, Level B untested; the owner later raised the project spending ceiling from $120 to $220 (25 Nov) and $400 (26 Nov)."
     },
     "latest_engineering_checkpoint": {
-      "note_id": "FUNCTIONFIRST2",
-      "title": "Function-first source a44fd84: core workflow connected",
-      "status": "CORE_WORKFLOW_CONNECTED_SPECIALIST_COLLECTING_DATA",
-      "summary": "30 Nov: first MOM banner APK and narrowed related skill-executed artifact accepted on emulator. Real failure/success labels, idle adaptation candidate and scheduled process restart checked. 101 focused checks pass; specialist still needs varied data, candidate regression is resource-blocked; no learning-gain claim.",
-      "publication_manifest": "implementation/function-first-20261130-publication.json"
+      "note_id": "WORKLOOP",
+      "title": "Observed work loop afab2e6: real MOM delivery and restart reuse",
+      "status": "OBSERVED_WORK_LOOP_AND_RESTART_REUSE_VERIFIED",
+      "summary": "3 Dec: ordered tool jobs integrated with the existing Store and supervisor. Two real MOM folders produced verified audits, admitted inventories and byte-faithful ZIPs; second site reused the successful route after scheduled restart. Zero runtime model calls; source checkpoint and scoped evidence, no model-learning gain claim.",
+      "publication_manifest": "implementation/work-loop-20261203-publication.json"
     }
   },
   "current_release": {
@@ -292,12 +292,18 @@
       "path": "updates/HIVE_Function_First_Continuation_2026-11-30.md",
       "date": "2026-11-30",
       "sha256": "6dc64d9c7b5d85b2a3edbf3976dbc74f97a93572b403e498bf350a3a6dba9106"
+    },
+    {
+      "id": "WORKLOOP",
+      "path": "updates/HIVE_Observed_Work_Loop_2026-12-03.md",
+      "date": "2026-12-03",
+      "sha256": "7780e41a50d10d4c1a1455655d81e2f7530b18ab81ec4bf0915867a0c8e12844"
     }
   ],
   "source_zip_sha256": "2b726d055a17a25495854890d8d0001cb791006273e0f8eb5515788b7e00c61a",
   "counts": {
-    "research_pages": 324,
-    "graph_edges": 2560,
+    "research_pages": 325,
+    "graph_edges": 2562,
     "originals": 19
   },
   "scope": "Static research reference plus executable local model/tool controller evidence. No production model runtime or compounding-learning claim."

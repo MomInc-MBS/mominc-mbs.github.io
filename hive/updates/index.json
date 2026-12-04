@@ -4,7 +4,7 @@
   {
    "id": "CODER",
    "path": "updates/HIVE_Coder_Information_Packet_2026-11-20.md",
-   "title": "Coder directions \u2014 revision 0.4",
+   "title": "Coder directions â€” revision 0.4",
    "type": "build",
    "status": "proposed",
    "evidence_status": "proposed_implementation",
@@ -194,7 +194,7 @@
   {
    "id": "PROTOTYPE",
    "path": "implementation/AUTONOMOUS_V01.md",
-   "title": "Autonomous local prototype \u2014 v0.1",
+   "title": "Autonomous local prototype â€” v0.1",
    "type": "build",
    "status": "measured",
    "evidence_status": "measured",
@@ -213,7 +213,7 @@
   {
    "id": "CONTROLLER",
    "path": "implementation/ADAPTIVE_V02.md",
-   "title": "Adaptive verified controller \u2014 v0.2",
+   "title": "Adaptive verified controller â€” v0.2",
    "type": "build",
    "status": "measured",
    "evidence_status": "measured",
@@ -341,7 +341,7 @@
   {
    "id": "OPERATIONAL",
    "path": "updates/HIVE_Operational_Prototype_2026-11-22.md",
-   "title": "Operational Workflow \u2014 0.4.0.dev1",
+   "title": "Operational Workflow â€” 0.4.0.dev1",
    "type": "build",
    "status": "measured",
    "evidence_status": "measured",
@@ -401,7 +401,7 @@
    "id": "DIRECTION",
    "source_id": "HIVE-OWNER-DECISIONS-2026-11-22",
    "path": "updates/HIVE_Owner_Decisions_2026-11-22.md",
-   "title": "Owner decisions \u2014 22 November 2026",
+   "title": "Owner decisions â€” 22 November 2026",
    "type": "framework",
    "status": "decided",
    "evidence_status": "owner_decision_record",
@@ -684,6 +684,26 @@
     "function-first",
     "prototype",
     "evidence"
+   ]
+  },
+  {
+   "id": "WORKLOOP",
+   "source_id": "HIVE-OBSERVED-WORK-LOOP-2026-12-03",
+   "path": "updates/HIVE_Observed_Work_Loop_2026-12-03.md",
+   "title": "Observed work loop: real MOM delivery and reuse after restart",
+   "type": "framework",
+   "status": "measured",
+   "evidence_status": "measured_engineering_result",
+   "implementation_status": "partial",
+   "date": "2026-12-03",
+   "citation_label": "HIVE observed work loop (3 December 2026)",
+   "sha256": "7780e41a50d10d4c1a1455655d81e2f7530b18ab81ec4bf0915867a0c8e12844",
+   "tags": [
+    "hive",
+    "work-orders",
+    "prototype",
+    "evidence",
+    "workflow-reuse"
    ]
   }
  ],
@@ -1581,6 +1601,16 @@
   {
    "source": "FUNCTIONFIRST",
    "target": "FUNCTIONFIRST2",
+   "relation": "related_to"
+  },
+  {
+   "source": "STATUS",
+   "target": "WORKLOOP",
+   "relation": "related_to"
+  },
+  {
+   "source": "FUNCTIONFIRST2",
+   "target": "WORKLOOP",
    "relation": "related_to"
   }
  ],

@@ -1,0 +1,118 @@
+{
+  "action": "styles",
+  "coverage": {
+    "css_files_examined": [
+      "armory.css",
+      "gala.css"
+    ],
+    "css_url_level": true
+  },
+  "external": [],
+  "index_sha256": "04cbd3cbeb2afbd0fea28aafa30a8686803afbeadf434c717a2997cb020dddd2",
+  "references": [
+    {
+      "path": "handborne/fonts/anton.ttf",
+      "reference": "/handborne/fonts/anton.ttf",
+      "source": "css:gala.css",
+      "status": "missing"
+    },
+    {
+      "path": "handborne/fonts/vt323.ttf",
+      "reference": "/handborne/fonts/vt323.ttf",
+      "source": "css:gala.css",
+      "status": "missing"
+    },
+    {
+      "path": "armory.css",
+      "reference": "armory.css?v=menus1",
+      "source": "html",
+      "status": "present"
+    },
+    {
+      "path": "gala.css",
+      "reference": "gala.css?v=menus1",
+      "source": "html",
+      "status": "present"
+    },
+    {
+      "path": "gala/weapon-station.css",
+      "reference": "/gala/weapon-station.css?v=training1",
+      "source": "html",
+      "status": "missing"
+    },
+    {
+      "path": "play/djscratch",
+      "reference": "/play/djscratch/",
+      "source": "html",
+      "status": "missing"
+    },
+    {
+      "path": "shader-effects.css",
+      "reference": "/shader-effects.css",
+      "source": "html",
+      "status": "missing"
+    },
+    {
+      "path": "shader-entry.mjs",
+      "reference": "/shader-entry.mjs",
+      "source": "html",
+      "status": "missing"
+    },
+    {
+      "path": "tv",
+      "reference": "/tv/?ch=goon",
+      "source": "html",
+      "status": "missing"
+    },
+    {
+      "path": "tv/assets/mom-inc-mark.png",
+      "reference": "/tv/assets/mom-inc-mark.png",
+      "source": "html",
+      "status": "missing"
+    },
+    {
+      "path": "tv/dj-identity.js",
+      "reference": "/tv/dj-identity.js",
+      "source": "html",
+      "status": "missing"
+    },
+    {
+      "path": "tv/game-loader.js",
+      "reference": "/tv/game-loader.js?v=1",
+      "source": "html",
+      "status": "missing"
+    },
+    {
+      "path": "tv/mbs-channels.js",
+      "reference": "/tv/mbs-channels.js",
+      "source": "html",
+      "status": "missing"
+    },
+    {
+      "path": "tv/phone-layout.js",
+      "reference": "/tv/phone-layout.js",
+      "source": "html",
+      "status": "missing"
+    },
+    {
+      "path": "tv/retro-pointer.js",
+      "reference": "/tv/retro-pointer.js",
+      "source": "html",
+      "status": "missing"
+    },
+    {
+      "path": "tv/run-progress.js",
+      "reference": "/tv/run-progress.js",
+      "source": "html",
+      "status": "missing"
+    },
+    {
+      "path": "tv/state.js",
+      "reference": "/tv/state.js?mbs-rev=visit-hour-2",
+      "source": "html",
+      "status": "missing"
+    }
+  ],
+  "schema": 1,
+  "scope": "index.html local href/src/poster/data; styles adds inline and linked CSS url() one level; no srcset, imports, generated URLs, or nested page traversal"
+}
