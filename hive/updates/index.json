@@ -705,6 +705,26 @@
     "evidence",
     "workflow-reuse"
    ]
+  },
+  {
+   "id": "COMPOSITION",
+   "source_id": "HIVE-COMPOSITION-BUILD-2026-12-03",
+   "path": "updates/HIVE_Compositional_Build_2026-12-03.md",
+   "title": "Compositional build: verified work, retained recipes and remaining blockers",
+   "type": "framework",
+   "status": "measured",
+   "evidence_status": "measured_engineering_result",
+   "implementation_status": "partial",
+   "date": "2026-12-03",
+   "citation_label": "HIVE compositional checkpoint 0c1dfbb (3 December 2026)",
+   "sha256": "5f2149cf792140c1e39421a2adaa8fe329941d09a279f9c2c8d481c49317f787",
+   "tags": [
+    "hive",
+    "composition",
+    "procedure-learning",
+    "evidence",
+    "resource-governance"
+   ]
   }
  ],
  "edges": [
@@ -1611,6 +1631,16 @@
   {
    "source": "FUNCTIONFIRST2",
    "target": "WORKLOOP",
+   "relation": "related_to"
+  },
+  {
+   "source": "STATUS",
+   "target": "COMPOSITION",
+   "relation": "related_to"
+  },
+  {
+   "source": "WORKLOOP",
+   "target": "COMPOSITION",
    "relation": "related_to"
   }
  ],

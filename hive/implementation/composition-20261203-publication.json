@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "status": "PARTIAL_COMPOSITION_BUILD",
+  "source_commit": "0c1dfbb2bfc9b15e79e1c46c6935912c4233cfcf",
+  "branch": "build/prototype",
+  "campaign_id": "c5d-20261128",
+  "runtime_version": "compositional source checkpoint 0c1dfbb",
+  "function_complete": false,
+  "integrated_release_complete": false,
+  "research_task_complete": false,
+  "parameter_learning_gain_demonstrated": false,
+  "procedural_improvement": "Small original/changed-input comparison and later ordinary-request reuse verified; provisional; rollback tested.",
+  "download": "downloads/HIVE_Composition_Source_0c1dfbb.zip",
+  "download_sha256": "75f49397000ae8926d6565e524c00a2157916650a03f99bdac20cacb90584c7b",
+  "download_bytes": 42764500,
+  "source_snapshot_manifest": "implementation/composition-20261203/SOURCE_SNAPSHOT_MANIFEST.json",
+  "snapshot_file_count": 1404,
+  "package_scope": "Clean tracked public source checkpoint. Private stores, keys, private holdouts and untracked history excluded. Local provider, training and pinned MOM worker assets are external dependencies. This does not replace the accepted runtime pointer.",
+  "verification": {
+    "final_focused": {
+      "passed": 149,
+      "skipped": 1,
+      "failures": 0,
+      "seconds": 66.299
+    },
+    "exported_source": {
+      "passed": 36,
+      "skipped": 0,
+      "failures": 0,
+      "seconds": 16.536
+    },
+    "cli_e2e": "2 final journeys passed; Tester Army CLI engine; no browser trace claimed",
+    "real_work": {
+      "coach": "VERIFIED",
+      "gala": "VERIFIED",
+      "research": "BLOCKED",
+      "research-required": "BLOCKED",
+      "research-bounded": "BLOCKED",
+      "later": "VERIFIED"
+    },
+    "continuity": {
+      "checkpoint_state": "PAUSED",
+      "checkpoint_cursor": 1,
+      "completed_step_unchanged": true,
+      "old_supervisor_pid": 28172,
+      "restarted_supervisor_pid": 5588,
+      "later_request_used_retained_recipe": true,
+      "later_process": true,
+      "host_reboot": false,
+      "rollback": {
+        "from": "artifacts/56d3c7ab85bc5ffeeea993e5243a6dac51d0069e616802609762b3c1fc40a32b.json",
+        "to": "artifacts/bdc8a7e45d18b35ec928786e34fe09de88514682cfc9bc61cd386d247a9609b9.json",
+        "reason": "Verify restoration after accepted recipe was used on ordinary work; keep recorded comparisons",
+        "at": "2026-12-04T04:44:08+00:00"
+      },
+      "final_supervisor": {
+        "control": {
+          "pause": false,
+          "stop": false
+        },
+        "pid": 3240,
+        "alive": true,
+        "heartbeat_at": 1796359881.7284906,
+        "episodes": 13,
+        "maintenance_runs": 9,
+        "source_jobs": 7
+      }
+    },
+    "obs": "actual loaded OBS scene/browser workload alongside inference; no recording/stream throughput test"
+  },
+  "runtime": {
+    "actual_provider_calls": 27,
+    "reservation_settlements": 28,
+    "processed_tokens": 22960,
+    "input_tokens": 18308,
+    "output_tokens": 4652,
+    "active_s": 210.357,
+    "remaining_tokens": 1040,
+    "window_end": "2026-12-04T04:55:27Z",
+    "additional_paid_api_spend": 0,
+    "development_tokens_used": null,
+    "development_remainder": null,
+    "development_meter": "unavailable; no fabricated total",
+    "codex_worker_dispatches": 5,
+    "pre_dispatch_reconciliation": {
+      "active_s": 6.347,
+      "category": "local_inference",
+      "desktop_profile": {
+        "limits": {
+          "disk_reserve_mib": 512,
+          "gpu_reserve_mib": 1024,
+          "incremental_request_mib": 512,
+          "note": "Conservative admission headroom; measured resident GPU usage includes the existing model and desktop. Request increment is an estimate, not a second copy of weights.",
+          "ram_reserve_mib": 2048,
+          "schema": 1
+        },
+        "measured": {
+          "at": 1796358882.7667985,
+          "disk_free_mib": 3710,
+          "gpu_free_mib": 3061,
+          "gpu_total_mib": 16303,
+          "gpu_used_mib": 13242,
+          "obs_running": true,
+          "ram_available_mib": 7910
+        },
+        "profile": "interactive_obs",
+        "resident_policy": "keep current base; one heavy lease; no automatic model swaps"
+      },
+      "expires_at": 1796360682.414082,
+      "fixture": false,
+      "in": 970,
+      "op_key": "wo-15490bd1f889e959:composition:choose:0:1:0:0",
+      "out": 1024,
+      "outcome": "not_dispatched",
+      "pid": 32116,
+      "reserved_at": 1796358882.414082,
+      "rid": "rl-849f0948a4a7",
+      "settled_at": 1796358887.0124805,
+      "settled_usage": {
+        "in": 0,
+        "out": 0,
+        "active_s": 6.347
+      },
+      "state": "SETTLED",
+      "timeout_s": 120,
+      "reconciliations": [
+        {
+          "before": {
+            "active_s": 120.0,
+            "in": 970,
+            "out": 1024
+          },
+          "after": {
+            "in": 0,
+            "out": 0,
+            "active_s": 6.347
+          },
+          "authority": "Operator correction from verified pre-dispatch evidence; no increase to authorized 24000 token cap",
+          "evidence": {
+            "job": "wo-15490bd1f889e959",
+            "reason": "campaign day 5 attempt cap reached",
+            "model_calls_file_exists": false,
+            "spend_ledger": [
+              {
+                "cost_usd": 0.0,
+                "kind": "reservation",
+                "model": "openai/gpt-oss-20b",
+                "prev_sha256": "",
+                "reservation_id": "1adca5e6c5164ce4859ae51034a9ea23",
+                "run_id": "m2-1796358882-7bd0",
+                "seq": 0,
+                "task_id": "source_edit#1"
+              },
+              {
+                "kind": "release",
+                "prev_sha256": "8cf3f6f5ec678ff78c656c597acf4234db143416335ff45c3557bc174b10a6d9",
+                "reservation_id": "1adca5e6c5164ce4859ae51034a9ea23",
+                "seq": 1
+              }
+            ],
+            "bugfix": "source_call now checks dispatch_ticket.used"
+          },
+          "at": "2026-12-04T04:39:47+00:00"
+        }
+      ]
+    },
+    "legacy_source_job_tokens": 10425
+  },
+  "authorization": {
+    "authority": "Ian: Authorize these build limits (2026-12-03): 120000 development tokens, up to 12 Codex worker dispatches, 1800-second local validation capped at 24000 runtime tokens, USD 0 additional paid API spend.",
+    "development_token_cap": 120000,
+    "worker_dispatch_cap": 12,
+    "worker_dispatches": 5,
+    "local_validation_seconds": 1800,
+    "runtime_tokens": 24000,
+    "additional_paid_api_spend": 0,
+    "prior_development_remainder": "unknown; not reset or claimed available",
+    "development_meter": "provider usage telemetry unavailable to this agent; no fabricated used/remainder total",
+    "workers": "Codex gpt-6.1-sol, explicit authorized fallback from Ruflo heuristic/default recommendations",
+    "runtime_window": "starts only on explicit open action; idempotent authorization id"
+  },
+  "previews": [
+    {
+      "filename": "coach-preview.zip",
+      "bytes": 11462,
+      "sha256": "a333beae90c72c0c60dad17152378415784d288e914fabd38da3c92f258ef21f",
+      "download": "downloads/HIVE_Composition_Coach_Preview_20261203.zip",
+      "label": "coach",
+      "job_id": "wo-ad237d1c0f915492"
+    },
+    {
+      "filename": "gala-preview.zip",
+      "bytes": 1530667,
+      "sha256": "7b3bbec75dea488ce00381874808641f2101fb9590b45baf501b22b937f7d255",
+      "download": "downloads/HIVE_Composition_Gala_Preview_20261203.zip",
+      "label": "gala",
+      "job_id": "wo-89db87a1e7d696de"
+    },
+    {
+      "filename": "later-preview.zip",
+      "bytes": 11462,
+      "sha256": "9b4a1502a1d74aee86a655038c88d24255053c773af7626373ac49b2e5c41f8c",
+      "download": "downloads/HIVE_Composition_Later_Preview_20261203.zip",
+      "label": "later",
+      "job_id": "wo-030ddb1c913e836d"
+    }
+  ],
+  "unmet": [
+    "Research source retrieval worked, but the research-dependent task did not finish within the authorized resources.",
+    "No adapter tensors trained or served; four qualified examples from two input groups.",
+    "OpenGame native service/project integration unverified; owned HTML/MP4 consumers verified.",
+    "Small deterministic recipe comparison; no general intelligence or parameter-learning gain claim."
+  ],
+  "next_action": "Resume the saved research correction after a new explicitly authorized runtime window; no automatic renewal",
+  "files": {
+    "implementation/composition-20261203/acceptance.json": "5d008d01b581d79b9c4a920f68f2271044a02b827853f99dc83264af1c114ae9",
+    "implementation/composition-20261203/authorization.json": "9d5327394dab14e22fb459522f0ce4167ea55732709f9aeff161968181919f38",
+    "implementation/composition-20261203/checks.xml": "4d63636f9fb0b93d2a2f2c7bf215495023f5a22203baf62443d74493e9ccfc1f",
+    "implementation/composition-20261203/coach-audit.md": "a49c7a320f39898913be2b60b394d253223e0d5fc4f98e9b7c2962dce1b9e18b",
+    "implementation/composition-20261203/COMPOSITION_CHECKPOINT_2026-12-03.md": "7e61b60e853de08616fadec5d541091dd479322334f4ca9457bf48b987dbbdc9",
+    "implementation/composition-20261203/COMPOSITION_RUNBOOK.md": "ab8dfb6fd5fc51f7822d405db0364d2f4028eb255dd935b3874287bbcc659591",
+    "implementation/composition-20261203/consolidation.json": "e94ef22e3cdc2d18ac62ef54fbac21bcb6966f00f73221976a6438c199def850",
+    "implementation/composition-20261203/e2e-report.json": "866f24b3b9c35034be97c6924c51dc5e55b0d9eb015c85e57d960f3bf3d8db22",
+    "implementation/composition-20261203/exported-checks.xml": "5ad0d8dcd0ea4c313ecf2bbe899b329bfedc59e5f68579e7dec710cab1167e2d",
+    "implementation/composition-20261203/gala-audit.md": "89f2812119875bff637849847b0e4b5a6958ce83b0ec57bfe64aab6c8f015681",
+    "implementation/composition-20261203/HIVE_Compositional_Intelligence_Build_Path_2026-12-03.md": "4d506f72c0ad7e51774aead3401c7d50ff3ec7271d579cec888967ee382c8f89",
+    "implementation/composition-20261203/later-audit.md": "a49c7a320f39898913be2b60b394d253223e0d5fc4f98e9b7c2962dce1b9e18b",
+    "implementation/composition-20261203/recipes.json": "1e6017cb4135431a0720fca307aa8560709f1e41c7d47ec54849b5ea4dfda424",
+    "implementation/composition-20261203/resources.json": "518f01b4ce8cb0ed043ff3fefdedceee38388129244f44e74af19d19d91eb38d",
+    "implementation/composition-20261203/SOURCE_SNAPSHOT_MANIFEST.json": "e8f61e72e29cd376d8fcdfc4c3d027fa47a246b46efc067b5e75167ed25d62cd"
+  }
+}

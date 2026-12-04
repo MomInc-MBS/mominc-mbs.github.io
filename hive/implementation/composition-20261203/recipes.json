@@ -1,0 +1,271 @@
+{
+  "recipes": {
+    "artifacts/0ac6d6854bb92a88f1614a9e45237a4d6f37fd769aca52d3691712d5c2bfb2f1.json": {
+      "family": "f6ca7884a18f1010a2a8ad45",
+      "language": "en",
+      "limits": {
+        "corrective_cycles": 2,
+        "model_calls": 10,
+        "source_reads": 6,
+        "tokens": 24000,
+        "tool_actions": 12
+      },
+      "mode": "local",
+      "parent": null,
+      "perspective": "minimal_change",
+      "provider": "existing:m2_model.source_call",
+      "reply_tokens": 128,
+      "retrieval": "verified_same_family",
+      "roles": [
+        "proposer",
+        "checker"
+      ],
+      "schema": 1,
+      "selection": "observer_first",
+      "tools": [
+        "site.audit"
+      ]
+    },
+    "artifacts/3c0d0d34dbd4cdc2d7b6773da3ea37db8cb3c846175e2bd731ae151d5ca4f36e.json": {
+      "family": "677f656c0f09a13500f3ac20",
+      "language": "en",
+      "limits": {
+        "corrective_cycles": 2,
+        "model_calls": 10,
+        "source_reads": 6,
+        "tokens": 24000,
+        "tool_actions": 12
+      },
+      "mode": "local",
+      "parent": null,
+      "perspective": "minimal_change",
+      "provider": "existing:m2_model.source_call",
+      "retrieval": "verified_same_family",
+      "roles": [
+        "proposer",
+        "checker"
+      ],
+      "schema": 1,
+      "selection": "observer_first",
+      "tools": [
+        "site.audit",
+        "site.preview"
+      ]
+    },
+    "artifacts/56d3c7ab85bc5ffeeea993e5243a6dac51d0069e616802609762b3c1fc40a32b.json": {
+      "cycle_id": "cycle-d649364d3af30c2d7fe0",
+      "family": "677f656c0f09a13500f3ac20",
+      "language": "en",
+      "limits": {
+        "corrective_cycles": 2,
+        "model_calls": 10,
+        "source_reads": 6,
+        "tokens": 24000,
+        "tool_actions": 12
+      },
+      "mode": "replay",
+      "parent": "artifacts/3c0d0d34dbd4cdc2d7b6773da3ea37db8cb3c846175e2bd731ae151d5ca4f36e.json",
+      "perspective": "minimal_change",
+      "preferred_actions": [
+        "styles",
+        "package"
+      ],
+      "provider": "existing:m2_model.source_call",
+      "retrieval": "verified_same_family",
+      "roles": [
+        "proposer",
+        "checker"
+      ],
+      "schema": 1,
+      "selection": "observer_first",
+      "tools": [
+        "site.audit",
+        "site.preview"
+      ]
+    },
+    "artifacts/bdc8a7e45d18b35ec928786e34fe09de88514682cfc9bc61cd386d247a9609b9.json": {
+      "cycle_id": "cycle-4af9b41507e9d9a4f46c",
+      "family": "677f656c0f09a13500f3ac20",
+      "language": "en",
+      "limits": {
+        "corrective_cycles": 2,
+        "model_calls": 10,
+        "source_reads": 6,
+        "tokens": 24000,
+        "tool_actions": 12
+      },
+      "mode": "replay",
+      "parent": "artifacts/3c0d0d34dbd4cdc2d7b6773da3ea37db8cb3c846175e2bd731ae151d5ca4f36e.json",
+      "perspective": "minimal_change",
+      "preferred_actions": [
+        "styles",
+        "package"
+      ],
+      "provider": "existing:m2_model.source_call",
+      "retrieval": "verified_same_family",
+      "roles": [
+        "proposer",
+        "checker"
+      ],
+      "schema": 1,
+      "selection": "observer_first",
+      "tools": [
+        "site.audit",
+        "site.preview"
+      ]
+    }
+  },
+  "last_retained_update": {
+    "job_id": "wo-030ddb1c913e836d",
+    "kind": "procedure",
+    "ref": "artifacts/5ed4ecaab094e374b741f9f028a599ef938b8d67216e157c063fb9628b0f3bff.json"
+  },
+  "improvement_cycles": {
+    "cycle-4af9b41507e9d9a4f46c": {
+      "acceptance": "unchanged built-in observers; original and changed input both verified; fewer retries or model calls on original input",
+      "candidate": "artifacts/bdc8a7e45d18b35ec928786e34fe09de88514682cfc9bc61cd386d247a9609b9.json",
+      "created_at": "2026-12-04T04:29:41+00:00",
+      "deadline": 1796360381.0030353,
+      "family": "677f656c0f09a13500f3ac20",
+      "fresh_input": "D:\\HIVE-operator-inputs\\mom-site\\0b3854a\\gala",
+      "id": "cycle-4af9b41507e9d9a4f46c",
+      "jobs": [
+        "wo-5b8cfd4fe72d6379",
+        "wo-00f38065d8f38117"
+      ],
+      "limits": {
+        "challengers": 2,
+        "wall_s": 1800
+      },
+      "origin_definition": "artifacts/02bba15bc563cab7a5b3c3a75280f91f4181c59d3047bacff7e536105a65e0a8.json",
+      "origin_job": "wo-ad237d1c0f915492",
+      "parent": "artifacts/3c0d0d34dbd4cdc2d7b6773da3ea37db8cb3c846175e2bd731ae151d5ca4f36e.json",
+      "reason": "original and fresh input passed; measured work reduction on original input",
+      "results": {
+        "wo-00f38065d8f38117": {
+          "episode_ref": "artifacts/ee3bb981bae4936250b50ecc097c01c945e73494bf8f7974b544de6be6e2f5ec.json",
+          "reason": null,
+          "state": "VERIFIED"
+        },
+        "wo-5b8cfd4fe72d6379": {
+          "episode_ref": "artifacts/65ac81036904a8e26bc6eb40cd64041caf2a4e76f944d783d81e99bd1d456cbd.json",
+          "reason": null,
+          "state": "VERIFIED"
+        }
+      },
+      "samples": 2,
+      "status": "PROVISIONAL",
+      "uncertainty": "small operational comparison, no general performance claim"
+    },
+    "cycle-d649364d3af30c2d7fe0": {
+      "acceptance": "unchanged built-in observers; original and changed input both verified; fewer retries or model calls on original input",
+      "candidate": "artifacts/56d3c7ab85bc5ffeeea993e5243a6dac51d0069e616802609762b3c1fc40a32b.json",
+      "created_at": "2026-12-04T04:29:43+00:00",
+      "deadline": 1796360383.9333408,
+      "family": "677f656c0f09a13500f3ac20",
+      "fresh_input": "D:\\HIVE-operator-inputs\\mom-site\\0b3854a\\coach-setup",
+      "id": "cycle-d649364d3af30c2d7fe0",
+      "jobs": [
+        "wo-b41f126323366abf",
+        "wo-86fa8d6a76bd1209"
+      ],
+      "limits": {
+        "challengers": 2,
+        "wall_s": 1800
+      },
+      "origin_definition": "artifacts/788e3d3ee285bbc38451d5c7f830d33f7b954f0e8afae8bcdfa04972f055ccfa.json",
+      "origin_job": "wo-89db87a1e7d696de",
+      "parent": "artifacts/3c0d0d34dbd4cdc2d7b6773da3ea37db8cb3c846175e2bd731ae151d5ca4f36e.json",
+      "reason": "original and fresh input passed; measured work reduction on original input",
+      "results": {
+        "wo-86fa8d6a76bd1209": {
+          "episode_ref": "artifacts/58434ac50134ac8cae3cb517cc8a967c3a2eeacac38389e4fac1b0b9138114b6.json",
+          "reason": null,
+          "state": "VERIFIED"
+        },
+        "wo-b41f126323366abf": {
+          "episode_ref": "artifacts/a2c7f81e8d3f8cc2f313bafe82b7bfafbc5fb828dcfe3bbe5d782f6f3d2d7c6f.json",
+          "reason": null,
+          "state": "VERIFIED"
+        }
+      },
+      "samples": 2,
+      "status": "PROVISIONAL",
+      "uncertainty": "small operational comparison, no general performance claim"
+    }
+  },
+  "adapter_task": {
+    "at": "2026-12-04T04:44:08+00:00",
+    "base": {
+      "bytes": 12109565632,
+      "context": 32768,
+      "endpoint": "http://localhost:1234/v1",
+      "file": "D:/LMStudio/models/lmstudio-community/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf",
+      "id": "openai/gpt-oss-20b",
+      "sha256": "65d06d31a3977d553cb3af137b5c26b5f1e9297a6aaa29ae7caa98788cde53ab"
+    },
+    "blockers": [
+      "Collect at least three distinct qualified real input groups, including an untouched held-out group; currently 2",
+      "Provision or select an existing training environment with: torch, transformers, peft, safetensors",
+      "Resolve a compatible owned trainable base/tokenizer/template; the serving GGUF is not a PEFT training base",
+      "Verify adapter export and selection through the actual serving API before enabling training"
+    ],
+    "dataset_ref": "artifacts/b2305b3a28d3a6520ca99fb194e890cba25e224d1fefe3d71af736e790d2f1e0.json",
+    "downstream_improvement": "not evaluated",
+    "excluded": 2,
+    "groups": 2,
+    "next_action": "Collect at least three distinct qualified real input groups, including an untouched held-out group; currently 2",
+    "parameter_updates": 0,
+    "provider_capabilities": {
+      "adapter_format": null,
+      "cache_identity_verified": false,
+      "file_hotswap": null,
+      "gguf_inference": true,
+      "per_request_adapter": null,
+      "preloaded_selection": null
+    },
+    "qualified_examples": 4,
+    "resolution_queue": [
+      {
+        "action": "Collect at least three distinct qualified real input groups, including an untouched held-out group; currently 2",
+        "dispatch": "no training until prerequisites verified",
+        "id": "adapter-prerequisite-1",
+        "owner": "existing HIVE operator",
+        "state": "BLOCKED"
+      },
+      {
+        "action": "Provision or select an existing training environment with: torch, transformers, peft, safetensors",
+        "dispatch": "no training until prerequisites verified",
+        "id": "adapter-prerequisite-2",
+        "owner": "existing HIVE operator",
+        "state": "BLOCKED"
+      },
+      {
+        "action": "Resolve a compatible owned trainable base/tokenizer/template; the serving GGUF is not a PEFT training base",
+        "dispatch": "no training until prerequisites verified",
+        "id": "adapter-prerequisite-3",
+        "owner": "existing HIVE operator",
+        "state": "BLOCKED"
+      },
+      {
+        "action": "Verify adapter export and selection through the actual serving API before enabling training",
+        "dispatch": "no training until prerequisites verified",
+        "id": "adapter-prerequisite-4",
+        "owner": "existing HIVE operator",
+        "state": "BLOCKED"
+      }
+    ],
+    "resource_owner": "existing canonical resource_leases",
+    "schema": 1,
+    "status": "BLOCKED",
+    "training_executed": false,
+    "training_packages": {
+      "peft": false,
+      "safetensors": false,
+      "torch": false,
+      "transformers": false
+    }
+  },
+  "provider": "existing local gateway; inherited resource gates apply",
+  "learning": "procedure and knowledge; no model-weight update claim"
+}

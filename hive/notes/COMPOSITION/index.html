@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compositional build: verified work, retained recipes and remaining blockers · HIVE</title><meta name="description" content="The HIVE framework research vault: topics, evidence, experiments, decisions, and preserved source history.">
+<meta name="theme-color" content="#050403"><link rel="canonical" href="https://mominc.online/hive/notes/COMPOSITION/">
+<meta property="og:title" content="Compositional build: verified work, retained recipes and remaining blockers · HIVE"><meta property="og:description" content="A framework for specialists that learn. An inspectable record of the research behind it.">
+<link rel="icon" href="/hive/assets/hive.svg?v=3" type="image/svg+xml"><link rel="stylesheet" href="/hive/assets/hive.css?v=4"><link rel="stylesheet" href="/hive/assets/diagrams.css?v=4"><link rel="stylesheet" href="/hive/assets/research.css?v=2">
+<script defer src="/hive/assets/hive.js?v=4"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><a class="brand" href="/hive/" aria-label="HIVE home"><img src="/hive/assets/hive.svg?v=3" width="35" height="35" alt=""><span>HIVE<span class="brand-sub">RESEARCH VAULT</span></span></a>
+<nav class="topnav" aria-label="Primary"><a href="/hive/notes/FRAMEWORK/">Framework</a><a href="/hive/explore/">Explore</a><a href="/hive/graph/">Graph</a><a href="/hive/notes/CONNECTED/">Implementation</a><a href="/hive/notes/CODER/">Coder directions</a></nav>
+<a class="search-trigger" href="/hive/search/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span>Search the vault</span><kbd>/</kbd></a>
+<button class="menu-button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation">Menu</button></header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden><a href="/hive/notes/HOME/" >Start here</a><a href="/hive/notes/STATUS/" >Implementation status</a><a href="/hive/notes/CONNECTED/" >Latest engineering · connected-goal-runner 033089b</a><a href="/hive/notes/READINESS/" >v0.3.0.dev4 readiness</a><a href="/hive/notes/INTEGRATION/" >Historical dev3 integration</a><a href="/hive/notes/WORKING/" >Video mission alpha</a><a href="/hive/notes/V03/" >v0.3 foundation</a><a href="/hive/notes/CONTROLLER/" >Adaptive controller - v0.2</a><a href="/hive/notes/PROTOTYPE/" >Local prototype - v0.1</a><a href="/hive/notes/ADAPTIVE/" >Latest research update</a><a href="/hive/notes/LANDSCAPE/" >External landscape · 22 Nov</a><a href="/hive/notes/WHOLE/" >Integrated design map</a><a href="/hive/notes/DIRECTION/" >Owner decisions · 22 Nov</a><a href="/hive/notes/KERNELS/" >Kernel comparison</a><a href="/hive/notes/METABASE/" >Base for later self-improvement</a><a href="/hive/notes/LIVEDEMO/" >Live local-model demo · 22 Nov</a><a href="/hive/notes/UNIFIED/" >Unified integration · 22 Nov</a><a href="/hive/notes/V04X/" >Autonomous experiment checkpoint · 23 Nov</a><a href="/hive/notes/ISOLATION/" >Evaluator isolation + lineage · 23 Nov</a><a href="/hive/notes/M1/" >M1 accepted · 24 Nov</a><a href="/hive/notes/M2/" >M2 accepted · 24 Nov</a><a href="/hive/notes/CODER/" >Coder directions · 0.4</a><a href="/hive/notes/FRAMEWORK/" >The framework</a><a href="/hive/notes/MAP/" >Research map</a><a href="/hive/notes/DECISIONS/" >Open decisions</a><a href="/hive/notes/EVIDENCE/" >Evidence &amp; disagreement</a><a href="/hive/notes/HISTORY/" >Previous work</a><a href="/hive/notes/ROADMAP/" >Build roadmap</a><a href="/hive/notes/ARCHIVE/" >Original documents</a><a href="/hive/explore/">Browse all pages</a><a href="/hive/graph/">Interactive graph</a></nav>
+<div class="doc-layout"><aside class="sidebar"><p class="eyebrow">THE RESEARCH</p><a href="/hive/notes/HOME/" >Start here</a><a href="/hive/notes/STATUS/" >Implementation status</a><a href="/hive/notes/CONNECTED/" >Latest engineering · connected-goal-runner 033089b</a><a href="/hive/notes/READINESS/" >v0.3.0.dev4 readiness</a><a href="/hive/notes/INTEGRATION/" >Historical dev3 integration</a><a href="/hive/notes/WORKING/" >Video mission alpha</a><a href="/hive/notes/V03/" >v0.3 foundation</a><a href="/hive/notes/CONTROLLER/" >Adaptive controller - v0.2</a><a href="/hive/notes/PROTOTYPE/" >Local prototype - v0.1</a><a href="/hive/notes/ADAPTIVE/" >Latest research update</a><a href="/hive/notes/LANDSCAPE/" >External landscape · 22 Nov</a><a href="/hive/notes/WHOLE/" >Integrated design map</a><a href="/hive/notes/DIRECTION/" >Owner decisions · 22 Nov</a><a href="/hive/notes/KERNELS/" >Kernel comparison</a><a href="/hive/notes/METABASE/" >Base for later self-improvement</a><a href="/hive/notes/LIVEDEMO/" >Live local-model demo · 22 Nov</a><a href="/hive/notes/UNIFIED/" >Unified integration · 22 Nov</a><a href="/hive/notes/V04X/" >Autonomous experiment checkpoint · 23 Nov</a><a href="/hive/notes/ISOLATION/" >Evaluator isolation + lineage · 23 Nov</a><a href="/hive/notes/M1/" >M1 accepted · 24 Nov</a><a href="/hive/notes/M2/" >M2 accepted · 24 Nov</a><a href="/hive/notes/CODER/" >Coder directions · 0.4</a><a href="/hive/notes/FRAMEWORK/" >The framework</a><a href="/hive/notes/MAP/" >Research map</a><a href="/hive/notes/DECISIONS/" >Open decisions</a><a href="/hive/notes/EVIDENCE/" >Evidence &amp; disagreement</a><a href="/hive/notes/HISTORY/" >Previous work</a><a href="/hive/notes/ROADMAP/" >Build roadmap</a><a href="/hive/notes/ARCHIVE/" >Original documents</a><div class="sidebar-rule"></div><a href="/hive/explore/">Browse all 326 pages</a><a href="/hive/explore/?type=experiment">Experiments</a><a href="/hive/explore/?type=source">Primary sources</a><a href="/hive/explore/?type=legacy_catalog_entry">100-project catalog</a><a href="/hive/downloads/HIVE_Framework_Research_Vault.zip" download>Download original vault · 0.2</a><p class="sidebar-note">A proposal is a starting point.<br>Evidence decides what stays.</p></aside>
+<main id="main" class="doc-main"><div class="breadcrumb"><a href="/hive/">HIVE</a><span>/</span><a href="/hive/explore/?type=framework">Framework</a><span>/</span><span>COMPOSITION</span></div>
+<div class="doc-meta"><span class="badge">Measured engineering result</span><span class="badge neutral">Partial</span></div><div class="doc-tools"><button class="copy-link" data-title="Compositional build: verified work, retained recipes and remaining blockers" data-id="COMPOSITION" data-series="HIVE compositional checkpoint 0c1dfbb (3 December 2026)">Copy reference</button><a href="/hive/updates/HIVE_Compositional_Build_2026-12-03.md">Markdown source</a><a href="/hive/graph/?focus=COMPOSITION">View connections</a><button class="print-page">Print</button></div>
+<article class="prose"><h1 id="hive-compositional-build-checkpoint-3-december-2026">HIVE compositional build checkpoint — 3 December 2026</h1>
+<p>The existing candidate now runs model-directed work orders, persists recipes,
+episodes and reusable procedures, and performs bounded recipe comparisons in
+the same Store and supervisor. <strong>This is a partial engineering checkpoint, not
+completion of the integrated B1–B5 release.</strong> Research fetched real evidence but
+did not finish its task within the available allowance. Adapter training remains
+blocked by explicit prerequisites.</p>
+<p>The target remains <code>C:/hive-work/cmp</code>, branch <code>build/prototype</code>, based on
+<code>afab2e6b26264c77b1523a9ba6b08600a0f718b7</code>, with canonical state in
+<code>C:/hive-work/demo/c5d</code>. No alternate production runtime or model service was
+created. The scheduled launcher is <code>HIVE-supervisor-c5d</code>.</p>
+<h2 id="observed-operation">Observed operation</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Build increment</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0 — reconcile</td>
+<td>Original source, Store, model identity, ledger and explicit new allowance recorded. Historical usage preserved.</td>
+</tr>
+<tr>
+<td>B1 — real local work</td>
+<td>Coach and Gala audit/preview jobs verified using resident <code>openai/gpt-oss-20b</code>. The model saw rejected page audits and selected fuller CSS auditing.</td>
+</tr>
+<tr>
+<td>B2 — persistent composition</td>
+<td>Immutable recipe/episode/procedure artifacts, automatic family retrieval and later ordinary-request use verified across processes.</td>
+</tr>
+<tr>
+<td>B3 — research</td>
+<td>Real <code>gala.css</code> retrieval, hash and excerpts saved. Model selected an inadequate page audit; correction remains BLOCKED at the token reservation gate. Not accepted as a completed research-dependent task.</td>
+</tr>
+<tr>
+<td>B4 — retained improvement</td>
+<td>Original/changed-input deterministic comparisons passed with fewer calls/retries. A later ordinary request used the retained recipe with zero calls. Provisional, small-sample result; rollback exercised.</td>
+</tr>
+<tr>
+<td>B5 — integrated operation</td>
+<td>Same supervisor, durable checkpoint, resource admission, bounded idle work, status and rollback operate. Actual OBS profile ran alongside inference. Research completion and OpenGame native integration remain incomplete.</td>
+</tr>
+<tr>
+<td>B6 — parameters</td>
+<td>Four qualified examples from two input groups exported. Training not run: more independent data, a training environment, compatible trainable base/tokenizer/template, and serving/export support are required. Resolution tasks saved.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Coach job <code>wo-ad237d1c0f915492</code> used seven model calls including one empty final
+response, then delivered a verified audit and preview. It checkpointed at cursor
+one; the completed step remained byte-for-byte and record-for-record unchanged
+after scheduled supervisor restart. Gala <code>wo-89db87a1e7d696de</code> also verified.</p>
+<p>Later request <code>wo-030ddb1c913e836d</code> used candidate recipe
+<code>56d3c7ab85bc5ffeeea993e5243a6dac51d0069e616802609762b3c1fc40a32b</code>,
+passed both observers and used zero inference calls. The request supplied no
+internal recipe or skill ID. Its recipe was subsequently rolled back to the
+preceding provisional version to verify recovery.</p>
+<p>Research job <code>wo-0deb5bee1f306fa0</code> has source-supported evidence for <code>gala.css</code>,
+SHA-256 <code>78b4a317385870d79c3c1493b04b1d9dcbb7b087c71c02a3136b2cb9d763c6ca</code>.
+The live trials exposed empty final output, malformed research branches and a
+hallucinated procedure citation. Schema-constrained output and semantic
+validation now reject these before execution and preserve charged attempts.
+Required research cannot be skipped; saved reads survive resume. This does not
+turn the blocked research job into a success.</p>
+<p>The preview ZIPs preserve supported files from the selected folders. Their
+audits accurately report shared references outside those folders. They are not
+claimed to be standalone offline sites or visually certified deployments.</p>
+<h2 id="resources-and-consolidation">Resources and consolidation</h2>
+<p>Ian authorized 120,000 development tokens, up to 12 Codex worker dispatches,
+30 minutes of local validation, at most 24,000 runtime tokens and $0 additional
+paid API spend. Five Codex Sol dispatches were used; Ruflo's heuristic/default
+recommendations and the authorized Codex substitution were recorded. Exact
+development-token telemetry is unavailable and no remainder is invented.</p>
+<p>The local window ran from 04:25:27 to 04:55:27 UTC on 4 December (3 December
+Pacific). Recorded use is <strong>27 provider calls, 22,960 tokens and 210.357 active
+seconds</strong>, including <strong>10,425 tokens from older queued source jobs</strong>. The
+remaining 1,040 tokens could not cover the next complete reservation. Historical
+usage was not reset. A failed pre-dispatch attempt was initially conservatively
+charged; its released spend reservation and absent request log justified one
+append-only reconciliation. That reservation was never sent to the model.</p>
+<p>The day-five attempt slots were set within the unchanged 256-attempt campaign
+ceiling; the independently enforced 24,000-token and 30-minute authorization did
+not increase. New background source jobs retain their background classification
+and are capped at a 10% share. Paid APIs remain blocked.</p>
+<p>The actual “Bestiary Studio Part 2” OBS profile was loaded at 1920×1080/30fps,
+with its existing scene/browser workload. The first admission sample measured
+13,234/16,303 MiB GPU residency, 10,457 MiB available RAM and 3,730 MiB free disk.
+No recording or streaming throughput test is claimed. The validation-owned OBS
+process was closed afterward; the resident inference model was preserved.</p>
+<p>Sprite and Tub Flight consumers now use canonical work orders through the new
+staged consumer. Real exact-RGBA previews and a five-second editable HTML/MP4
+capture passed reopened checks. The duplicate staged HIVE runtime requirement
+was retired for those consumers. The measured dependency reduction is
+1,722,645 bytes (0.186738%) including shared runtime dependencies; no files were
+deleted and no reclaimed-space claim is made. Original staging and historical
+evidence remain intact. OpenGame's native endpoint/project connection is still
+unverified.</p>
+<h2 id="verification-and-next-action">Verification and next action</h2>
+<p>The final focused regression passed <strong>149 tests, with one optional backend
+test skipped</strong>. Both final Tester Army CLI journeys passed. Their reports
+accompany this checkpoint. CLI checks exercise checkpoint/resume, automatic comparison,
+later use, rollback and the existing work-order journey. Simulated decisions in
+unit tests remain separate from the real-provider evidence above.</p>
+<p>Use <a href="/hive/implementation/composition-20261203/COMPOSITION_RUNBOOK.md">the runbook</a> for normal requests and resource
+status. The next runtime task is to resume the saved research correction under
+a new explicitly authorized allowance. The current window never renews itself.
+Training prerequisites remain queued. No parameter-learning improvement,
+general intelligence gain, host reboot or physical-device result is claimed.</p>
+<p>Implementation reference: LM Studio's documented
+<a href="https://github.com/lmstudio-ai/docs/blob/main/1_developer/3_openai-compat/structured-output.md" rel="noreferrer">schema-constrained response format</a>.
+The local endpoint, response format and actual model artifact were tested here;
+API documentation alone is not the acceptance evidence.</p>
+<h2 id="source-and-evidence">Source and evidence</h2>
+<p>Source commit: <code>0c1dfbb2bfc9b15e79e1c46c6935912c4233cfcf</code>. The exported source passed 36 focused checks.</p>
+<ul>
+<li><a href="/hive/downloads/HIVE_Composition_Source_0c1dfbb.zip">Source snapshot</a> (42,764,500 bytes; SHA-256 <code>75f49397000ae8926d6565e524c00a2157916650a03f99bdac20cacb90584c7b</code>).</li>
+<li><a href="/hive/implementation/composition-20261203-publication.json">Publication manifest</a>.</li>
+<li><a href="/hive/implementation/composition-20261203/acceptance.json">Acceptance evidence</a>, <a href="/hive/implementation/composition-20261203/resources.json">resource ledger</a>, <a href="/hive/implementation/composition-20261203/consolidation.json">consolidation evidence</a>.</li>
+<li><a href="/hive/implementation/composition-20261203/checks.xml">Final regression report</a>, <a href="/hive/implementation/composition-20261203/exported-checks.xml">exported-source checks</a>, <a href="/hive/implementation/composition-20261203/e2e-report.json">CLI journeys</a>.</li>
+<li><a href="/hive/implementation/composition-20261203/HIVE_Compositional_Intelligence_Build_Path_2026-12-03.md">Build brief</a>, <a href="/hive/implementation/composition-20261203/COMPOSITION_RUNBOOK.md">operator runbook</a>.</li>
+<li><a href="/hive/downloads/HIVE_Composition_Coach_Preview_20261203.zip">Coach preview ZIP</a> and <a href="/hive/implementation/composition-20261203/coach-audit.md">audit</a>.</li>
+<li><a href="/hive/downloads/HIVE_Composition_Gala_Preview_20261203.zip">Gala preview ZIP</a> and <a href="/hive/implementation/composition-20261203/gala-audit.md">audit</a>.</li>
+<li><a href="/hive/downloads/HIVE_Composition_Later_Preview_20261203.zip">Later preview ZIP</a> and <a href="/hive/implementation/composition-20261203/later-audit.md">audit</a>.</li>
+</ul>
+</article><section class="backlinks"><h2>Referenced by <span>2</span></h2><div><a href="/hive/notes/STATUS/"><span>STATUS</span>Implementation Status<small>related to</small></a><a href="/hive/notes/WORKLOOP/"><span>WORKLOOP</span>Observed work loop: real MOM delivery and reuse after restart<small>related to</small></a></div></section></main>
+<aside class="toc"><p class="eyebrow">ON THIS PAGE</p><a class="toc-h2" href="#observed-operation">Observed operation</a><a class="toc-h2" href="#resources-and-consolidation">Resources and consolidation</a><a class="toc-h2" href="#verification-and-next-action">Verification and next action</a><a class="toc-h2" href="#source-and-evidence">Source and evidence</a><a class="back-top" href="#main">Back to top</a></aside></div>
+<footer class="footer"><a class="footer-brand" href="/hive/">HIVE <span>/ Framework 0.2 · Coder directions 0.4</span></a><span>Prepared for Ian Myers · 20 Nov 2026</span><div><a href="/hive/updates/HIVE_Research_Update_Adaptive_Organization_and_Self_Learning_2026-11-20.md" download>Research update</a><a href="/hive/updates/HIVE_Coder_Information_Packet_2026-11-20.md" download>Coder packet · 0.4</a><a href="/hive/downloads/HIVE_Framework_Research_Vault.zip" download>Original vault · 0.2</a><a href="/hive/llms.txt">Agent reference</a><a href="https://mominc.online/tv/">MOM Inc.</a></div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div></body></html>

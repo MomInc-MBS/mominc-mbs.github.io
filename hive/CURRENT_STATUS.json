@@ -22,10 +22,10 @@
     "summary": "Usable locally on one Windows host: goals for convert, merge and inventory-diff through the console; the learning loop ran once on one real workload and ties a scripted baseline (mechanism, not advantage); trusted local scope, not production-approved; Level A not accepted, Level B untested; the owner later raised the project spending ceiling from $120 to $220 (25 Nov) and $400 (26 Nov)."
   },
   "latest_engineering_checkpoint": {
-    "note_id": "WORKLOOP",
-    "title": "Observed work loop afab2e6: real MOM delivery and restart reuse",
-    "status": "OBSERVED_WORK_LOOP_AND_RESTART_REUSE_VERIFIED",
-    "summary": "3 Dec: ordered tool jobs integrated with the existing Store and supervisor. Two real MOM folders produced verified audits, admitted inventories and byte-faithful ZIPs; second site reused the successful route after scheduled restart. Zero runtime model calls; source checkpoint and scoped evidence, no model-learning gain claim.",
-    "publication_manifest": "implementation/work-loop-20261203-publication.json"
+    "note_id": "COMPOSITION",
+    "title": "Compositional build 0c1dfbb: verified work and retained recipes (partial)",
+    "status": "PARTIAL_COMPOSITION_BUILD",
+    "summary": "3 Dec: resident-model Coach and Gala work verified; checkpoint/restart, bounded recipe comparison, later reuse and rollback passed. Research fetched real evidence but its correction exhausted the available reservation balance; adapter prerequisites remain queued. 149 regression tests passed, 1 optional skip. 22,960/24,000 local runtime tokens; $0 additional paid API spend. Integrated release incomplete.",
+    "publication_manifest": "implementation/composition-20261203-publication.json"
   }
 }

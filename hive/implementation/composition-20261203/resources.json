@@ -1,0 +1,136 @@
+{
+  "mode": "canonical",
+  "accounting_store": "C:\\hive-work\\demo\\c5d",
+  "amendment": {
+    "id": "A1-resource-leases",
+    "version": 2,
+    "campaign_id": "c5d-20261128",
+    "at": "2026-11-29T20:38:08+00:00",
+    "supersedes": {
+      "improvement_experiments_per_incumbent": 2,
+      "model_using_improvement_experiments_per_day": 4
+    },
+    "grants": 1
+  },
+  "ceilings": {
+    "active_s": 2325.4790000000003,
+    "in": 8000000,
+    "out": 1000000
+  },
+  "ceiling_source": {
+    "active_s": "calibration",
+    "in": "carried:campaign limits",
+    "out": "carried:campaign limits"
+  },
+  "settled": {
+    "active_s": 735.836,
+    "calls": 99,
+    "in": 212420,
+    "out": 42952
+  },
+  "reserved": {
+    "active_s": 0.0,
+    "calls": 0,
+    "in": 0,
+    "out": 0
+  },
+  "remaining": {
+    "in": 7787580,
+    "out": 957048,
+    "active_s": 1589.643,
+    "tokens_calibration": 1040,
+    "tokens_window": 1040
+  },
+  "imported_actual": {
+    "active_s": 99.012,
+    "calls": 18,
+    "in": 5100,
+    "out": 1111
+  },
+  "stub_counters": {
+    "active_s": 0.592,
+    "calls": 17,
+    "in": 11900,
+    "out": 1530
+  },
+  "calibration": {
+    "active_s": 900,
+    "applies": true,
+    "consumed_against_envelope": true,
+    "granted_tokens": 20751,
+    "interpretation": "calibration = <=900 active s AND <=32768 combined in+out tokens of NEW usage (after the inherited baseline), counted against this persisted record; carried campaign token ceilings stay as outer limits; it never renews",
+    "renewed": false,
+    "renews": false,
+    "total_tokens": 32768,
+    "used_only_for": "a dimension with no carried numeric ceiling"
+  },
+  "window_end": "2026-12-04T04:55:27Z",
+  "validation_window": {
+    "authority": "Ian: Authorize these build limits (2026-12-03): 120000 development tokens, up to 12 Codex worker dispatches, 1800-second local validation capped at 24000 runtime tokens, USD 0 additional paid API spend.",
+    "authorization_id": "hive-composition-build-20261203",
+    "baseline": {
+      "active_s": 525.479,
+      "calls": 71,
+      "in": 194112,
+      "out": 38300
+    },
+    "end": "2026-12-04T04:55:27Z",
+    "paid_api_spend": 0,
+    "previous_window_end": "2026-12-02T19:48:24Z",
+    "seconds": 1800,
+    "start": "2026-12-04T04:25:27Z",
+    "tokens": 24000
+  },
+  "background_tokens_remaining": 2400,
+  "desktop_profile": {
+    "limits": {
+      "disk_reserve_mib": 512,
+      "gpu_reserve_mib": 1024,
+      "incremental_request_mib": 512,
+      "note": "Conservative admission headroom; measured resident GPU usage includes the existing model and desktop. Request increment is an estimate, not a second copy of weights.",
+      "ram_reserve_mib": 2048,
+      "schema": 1
+    },
+    "measured": {
+      "at": 1796359275.433701,
+      "disk_free_mib": 3691,
+      "gpu_free_mib": 3069,
+      "gpu_total_mib": 16303,
+      "gpu_used_mib": 13234,
+      "obs_running": true,
+      "ram_available_mib": 9938
+    },
+    "profile": "interactive_obs",
+    "resident_policy": "keep current base; one heavy lease; no automatic model swaps"
+  },
+  "lease_s": 1800,
+  "live_leases": [],
+  "unknown_leases": [],
+  "throughput": {
+    "tokens_per_active_s": 71.32,
+    "samples": 99
+  },
+  "retired_caps_history": {
+    "experiments": 16,
+    "improvement_experiments": 4,
+    "improvements_per_incumbent": {
+      "site.ref-extract@1": 2,
+      "site.ref-resolve@1": 2
+    },
+    "usage": {
+      "active_s": 592.315,
+      "calls": 32,
+      "in": 171333,
+      "out": 31560
+    }
+  },
+  "money": {
+    "authorized_usd": 500,
+    "coding_estimate_list_price_usd": 105.95,
+    "invoice_costs": "unknown",
+    "paid_runtime": false,
+    "protected_final_verification_usd": 125,
+    "recovery_allocation_usd": 50,
+    "paid_dispatch": "blocked: no reconciled paid accounting at runtime; local inference only"
+  }
+}

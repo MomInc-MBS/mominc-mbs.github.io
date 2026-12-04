@@ -1,0 +1,328 @@
+{
+  "schema": "hive-mom-consolidation-v2",
+  "checkout": "C:/hive-work/cmp",
+  "branch": "build/prototype",
+  "base": "afab2e6",
+  "owner": "existing staged tools/sprite.py",
+  "integration": "Both real staged consumer families route through canonical current work_orders registry; staged HIVE goal_runner/runtime no longer required by new consumer. Historical consumers retained unchanged.",
+  "provider": "C:/Users/ianmy/AppData/Local/MOM-Consolidation-20261203",
+  "provider_sha256": "b97cf38e258d60b477113709bc23850ddd2dbdbf817fb32149e4fcd842a0792b",
+  "dependencies": {
+    "python": "C:/Users/ianmy/AppData/Local/Programs/Python/Python311/python.exe",
+    "pillow": "12.3.0 (version checked; package bytes not individually pinned)",
+    "worker": "tools/sprite.py and all frozen asset/recipe SHA256 values embedded in adapter",
+    "registry": "work_orders freezes executable and adapter hashes at submission; provider pins rechecked each execute/observe",
+    "capture": {
+      "fixed_paths": {
+        "node": "C:\\Program Files\\nodejs\\node.EXE",
+        "ffmpeg": "C:\\Users\\ianmy\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0-full_build\\bin\\ffmpeg.EXE",
+        "ffprobe": "C:\\Users\\ianmy\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0-full_build\\bin\\ffprobe.EXE",
+        "browser": "C:/Users/ianmy/AppData/Local/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe",
+        "playwright": "C:/Users/ianmy/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs"
+      },
+      "pinned_file_sha256": {
+        "C:\\Program Files\\nodejs\\node.EXE": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237",
+        "C:\\Users\\ianmy\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0-full_build\\bin\\ffmpeg.EXE": "05f4251bce9293c2ab492cb17ca7724a0ffd0d06c881ba2ee83b82a89c2fc740",
+        "C:\\Users\\ianmy\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0-full_build\\bin\\ffprobe.EXE": "51e0780cd881f83749b029ed716cbb841c2eac6289f418050f2f2961b158896b",
+        "C:/Users/ianmy/AppData/Local/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-win64/chrome-headless-shell.exe": "ce4635cd0e5dc0e21494542a701f347e91c1f1d821970578d97ed8df4ced50ef",
+        "C:/Users/ianmy/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/index.mjs": "3d36e2132d3c8b62397d23f0bb4177336aaee503203ae2a2c90fbeb5bf3317dd"
+      },
+      "owned_worker_and_recipe_pins": {
+        "game/baseline/engine.mjs": "a259a9a871c188e080b06e27295858ede2c38287dfbb429ae9ba932d89c99a4c",
+        "game/baseline/game.mjs": "594c165de36df89aa926a999768313f19583b2b062635788dd5f1610479bce3f",
+        "game/baseline/index.html": "8d3ef41bcb34d725f93c65cb00e278f4636739b72d83a7e47fed826e5efe0e38",
+        "game/baseline/style.css": "c77dfe005b4672e239b6e08950ef571ec90bd5b8d56f65cc7f9eca864ff19198",
+        "game/candidate/engine.mjs": "a259a9a871c188e080b06e27295858ede2c38287dfbb429ae9ba932d89c99a4c",
+        "game/candidate/game.mjs": "594c165de36df89aa926a999768313f19583b2b062635788dd5f1610479bce3f",
+        "game/candidate/index.html": "8d3ef41bcb34d725f93c65cb00e278f4636739b72d83a7e47fed826e5efe0e38",
+        "game/candidate/replay.mjs": "8b747d4ed6fae109799e41f658d9232affe31b1f51ac9a16776b328137b7ce5c",
+        "game/candidate/style.css": "c77dfe005b4672e239b6e08950ef571ec90bd5b8d56f65cc7f9eca864ff19198",
+        "game/second-consumer/engine.mjs": "a259a9a871c188e080b06e27295858ede2c38287dfbb429ae9ba932d89c99a4c",
+        "game/verify-replay.mjs": "7db425fa21dd18b683fdd6a8daca88d98010f5c698ecf9a5b649d63021a7a1ec",
+        "tools/capture.mjs": "7d675df81155858970752adfd4ba138f5fda3b3eaf83dc3c6d5969baf184b6a5",
+        "runtime.json": "c85580d0108018fc647176b4920ccadb78b4ac6c7ba88ad0a3fe8eb823cdc0a3",
+        "verify_trace.mjs": "c0acddb1ba92d1363a8abefdd9de72d9fe599c1bc5091fe2858a403a95970868",
+        "inputs/positive.json": "88c9c0393abcd7dcefaf8c6d4c3d19caf5b527448da1bb41f932bcf1cc4653fc",
+        "inputs/negative.json": "044a47b1d558bbd2ba240a98abf66fa0bba2edd9ff7c253cbbe90b2de889084a",
+        "inputs/baseline.json": "1f161ad7ae6459921b5a6532b4b04dce010d2ef404f22445b186ae64dcbaae80"
+      },
+      "transitive_package_limitation": "Executable bytes and Playwright entry pinned; imported Playwright transitive package files and Pillow package bytes are not individually hashed. Their complete trees are included in footprint.",
+      "pillow": "12.3.0 used for decoded sample-frame RGB comparison; installed package bytes not individually pinned"
+    },
+    "pyyaml": {
+      "version": "6.0.3",
+      "path": "C:\\Users\\ianmy\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\yaml",
+      "purpose": "Canonical context policy loader; included in both dependency footprints"
+    }
+  },
+  "boundaries": [
+    "Only action recover; empty args; four exact frozen recipe contracts",
+    "Worker subprocess fixed executable/script, 20s timeout; work_orders 30s timeout",
+    "No model, network, arbitrary shell command, replacement engine, new job store or private memories",
+    "Creates temporary workorder-sprite-* directory inside staging because existing worker requires this; deletes it on normal exit. Outer forced kill may leave scratch. Original staged files remain unchanged.",
+    "Engineered damage fixture only; no natural-damage, live app, OpenGame or MP4 capture claim",
+    "Only fixed three Tub Flight recipes (positive/negative/baseline), fixed five-second capture, empty args and capture action.",
+    "Active consolidation group routes both consumers through current HIVE and retires staged HIVE runtime requirement; preserves complete historical staging. No ecosystem-wide completion claim.",
+    "OpenGame service/native-project connection remains BLOCKED: no live service endpoint identity/tool discovery or confirmed native project operation. Existing sparse nexu-io/opengame donor advertises openmotion/stdio/hyperframes 0.9.7; editable HTML/MP4 is owned local browser capture, not an OpenGame native project.",
+    "Only fixed three Tub Flight recipes (positive/negative/baseline), fixed five-second capture, empty args and capture action.",
+    "Active consolidation group routes both consumers through current HIVE and retires staged HIVE runtime requirement; preserves complete historical staging. No ecosystem-wide completion claim.",
+    "OpenGame service/native-project connection remains BLOCKED: no live service endpoint identity/tool discovery or confirmed native project operation. Existing sparse nexu-io/opengame donor advertises openmotion/stdio/hyperframes 0.9.7; editable HTML/MP4 is owned local browser capture, not an OpenGame native project."
+  ],
+  "example": {
+    "prepare": "Create an operator input directory and save recipe below as recipe.json; no other input is read.",
+    "recipe": {
+      "schema": "mom-sprite-grid-v1",
+      "provider_sha256": "b97cf38e258d60b477113709bc23850ddd2dbdbf817fb32149e4fcd842a0792b",
+      "source": "heart-clean-4x-8.png",
+      "source_sha256": "f309ae9d057035fa082ea0282d332f7ce8493dd1961c5bee0fcfa83cb6f324bc",
+      "control": "heart-native-8.png",
+      "scale": 4,
+      "allow_damage": false
+    },
+    "registry": "configs/mom-work-tools.example.json",
+    "order": {
+      "schema": "hive-work-order-v1",
+      "goal": "Recover the frozen sprite and deliver both exact owned consumer previews",
+      "input": "C:/HIVE-operator-inputs/sprite-clean-8",
+      "steps": [
+        {
+          "capability": "mom.sprite"
+        }
+      ]
+    },
+    "python_api": "hive.work_orders.submit(store_path, order, registry=\"configs/mom-work-tools.example.json\"); hive.work_orders.run_job(store_path, job_id)",
+    "stdin_packet": {
+      "goal": "Recover frozen sprite",
+      "input": "C:/HIVE-operator-inputs/sprite-clean-8",
+      "args": {},
+      "action": "recover",
+      "artifact": "C:/HIVE-private-output/sprite-receipt.json"
+    },
+    "capture_order": {
+      "schema": "hive-work-order-v1",
+      "goal": "Deliver owned Tub Flight editable project and silent MP4",
+      "input": "C:/HIVE-operator-inputs/tub-positive",
+      "steps": [
+        {
+          "capability": "mom.capture",
+          "attempts": 1
+        }
+      ]
+    }
+  },
+  "validation": {
+    "tests": "PYTHONPATH=src python -m pytest tests/test_mom_work_tools.py tests/test_mom_capture_tools.py -q",
+    "result": "6 passed in 7.64s on final capture/sprite adapter implementation",
+    "actual_consumer_run": "C:\\Users\\ianmy\\AppData\\Local\\MOM-Consolidation-20261203\\current-workorders-runs\\20261203-202324-9dab8946",
+    "capture": "Actual 5s/150-frame/320x420/h264 silent MP4 produced by existing fixed capture script, VERIFIED via current registry in 13.485s. Sprite-clean-8 VERIFIED in 2.75s. Zero model calls.",
+    "observer": "Full FFmpeg decode, ffprobe dimensions/rate/frames/duration, two independent engine oracles, actual saved editable HTML reopened and scrubbed. Strengthened observer rerun on real capture: four browser screenshots byte-equal original delivered PNGs; four decoded MP4 frames mean RGB error 1.68\u20132.18 (<8 bound).",
+    "coverage_limits": "One real capture now; baseline/negative routes frozen and admitted but not rerun. Historical broader sweeps remain historical evidence.",
+    "version_distinction": "Initial real capture registry job predates strengthened sample-frame observer; final observer directly reopened that actual capture successfully. Final consumer archived-runtime read guard separately verified with sprite-damaged-8. No second capture was dispatched.",
+    "frozen_provider_checks": "Every embedded worker, game, asset, recipe and capture runtime pin matched on execute/observe. Original provider files were not edited."
+  },
+  "active_consumer": {
+    "path": "C:\\Users\\ianmy\\AppData\\Local\\MOM-Consolidation-20261203\\current_workorders.py",
+    "command": "C:\\Users\\ianmy\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -B C:\\Users\\ianmy\\AppData\\Local\\MOM-Consolidation-20261203\\current_workorders.py --case positive --case sprite-clean-8",
+    "runtime_source": "C:\\hive-work\\cmp\\src\\hive\\work_orders.py",
+    "isolated_run": "C:\\Users\\ianmy\\AppData\\Local\\MOM-Consolidation-20261203\\current-workorders-runs\\20261203-202324-9dab8946",
+    "cases_supported": [
+      "positive",
+      "negative",
+      "baseline",
+      "sprite-clean-8",
+      "sprite-clean-12",
+      "sprite-damaged-8",
+      "sprite-damaged-12"
+    ],
+    "cases_executed_now": [
+      "positive",
+      "sprite-clean-8"
+    ],
+    "no_staged_hive_import": true,
+    "canonical_store_written": false,
+    "summary": {
+      "schema": "mom-current-workorders-run-v1",
+      "runtime": "C:\\hive-work\\cmp\\src\\hive\\work_orders.py",
+      "runtime_sha256": "abe70bbedc227d37352b2e668dd30680b6eb6ea0f6e63191d0885835038619a7",
+      "registry": "C:\\hive-work\\cmp\\configs\\mom-work-tools.example.json",
+      "registry_sha256": "28b7410287c3586a984bc5b741b2c9c6b25af8c76ede964dece266c97a09b574",
+      "archived_hive_runtime_required": false,
+      "model_calls": 0,
+      "cases": [
+        {
+          "case": "positive",
+          "state": "VERIFIED",
+          "elapsed_s": 13.485,
+          "job_id": "wo-cf9ad7fa46cdfdf8"
+        },
+        {
+          "case": "sprite-clean-8",
+          "state": "VERIFIED",
+          "elapsed_s": 2.75,
+          "job_id": "wo-0089f9054d2bdf58"
+        }
+      ]
+    },
+    "strengthened_capture_observer": {
+      "ok": true,
+      "discrepancy": "",
+      "facts": {
+        "video": {
+          "frames": 150,
+          "duration": 5,
+          "dimensions": [
+            320,
+            420
+          ],
+          "full_decode": true,
+          "sample_mean_rgb_errors": [
+            1.679888,
+            2.121694,
+            2.062728,
+            2.180342
+          ]
+        },
+        "oracles": [
+          "untouched original engine",
+          "independent Live Coach engine copy"
+        ],
+        "editable": {
+          "editable_reopened": true,
+          "initial": {
+            "phase": "running",
+            "score": 0,
+            "powder": 0
+          },
+          "event": {
+            "phase": "running",
+            "score": 1,
+            "powder": 1
+          },
+          "final": {
+            "phase": "running",
+            "score": 1,
+            "powder": 1
+          }
+        },
+        "opengame": "not connected"
+      }
+    },
+    "archived_runtime_guard_run": {
+      "schema": "mom-current-workorders-run-v1",
+      "runtime": "C:\\hive-work\\cmp\\src\\hive\\work_orders.py",
+      "runtime_sha256": "ed0e38d71337c8924081f077e70446240284003ab79d4e70e9e2e0be7c1ff1cb",
+      "registry": "C:\\hive-work\\cmp\\configs\\mom-work-tools.example.json",
+      "registry_sha256": "28b7410287c3586a984bc5b741b2c9c6b25af8c76ede964dece266c97a09b574",
+      "archived_hive_runtime_required": false,
+      "archived_runtime_read_guard": true,
+      "model_calls": 0,
+      "cases": [
+        {
+          "case": "sprite-damaged-8",
+          "state": "VERIFIED",
+          "elapsed_s": 2.969,
+          "job_id": "wo-f5f13b42f99c90b3"
+        }
+      ]
+    },
+    "source": "\"\"\"Run frozen MOM consumers with canonical HIVE work_orders; historical HIVE unused.\n\nExample: python current_workorders.py --case positive --case sprite-clean-8\nEach invocation creates an isolated run under current-workorders-runs. Existing\nreceipts and frozen sources are never overwritten. No inference is requested.\n\"\"\"\nfrom __future__ import annotations\nimport argparse\nimport hashlib\nimport json\nfrom pathlib import Path\nimport sys\nimport time\nimport uuid\n\nROOT = Path(__file__).resolve().parent\nCANONICAL = Path('C:/hive-work/cmp')\nCASES = ('positive', 'negative', 'baseline', 'sprite-clean-8', 'sprite-clean-12', 'sprite-damaged-8', 'sprite-damaged-12')\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument('--case', action='append', choices=CASES, dest='cases')\n    opts = parser.parse_args()\n    sys.dont_write_bytecode = True\n    sys.path.insert(0, str(CANONICAL / 'src'))\n    # Make retirement observable: this consumer cannot read or import the old\n    # staged HIVE tree. Existing worker/game/assets remain available separately.\n    def no_archived_runtime(event, args):\n        if event == 'open' and not isinstance(args[0], int):\n            path = Path(args[0]).resolve()\n            if path.is_relative_to(ROOT / 'hive') or path in {ROOT / 'hive_cli.py', ROOT / 'run_cases.py'}:\n                raise PermissionError('Superseded staged HIVE runtime access refused')\n    sys.addaudithook(no_archived_runtime)\n    from hive import work_orders as W\n    if Path(W.__file__).resolve() != CANONICAL / 'src/hive/work_orders.py':\n        raise RuntimeError('Canonical work_orders import identity mismatch')\n    run = ROOT / 'current-workorders-runs' / (time.strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:8])\n    run.mkdir(parents=True)\n    receipts = []\n    for case in opts.cases or ['positive', 'sprite-clean-8']:\n        source = run / 'inputs' / case\n        source.mkdir(parents=True)\n        (source / 'recipe.json').write_bytes((ROOT / 'inputs' / (case + '.json')).read_bytes())\n        capability = 'mom.sprite' if case.startswith('sprite-') else 'mom.capture'\n        order = {'schema': 'hive-work-order-v1', 'goal': 'Deliver frozen owned MOM consumer ' + case,\n                 'input': str(source), 'wall_s': 300, 'steps': [{'capability': capability, 'attempts': 1}]}\n        start = time.monotonic()\n        submitted = W.submit(run / 'state', order, registry=CANONICAL / 'configs/mom-work-tools.example.json')\n        result = W.run_job(run / 'state', submitted['job_id'])\n        receipt = {'case': case, 'elapsed_s': round(time.monotonic()-start, 3), 'result': result}\n        (run / (case + '.json')).write_text(json.dumps(receipt, indent=2) + '\\n')\n        receipts.append(receipt)\n        print(json.dumps({'case': case, 'state': result['state'], 'run': str(run), 'elapsed_s': receipt['elapsed_s']}), flush=True)\n        if result['state'] != 'VERIFIED':\n            raise RuntimeError(result.get('blocker'))\n    summary = {'schema':'mom-current-workorders-run-v1','runtime':str(Path(W.__file__).resolve()),\n               'runtime_sha256':hashlib.sha256(Path(W.__file__).read_bytes()).hexdigest(),\n               'registry':str(CANONICAL / 'configs/mom-work-tools.example.json'),\n               'registry_sha256':hashlib.sha256((CANONICAL / 'configs/mom-work-tools.example.json').read_bytes()).hexdigest(),\n               'archived_hive_runtime_required':False, 'archived_runtime_read_guard':True, 'model_calls':sum(r['result']['usage']['model_calls'] or 0 for r in receipts),\n               'cases':[{'case':r['case'],'state':r['result']['state'],'elapsed_s':r['elapsed_s'],'job_id':r['result']['job_id']} for r in receipts]}\n    (run / 'summary.json').write_text(json.dumps(summary,indent=2)+'\\n')\n    return 0\n\nif __name__ == '__main__':\n    raise SystemExit(main())\n",
+    "source_note": "Consumer kept at requested staging path; complete source embedded here for review and reproducibility without depending on untracked staging access."
+  },
+  "retirement": {
+    "superseded_requirement": "For these consumer workflows, stage/hive runtime + hive_cli.py + staged goal_runner dispatch",
+    "replacement": "current_workorders.py imports C:/hive-work/cmp/src/hive/work_orders.py and operator registry calls fixed worker scripts directly",
+    "historical_files_unchanged": [
+      "hive_cli.py",
+      "run_cases.py",
+      "hive/",
+      "tools/sprite.py",
+      "tools/capture.mjs",
+      "game/",
+      "assets/"
+    ],
+    "physical_deletion": false,
+    "scope": "Two active deterministic owned consumer families, not all retained candidate/model groups or ecosystem consolidation",
+    "canonical_store": "No writes; isolated new state under current-workorders-runs/<unique-run>/state"
+  },
+  "footprint": {
+    "measurement": "Logical uncompressed file lengths; unique absolute paths; excludes bytecode/cache and symlink traversal. Dependency files retained on disk; this is required dependency footprint, not reclaimed free space.",
+    "components": {
+      "canonical_hive_runtime": {
+        "bytes": 1869084,
+        "files": 134
+      },
+      "superseded_staged_hive_runtime": {
+        "bytes": 1743413,
+        "files": 107
+      },
+      "shared_python_runtime": {
+        "bytes": 64185872,
+        "files": 2448
+      },
+      "shared_pillow": {
+        "bytes": 14637881,
+        "files": 114
+      },
+      "shared_node": {
+        "bytes": 92825416,
+        "files": 1
+      },
+      "shared_playwright": {
+        "bytes": 13442086,
+        "files": 111
+      },
+      "shared_browser_distribution": {
+        "bytes": 285312394,
+        "files": 291
+      },
+      "shared_ffmpeg_ffprobe": {
+        "bytes": 444293120,
+        "files": 2
+      },
+      "owned_frozen_provider": {
+        "bytes": 3726781,
+        "files": 31
+      },
+      "new_consumer_entry": {
+        "bytes": 3915,
+        "files": 1
+      },
+      "shared_pyyaml": {
+        "bytes": 476066,
+        "files": 18
+      }
+    },
+    "before_canonical_excludes_new_adapter_and_registry": true,
+    "legacy_entry": {
+      "bytes": 3360,
+      "files": 2
+    },
+    "equivalent_capability_baseline": "Existing canonical HIVE plus staged HIVE runtime required by historical consumer routing, with same Python/Pillow/Node/Playwright/browser/FFmpeg and owned provider assets.",
+    "before_union": {
+      "bytes": 922495260,
+      "files": 3256
+    },
+    "after_union": {
+      "bytes": 920772615,
+      "files": 3151
+    },
+    "required_bytes_reduction": 1722645,
+    "reduction_pct": 0.186738,
+    "staging_preserved_archive_and_historical_evidence": {
+      "bytes": 143221508,
+      "files": 6472
+    },
+    "staging_new_run_evidence": {
+      "bytes": 2457613,
+      "files": 45
+    },
+    "archive_note": "Separate retained staging payload not in active owned provider/consumer set; includes historical source/runtime, .git, ZIP, stores, verification and other staged records. New current-workorders-runs excluded. No cleanup performed.",
+    "scope_limit": "Canonical runtime includes all src/hive and configs conservatively; no filesystem trace claim. Installed third-party package tree bytes included. Other preserved MOM groups outside this exact staging are not measured."
+  },
+  "source_sha256": {
+    "C:\\hive-work\\cmp\\src\\hive\\mom_work_tools.py": "a3aa42c77208f5f01776ca237f7893e0ff91b6efbe8a3a19b79ef8f78874ae38",
+    "C:\\hive-work\\cmp\\src\\hive\\mom_capture_tools.py": "432e0eae317b256dab19adb132252526a9fdbd15909542c02a5edd84b4f48834",
+    "C:\\hive-work\\cmp\\configs\\mom-work-tools.example.json": "28b7410287c3586a984bc5b741b2c9c6b25af8c76ede964dece266c97a09b574",
+    "C:\\Users\\ianmy\\AppData\\Local\\MOM-Consolidation-20261203\\current_workorders.py": "b7f3efcbacdf9fcd00c68afac2b23cd2a14a4340d97c6b0e9e62191cf395dd77"
+  }
+}

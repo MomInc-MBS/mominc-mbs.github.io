@@ -1,0 +1,13 @@
+{
+  "authority": "Ian: Authorize these build limits (2026-12-03): 120000 development tokens, up to 12 Codex worker dispatches, 1800-second local validation capped at 24000 runtime tokens, USD 0 additional paid API spend.",
+  "development_token_cap": 120000,
+  "worker_dispatch_cap": 12,
+  "worker_dispatches": 5,
+  "local_validation_seconds": 1800,
+  "runtime_tokens": 24000,
+  "additional_paid_api_spend": 0,
+  "prior_development_remainder": "unknown; not reset or claimed available",
+  "development_meter": "provider usage telemetry unavailable to this agent; no fabricated used/remainder total",
+  "workers": "Codex gpt-6.1-sol, explicit authorized fallback from Ruflo heuristic/default recommendations",
+  "runtime_window": "starts only on explicit open action; idempotent authorization id"
+}

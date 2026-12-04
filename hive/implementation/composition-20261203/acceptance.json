@@ -1,0 +1,658 @@
+{
+  "status": "PARTIAL_COMPOSITION_BUILD",
+  "integrated_release_complete": false,
+  "jobs": [
+    {
+      "label": "coach",
+      "job_id": "wo-ad237d1c0f915492",
+      "state": "VERIFIED",
+      "blocker": null,
+      "usage": {
+        "active_s": 48.658000000013956,
+        "cached_tokens": 0,
+        "input_tokens": 2888,
+        "model_calls": 7,
+        "output_tokens": 367
+      },
+      "recipe_ref": "artifacts/3c0d0d34dbd4cdc2d7b6773da3ea37db8cb3c846175e2bd731ae151d5ca4f36e.json",
+      "episode_ref": "artifacts/a3c764dde82dc087665ab48afb0e263b3dfb62b652185077d43d29ef23c7a05c.json",
+      "reuse": "untried",
+      "retained_update": "artifacts/62a398bf4dad9653428a8775cc2848ed813ffdcc4b8ea516d6fd08a467abbd85.json",
+      "used_procedure": null,
+      "evidence": [],
+      "decisions": [
+        {
+          "action": "page",
+          "attempt": 1,
+          "evidence": [],
+          "reason": "Audit index.html local references and verify against public directory as required by goal and acceptance.",
+          "step": 0
+        },
+        {
+          "attempt": 1,
+          "checker_ref": "artifacts/7a31ca18e7fd4b524f984406887d329a7f66a9cbe45271ed4a8cbd0c8aae22f8.json",
+          "step": 0
+        },
+        {
+          "action": "styles",
+          "attempt": 2,
+          "evidence": [],
+          "reason": "The audit report indicates missing CSS url() coverage; running the styles action will examine linked and inline CSS for local references and report any missing dependencies.",
+          "step": 0
+        },
+        {
+          "attempt": 2,
+          "checker_ref": "artifacts/b148b6ed0a5bd6e9c922996e8a54d6b586d9d5cd179e23d3181aeb9091655f1c.json",
+          "step": 0
+        },
+        {
+          "action": "package",
+          "attempt": 1,
+          "evidence": [],
+          "reason": "Prepare a byte-faithful preview ZIP of the Coach activation handoff, auditing local page and CSS dependencies without editing source files, as required by the goal and acceptance criteria.",
+          "step": 1
+        },
+        {
+          "attempt": 1,
+          "checker_ref": "artifacts/3697e37b74ad040f3d6557a2ca85421fbbf632a42b9366ab22f97ded5775a376.json",
+          "step": 1
+        }
+      ],
+      "actions": [
+        [
+          "page",
+          "styles"
+        ],
+        [
+          "package"
+        ]
+      ],
+      "artifacts": [
+        {
+          "filename": "coach-audit.md",
+          "bytes": 535,
+          "sha256": "a49c7a320f39898913be2b60b394d253223e0d5fc4f98e9b7c2962dce1b9e18b"
+        },
+        {
+          "filename": "coach-preview.zip",
+          "bytes": 11462,
+          "sha256": "a333beae90c72c0c60dad17152378415784d288e914fabd38da3c92f258ef21f"
+        }
+      ]
+    },
+    {
+      "label": "gala",
+      "job_id": "wo-89db87a1e7d696de",
+      "state": "VERIFIED",
+      "blocker": null,
+      "usage": {
+        "active_s": 43.3410000000885,
+        "cached_tokens": 0,
+        "input_tokens": 4009,
+        "model_calls": 6,
+        "output_tokens": 425
+      },
+      "recipe_ref": "artifacts/3c0d0d34dbd4cdc2d7b6773da3ea37db8cb3c846175e2bd731ae151d5ca4f36e.json",
+      "episode_ref": "artifacts/35acad5f8ebbfa794370caf35ef6fc6f6f8fc7f122583ad021c060c6eb0086d6.json",
+      "reuse": "untried",
+      "retained_update": "artifacts/835e375d79ce969ef43f8a206966b7eaff0dbc40f3129619bd0a03ea81794779.json",
+      "used_procedure": null,
+      "evidence": [],
+      "decisions": [
+        {
+          "action": "page",
+          "attempt": 1,
+          "evidence": [],
+          "reason": "Audit the local index.html for missing references and verify against public directory as required by the goal.",
+          "step": 0
+        },
+        {
+          "attempt": 1,
+          "checker_ref": "artifacts/34519025117acb93b41e86dd05c9dd9fa667204e36a04b67b34288354ceee735.json",
+          "step": 0
+        },
+        {
+          "action": "styles",
+          "attempt": 2,
+          "evidence": [],
+          "reason": "CSS url() coverage is missing in the previous audit; running styles will audit linked CSS files for missing references.",
+          "step": 0
+        },
+        {
+          "attempt": 2,
+          "checker_ref": "artifacts/9c6393176c73486cab4064f1a87d497905f9790d3302747139a1ead27ca5fd80.json",
+          "step": 0
+        },
+        {
+          "action": "package",
+          "attempt": 1,
+          "evidence": [],
+          "reason": "Prepare a byte-faithful preview ZIP of the Gala site, auditing local page and CSS dependencies as required by the goal, without editing source files.",
+          "step": 1
+        },
+        {
+          "attempt": 1,
+          "checker_ref": "artifacts/b71eb6416332553b90361727819fb7d1371f4e970e07bdc696fb79421afa0e5b.json",
+          "step": 1
+        }
+      ],
+      "actions": [
+        [
+          "page",
+          "styles"
+        ],
+        [
+          "package"
+        ]
+      ],
+      "artifacts": [
+        {
+          "filename": "gala-audit.md",
+          "bytes": 1530,
+          "sha256": "89f2812119875bff637849847b0e4b5a6958ce83b0ec57bfe64aab6c8f015681"
+        },
+        {
+          "filename": "gala-preview.zip",
+          "bytes": 1530667,
+          "sha256": "7b3bbec75dea488ce00381874808641f2101fb9590b45baf501b22b937f7d255"
+        }
+      ]
+    },
+    {
+      "label": "research",
+      "job_id": "wo-53487679d4c988bb",
+      "state": "BLOCKED",
+      "blocker": "ValueError: invalid or unauthorized JSON decision; receipt charged and saved for bounded repair: model reply violates the authorized role or action/research branch",
+      "usage": {
+        "active_s": 29.756000000054954,
+        "cached_tokens": 0,
+        "input_tokens": 2169,
+        "model_calls": 4,
+        "output_tokens": 510
+      },
+      "recipe_ref": "artifacts/3c0d0d34dbd4cdc2d7b6773da3ea37db8cb3c846175e2bd731ae151d5ca4f36e.json",
+      "episode_ref": "artifacts/da823e0fac8c0e117b13de91e88142c0b9c47a3c617b6dfd78e687480a3a58ff.json",
+      "reuse": "model_assisted_reuse",
+      "retained_update": null,
+      "used_procedure": "artifacts/62a398bf4dad9653428a8775cc2848ed813ffdcc4b8ea516d6fd08a467abbd85.json",
+      "evidence": [],
+      "decisions": [
+        {
+          "action": "styles",
+          "attempt": 1,
+          "evidence": [],
+          "reason": "The goal requires reading gala.css to determine if background-image dependencies need style-level auditing. The retrieved procedure includes a styles action that can audit the CSS file. No additional research is needed at this step.",
+          "step": 0
+        },
+        {
+          "attempt": 1,
+          "checker_ref": "artifacts/bc8c30f3cc7e7e85647bb75125ef3130314080005a3517a82c20513a999c4b5b.json",
+          "step": 0
+        }
+      ],
+      "actions": [
+        [
+          "styles"
+        ],
+        []
+      ]
+    },
+    {
+      "label": "research-required",
+      "job_id": "wo-15490bd1f889e959",
+      "state": "BLOCKED",
+      "blocker": "Refused: campaign day 5 attempt cap reached",
+      "usage": {
+        "active_s": 0.0,
+        "cached_tokens": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "output_tokens": 0
+      },
+      "recipe_ref": "artifacts/3c0d0d34dbd4cdc2d7b6773da3ea37db8cb3c846175e2bd731ae151d5ca4f36e.json",
+      "episode_ref": "artifacts/f6558c31dd0bf59835b1d51a64c18c82b7431a38ec0922080189a45ba9c9fd33.json",
+      "reuse": "untried",
+      "retained_update": null,
+      "used_procedure": null,
+      "evidence": [],
+      "decisions": [],
+      "actions": [
+        []
+      ]
+    },
+    {
+      "label": "research-bounded",
+      "job_id": "wo-0deb5bee1f306fa0",
+      "state": "BLOCKED",
+      "blocker": "Refused: calibration token allocation remaining 1040 is below the 1124 combined tokens this work reserves; a larger allocation needs an explicit grant",
+      "usage": {
+        "active_s": 20.699999999986062,
+        "cached_tokens": 0,
+        "input_tokens": 1944,
+        "model_calls": 3,
+        "output_tokens": 223
+      },
+      "recipe_ref": "artifacts/0ac6d6854bb92a88f1614a9e45237a4d6f37fd769aca52d3691712d5c2bfb2f1.json",
+      "episode_ref": "artifacts/d4eddf2ed0a06a3a3a9351c6cc1e46c513dca02ea3ecdd8f862d469f4de23ff0.json",
+      "reuse": "untried",
+      "retained_update": null,
+      "used_procedure": null,
+      "evidence": [
+        {
+          "applicability": {
+            "input_root": "D:\\HIVE-operator-inputs\\mom-site\\0b3854a\\gala"
+          },
+          "bytes": 12305,
+          "discovery": "unavailable; direct authorized source retrieval",
+          "operationally_demonstrated": false,
+          "provenance": "retrieved_source",
+          "question": "Which local background-image dependencies are referenced in gala.css that need to be audited?",
+          "recheck": "source hash, dependency revision, contrary observation or changed applicability",
+          "resolved_url": null,
+          "retrieved_at": "2026-12-04T04:39:55+00:00",
+          "schema": 1,
+          "sha256": "78b4a317385870d79c3c1493b04b1d9dcbb7b087c71c02a3136b2cb9d763c6ca",
+          "source": "gala.css",
+          "source_date": "2026-11-26T07:25:30+00:00",
+          "status": "source_supported",
+          "supporting_passages": [
+            {
+              "passage": "@font-face{font-family:Pixel;src:url('/handborne/fonts/vt323.ttf')}@font-face{font-family:Display;src:url('/handborne/fonts/anton.ttf')}\n:root{color-scheme:dark;--cream:#fff0ce;--gold:#d7b56c;--ink:#110d19;--pink:#cbb4e7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#3c2149,#140e1d 70%);color:var(--cream);font:15px/1.5 Georgia,serif}button,input{font:inherit}button,a,.file-button{touch-action:manipulation}button,.file-button{cursor:pointer;border:1px solid #846a43;background:#29202f;color:var(--cream);padding:10px 15px;min-height:44px}button:hover,.file-button:hover{background:#493350;border-color:var(--gold)}button:disabled{opacity:.4;cursor:default}a{color:var(--cream)}:focus-visible{outline:3px solid #efcffa;outline-offset:3px}.masthead{display:flex;align-items:center;justify-content:space-between;padding:12px 4vw;border-bottom:1px solid #725438;font:17px Pixel,monospace;letter-spacing:.08em}.masthead img{width:42px;height:42px;object-fit:contain}",
+              "text_line": 2
+            },
+            {
+              "passage": "#sections{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto;grid-auto-columns:auto;overflow:visible;padding:0;gap:5px}\n#sections button{justify-content:center;text-align:center;border:1px solid #594364;background:#211629;white-space:normal;min-height:44px}\n#sections button[aria-expanded=true]{background:#e2c187;color:#271530;border-color:#fee0a5;box-shadow:0 2px 0 #07050b}",
+              "text_line": 27
+            },
+            {
+              "passage": "#sections button{justify-content:center;text-align:center;border:1px solid #594364;background:#211629;white-space:normal;min-height:44px}\n#sections button[aria-expanded=true]{background:#e2c187;color:#271530;border-color:#fee0a5;box-shadow:0 2px 0 #07050b}\n#customizer-submenus{margin-top:8px;padding:8px;background:#1b1224;border:1px solid #503a5c;border-radius:3px}",
+              "text_line": 28
+            }
+          ],
+          "title": "gala.css"
+        }
+      ],
+      "decisions": [
+        {
+          "action": "page",
+          "attempt": 1,
+          "evidence": [
+            "artifacts/9d3ec51d04e4900a4ffe6f1c63ffe9c152b427c3a0e55ec097078d70279ac246.json"
+          ],
+          "reason": "No local background-image dependencies were found in the provided gala.css evidence, so no audit report is required.",
+          "step": 0
+        }
+      ],
+      "actions": [
+        [
+          "page"
+        ]
+      ]
+    },
+    {
+      "label": "later",
+      "job_id": "wo-030ddb1c913e836d",
+      "state": "VERIFIED",
+      "blocker": null,
+      "usage": {
+        "active_s": 0.6099999999860302,
+        "cached_tokens": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "output_tokens": 0
+      },
+      "recipe_ref": "artifacts/56d3c7ab85bc5ffeeea993e5243a6dac51d0069e616802609762b3c1fc40a32b.json",
+      "episode_ref": "artifacts/ccc4df80ab63baadbd41b212abf5b1216e1f87ec21643d2d28e0cd7836a173ed.json",
+      "reuse": "candidate_procedure_reuse",
+      "retained_update": "artifacts/5ed4ecaab094e374b741f9f028a599ef938b8d67216e157c063fb9628b0f3bff.json",
+      "used_procedure": null,
+      "evidence": [],
+      "decisions": [],
+      "actions": [
+        [
+          "styles"
+        ],
+        [
+          "package"
+        ]
+      ],
+      "artifacts": [
+        {
+          "filename": "later-audit.md",
+          "bytes": 535,
+          "sha256": "a49c7a320f39898913be2b60b394d253223e0d5fc4f98e9b7c2962dce1b9e18b"
+        },
+        {
+          "filename": "later-preview.zip",
+          "bytes": 11462,
+          "sha256": "9b4a1502a1d74aee86a655038c88d24255053c773af7626373ac49b2e5c41f8c"
+        }
+      ]
+    }
+  ],
+  "continuity": {
+    "checkpoint_state": "PAUSED",
+    "checkpoint_cursor": 1,
+    "completed_step_unchanged": true,
+    "old_supervisor_pid": 28172,
+    "restarted_supervisor_pid": 5588,
+    "later_request_used_retained_recipe": true,
+    "later_process": true,
+    "host_reboot": false,
+    "rollback": {
+      "from": "artifacts/56d3c7ab85bc5ffeeea993e5243a6dac51d0069e616802609762b3c1fc40a32b.json",
+      "to": "artifacts/bdc8a7e45d18b35ec928786e34fe09de88514682cfc9bc61cd386d247a9609b9.json",
+      "reason": "Verify restoration after accepted recipe was used on ordinary work; keep recorded comparisons",
+      "at": "2026-12-04T04:44:08+00:00"
+    },
+    "final_supervisor": {
+      "control": {
+        "pause": false,
+        "stop": false
+      },
+      "pid": 3240,
+      "alive": true,
+      "heartbeat_at": 1796359881.7284906,
+      "episodes": 13,
+      "maintenance_runs": 9,
+      "source_jobs": 7
+    }
+  },
+  "cycles": {
+    "cycle-4af9b41507e9d9a4f46c": {
+      "acceptance": "unchanged built-in observers; original and changed input both verified; fewer retries or model calls on original input",
+      "candidate": "artifacts/bdc8a7e45d18b35ec928786e34fe09de88514682cfc9bc61cd386d247a9609b9.json",
+      "created_at": "2026-12-04T04:29:41+00:00",
+      "deadline": 1796360381.0030353,
+      "family": "677f656c0f09a13500f3ac20",
+      "fresh_input": "D:\\HIVE-operator-inputs\\mom-site\\0b3854a\\gala",
+      "id": "cycle-4af9b41507e9d9a4f46c",
+      "jobs": [
+        "wo-5b8cfd4fe72d6379",
+        "wo-00f38065d8f38117"
+      ],
+      "limits": {
+        "challengers": 2,
+        "wall_s": 1800
+      },
+      "origin_definition": "artifacts/02bba15bc563cab7a5b3c3a75280f91f4181c59d3047bacff7e536105a65e0a8.json",
+      "origin_job": "wo-ad237d1c0f915492",
+      "parent": "artifacts/3c0d0d34dbd4cdc2d7b6773da3ea37db8cb3c846175e2bd731ae151d5ca4f36e.json",
+      "reason": "original and fresh input passed; measured work reduction on original input",
+      "results": {
+        "wo-00f38065d8f38117": {
+          "episode_ref": "artifacts/ee3bb981bae4936250b50ecc097c01c945e73494bf8f7974b544de6be6e2f5ec.json",
+          "reason": null,
+          "state": "VERIFIED"
+        },
+        "wo-5b8cfd4fe72d6379": {
+          "episode_ref": "artifacts/65ac81036904a8e26bc6eb40cd64041caf2a4e76f944d783d81e99bd1d456cbd.json",
+          "reason": null,
+          "state": "VERIFIED"
+        }
+      },
+      "samples": 2,
+      "status": "PROVISIONAL",
+      "uncertainty": "small operational comparison, no general performance claim"
+    },
+    "cycle-d649364d3af30c2d7fe0": {
+      "acceptance": "unchanged built-in observers; original and changed input both verified; fewer retries or model calls on original input",
+      "candidate": "artifacts/56d3c7ab85bc5ffeeea993e5243a6dac51d0069e616802609762b3c1fc40a32b.json",
+      "created_at": "2026-12-04T04:29:43+00:00",
+      "deadline": 1796360383.9333408,
+      "family": "677f656c0f09a13500f3ac20",
+      "fresh_input": "D:\\HIVE-operator-inputs\\mom-site\\0b3854a\\coach-setup",
+      "id": "cycle-d649364d3af30c2d7fe0",
+      "jobs": [
+        "wo-b41f126323366abf",
+        "wo-86fa8d6a76bd1209"
+      ],
+      "limits": {
+        "challengers": 2,
+        "wall_s": 1800
+      },
+      "origin_definition": "artifacts/788e3d3ee285bbc38451d5c7f830d33f7b954f0e8afae8bcdfa04972f055ccfa.json",
+      "origin_job": "wo-89db87a1e7d696de",
+      "parent": "artifacts/3c0d0d34dbd4cdc2d7b6773da3ea37db8cb3c846175e2bd731ae151d5ca4f36e.json",
+      "reason": "original and fresh input passed; measured work reduction on original input",
+      "results": {
+        "wo-86fa8d6a76bd1209": {
+          "episode_ref": "artifacts/58434ac50134ac8cae3cb517cc8a967c3a2eeacac38389e4fac1b0b9138114b6.json",
+          "reason": null,
+          "state": "VERIFIED"
+        },
+        "wo-b41f126323366abf": {
+          "episode_ref": "artifacts/a2c7f81e8d3f8cc2f313bafe82b7bfafbc5fb828dcfe3bbe5d782f6f3d2d7c6f.json",
+          "reason": null,
+          "state": "VERIFIED"
+        }
+      },
+      "samples": 2,
+      "status": "PROVISIONAL",
+      "uncertainty": "small operational comparison, no general performance claim"
+    }
+  },
+  "runtime": {
+    "actual_provider_calls": 27,
+    "reservation_settlements": 28,
+    "processed_tokens": 22960,
+    "input_tokens": 18308,
+    "output_tokens": 4652,
+    "active_s": 210.357,
+    "remaining_tokens": 1040,
+    "window_end": "2026-12-04T04:55:27Z",
+    "additional_paid_api_spend": 0,
+    "development_tokens_used": null,
+    "development_remainder": null,
+    "development_meter": "unavailable; no fabricated total",
+    "codex_worker_dispatches": 5,
+    "pre_dispatch_reconciliation": {
+      "active_s": 6.347,
+      "category": "local_inference",
+      "desktop_profile": {
+        "limits": {
+          "disk_reserve_mib": 512,
+          "gpu_reserve_mib": 1024,
+          "incremental_request_mib": 512,
+          "note": "Conservative admission headroom; measured resident GPU usage includes the existing model and desktop. Request increment is an estimate, not a second copy of weights.",
+          "ram_reserve_mib": 2048,
+          "schema": 1
+        },
+        "measured": {
+          "at": 1796358882.7667985,
+          "disk_free_mib": 3710,
+          "gpu_free_mib": 3061,
+          "gpu_total_mib": 16303,
+          "gpu_used_mib": 13242,
+          "obs_running": true,
+          "ram_available_mib": 7910
+        },
+        "profile": "interactive_obs",
+        "resident_policy": "keep current base; one heavy lease; no automatic model swaps"
+      },
+      "expires_at": 1796360682.414082,
+      "fixture": false,
+      "in": 970,
+      "op_key": "wo-15490bd1f889e959:composition:choose:0:1:0:0",
+      "out": 1024,
+      "outcome": "not_dispatched",
+      "pid": 32116,
+      "reserved_at": 1796358882.414082,
+      "rid": "rl-849f0948a4a7",
+      "settled_at": 1796358887.0124805,
+      "settled_usage": {
+        "in": 0,
+        "out": 0,
+        "active_s": 6.347
+      },
+      "state": "SETTLED",
+      "timeout_s": 120,
+      "reconciliations": [
+        {
+          "before": {
+            "active_s": 120.0,
+            "in": 970,
+            "out": 1024
+          },
+          "after": {
+            "in": 0,
+            "out": 0,
+            "active_s": 6.347
+          },
+          "authority": "Operator correction from verified pre-dispatch evidence; no increase to authorized 24000 token cap",
+          "evidence": {
+            "job": "wo-15490bd1f889e959",
+            "reason": "campaign day 5 attempt cap reached",
+            "model_calls_file_exists": false,
+            "spend_ledger": [
+              {
+                "cost_usd": 0.0,
+                "kind": "reservation",
+                "model": "openai/gpt-oss-20b",
+                "prev_sha256": "",
+                "reservation_id": "1adca5e6c5164ce4859ae51034a9ea23",
+                "run_id": "m2-1796358882-7bd0",
+                "seq": 0,
+                "task_id": "source_edit#1"
+              },
+              {
+                "kind": "release",
+                "prev_sha256": "8cf3f6f5ec678ff78c656c597acf4234db143416335ff45c3557bc174b10a6d9",
+                "reservation_id": "1adca5e6c5164ce4859ae51034a9ea23",
+                "seq": 1
+              }
+            ],
+            "bugfix": "source_call now checks dispatch_ticket.used"
+          },
+          "at": "2026-12-04T04:39:47+00:00"
+        }
+      ]
+    },
+    "legacy_source_job_tokens": 10425
+  },
+  "obs": {
+    "before": {
+      "profile": "interactive_obs",
+      "measured": {
+        "at": 1796358320.7127664,
+        "gpu_total_mib": 16303,
+        "gpu_used_mib": 13234,
+        "gpu_free_mib": 3069,
+        "ram_available_mib": 10450,
+        "disk_free_mib": 3730,
+        "obs_running": true
+      },
+      "limits": {
+        "schema": 1,
+        "gpu_reserve_mib": 1024,
+        "incremental_request_mib": 512,
+        "ram_reserve_mib": 2048,
+        "disk_reserve_mib": 512,
+        "note": "Conservative admission headroom; measured resident GPU usage includes the existing model and desktop. Request increment is an estimate, not a second copy of weights."
+      },
+      "resident_policy": "keep current base; one heavy lease; no automatic model swaps"
+    },
+    "after": {
+      "profile": "interactive_obs",
+      "measured": {
+        "at": 1796359447.7259011,
+        "gpu_total_mib": 16303,
+        "gpu_used_mib": 13234,
+        "gpu_free_mib": 3069,
+        "ram_available_mib": 10027,
+        "disk_free_mib": 3688,
+        "obs_running": true
+      },
+      "limits": {
+        "schema": 1,
+        "gpu_reserve_mib": 1024,
+        "incremental_request_mib": 512,
+        "ram_reserve_mib": 2048,
+        "disk_reserve_mib": 512,
+        "note": "Conservative admission headroom; measured resident GPU usage includes the existing model and desktop. Request increment is an estimate, not a second copy of weights."
+      },
+      "resident_policy": "keep current base; one heavy lease; no automatic model swaps"
+    },
+    "selected_profile": "Bestiary Studio Part 2, 1920x1080, 30fps",
+    "scope": "actual loaded OBS scene/browser workload alongside inference; no recording/stream throughput test"
+  },
+  "adapter": {
+    "schema": 1,
+    "status": "BLOCKED",
+    "dataset_ref": "artifacts/b2305b3a28d3a6520ca99fb194e890cba25e224d1fefe3d71af736e790d2f1e0.json",
+    "qualified_examples": 4,
+    "groups": 2,
+    "excluded": 2,
+    "base": {
+      "id": "openai/gpt-oss-20b",
+      "file": "D:/LMStudio/models/lmstudio-community/gpt-oss-20b-GGUF/gpt-oss-20b-MXFP4.gguf",
+      "bytes": 12109565632,
+      "sha256": "65d06d31a3977d553cb3af137b5c26b5f1e9297a6aaa29ae7caa98788cde53ab",
+      "endpoint": "http://localhost:1234/v1",
+      "context": 32768
+    },
+    "training_packages": {
+      "torch": false,
+      "transformers": false,
+      "peft": false,
+      "safetensors": false
+    },
+    "provider_capabilities": {
+      "gguf_inference": true,
+      "adapter_format": null,
+      "preloaded_selection": null,
+      "file_hotswap": null,
+      "per_request_adapter": null,
+      "cache_identity_verified": false
+    },
+    "blockers": [
+      "Collect at least three distinct qualified real input groups, including an untouched held-out group; currently 2",
+      "Provision or select an existing training environment with: torch, transformers, peft, safetensors",
+      "Resolve a compatible owned trainable base/tokenizer/template; the serving GGUF is not a PEFT training base",
+      "Verify adapter export and selection through the actual serving API before enabling training"
+    ],
+    "parameter_updates": 0,
+    "training_executed": false,
+    "downstream_improvement": "not evaluated",
+    "resource_owner": "existing canonical resource_leases",
+    "next_action": "Collect at least three distinct qualified real input groups, including an untouched held-out group; currently 2",
+    "at": "2026-12-04T04:44:08+00:00",
+    "resolution_queue": [
+      {
+        "id": "adapter-prerequisite-1",
+        "state": "BLOCKED",
+        "action": "Collect at least three distinct qualified real input groups, including an untouched held-out group; currently 2",
+        "owner": "existing HIVE operator",
+        "dispatch": "no training until prerequisites verified"
+      },
+      {
+        "id": "adapter-prerequisite-2",
+        "state": "BLOCKED",
+        "action": "Provision or select an existing training environment with: torch, transformers, peft, safetensors",
+        "owner": "existing HIVE operator",
+        "dispatch": "no training until prerequisites verified"
+      },
+      {
+        "id": "adapter-prerequisite-3",
+        "state": "BLOCKED",
+        "action": "Resolve a compatible owned trainable base/tokenizer/template; the serving GGUF is not a PEFT training base",
+        "owner": "existing HIVE operator",
+        "dispatch": "no training until prerequisites verified"
+      },
+      {
+        "id": "adapter-prerequisite-4",
+        "state": "BLOCKED",
+        "action": "Verify adapter export and selection through the actual serving API before enabling training",
+        "owner": "existing HIVE operator",
+        "dispatch": "no training until prerequisites verified"
+      }
+    ]
+  },
+  "next_action": "Resume the saved research correction after a new explicitly authorized runtime window; no automatic renewal",
+  "limitations": [
+    "Research source retrieval worked, but the research-dependent task did not finish within the authorized resources.",
+    "No adapter tensors trained or served; four qualified examples from two input groups.",
+    "OpenGame native service/project integration unverified; owned HTML/MP4 consumers verified.",
+    "Small deterministic recipe comparison; no general intelligence or parameter-learning gain claim."
+  ]
+}
