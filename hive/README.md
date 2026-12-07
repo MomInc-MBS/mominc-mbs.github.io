@@ -1,52 +1,63 @@
-# HIVE public research reference
+# HIVE: research, results and source downloads
 
-Live URL: https://mominc.online/hive/
+Canonical website: https://mominc.online/hive/
 
-The 288 reference pages use stable IDs in `/hive/notes/ID/`. Search covers
-the complete text of every page. The interactive graph preserves all 2,381
-original typed edges and adds 32 editorial links for the current handoff and research addendum;
-focusing a page displays its direct neighborhood and the
-source/relationship/target of each link. Text remains readable without JavaScript.
+HIVE is a framework for systems that assemble specialists, learn from verified experience, and improve how they work together. This is the public research and engineering record: findings, failures, source downloads and remaining work. It is not a production HIVE service or a claim of general learning gains.
 
-`vault/` preserves the supplied source bytes (excluding Obsidian editor settings).
-`downloads/HIVE_Framework_Research_Vault.zip` is the unchanged original attachment.
-The current coder directions are revision 0.4 at `/hive/notes/CODER/`. The supplied
-Markdown packet is preserved byte for byte in `updates/`; `updates/index.json`
-records its digest, revision, and editorial graph links. The original HANDOFF and
-ROADMAP pages link to these newer directions while preserving the 0.2 content.
-The current packet has a separate download; the original ZIP remains version 0.2.
-The latest research addendum is `/hive/notes/ADAPTIVE/`, supplied on 20 November
-2026. It adds adaptive organizational duality, six learning layers, a formula
-registry, a promotion governor, and eight proposed experiments. Its source file
-is preserved in `updates/`. Source wiki links resolve to actual supplied documents;
-five unavailable documents are explicitly listed as gaps. The addendum supplements
-the 0.4 coder packet and preserves alternatives and earlier evidence.
-Twelve archived Markdown documents also have browser reading views. Other original
-formats remain available directly from the archive index. Evidence and
-implementation labels come from the source graph. The additive empirical pilot
-includes local deterministic tool measurements and a rejected procedure candidate.
-It does not establish production model operation, training results, or compounding
-learning. See `/hive/notes/STATUS/` for the current scope and remaining gaps.
+This overview is published from the same repository as the website. If a reader cannot fetch mominc.online, use the GitHub reports and raw files linked here.
 
-Rebuild from the preserved package using Python 3.11 or later:
+## Current status — 2026-12-06
 
-```
-python -m pip install -r tools/hive-requirements.txt
-python -m zipfile -e hive/downloads/HIVE_Framework_Research_Vault.zip /temporary/source
-python tools/build_hive.py /temporary/source/HIVE_Framework_Research_Vault --zip /absolute/path/to/original.zip
-python tools/check_hive.py
-python tools/gen_game_packs.py
-```
+### Latest accepted evidence: M2 accepted: a local model found two new effects
 
-The ZIP input must be outside the generated output directory during rebuilding.
-Keep the tracked `hive/updates/` directory: the builder includes those records
-without rewriting the original vault or treating its proposals as measurements.
-The existing site's `AGENTS.md` requires game-pack regeneration before publication.
-No package install or JavaScript compilation is needed to serve the site.
+Historical accepted learning experiment retained; later engineering checks do not supersede it. Protocol m2-local-model-two-effects-v1 accepted 24 Nov (runtime 1799c58, protocol d4b71d2): R 60/60 vs 0/60, C 60/60 vs 30/60, reuse 20/20; synthetic data, tiny search space, no search-skill claim.
 
-Diagrams render from preserved Mermaid source with a local, pinned Mermaid 10.9.3
-bundle. Its MIT license is in `assets/vendor/MERMAID-LICENSE.txt`. Source diagrams
-remain available if JavaScript fails and in expandable source panels after rendering.
-The new addendum's two display equations render using a locally vendored KaTeX
-0.19.1 bundle; its license and verified npm integrity are in `assets/vendor/katex/`.
-Formula source remains readable without JavaScript and in expandable source panels.
+[Full report on GitHub](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_M2_Accepted_2026-11-24.md) · [Plain-text report](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/updates/HIVE_M2_Accepted_2026-11-24.md) · [Website view](https://mominc.online/hive/notes/M2/)
+
+### Latest packaged runtime: HIVE prototype ee175b5
+
+27 Nov: packaged HIVE_Prototype_ee175b5.zip. 7 of 12 real goals accepted (site link checks 3/4 and release diffs 4/4, all with 0 model calls); image workflow blocked (no open-source matcher passed the transparency-aware contract); improvement and rollback not shown. Product gate NOT met. Auto model choice is now the default, with one bounded fallback and store-scoped revocation.
+
+[Full report on GitHub](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_Prototype_Continuation_2026-11-27.md) · [Plain-text report](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/updates/HIVE_Prototype_Continuation_2026-11-27.md) · [Website view](https://mominc.online/hive/notes/PROTOFINAL/)
+
+### Operational readiness: Trusted local runtime — paused and held
+
+Persistent recovery and selected native/CPU paths were exercised. No active checkpoint; no useful specialist or full P09-P12 acceptance. Prior resource holds released. PA production adapters and measured learning remain open; this release publishes evidence, not a runtime deployment.
+
+[Full report on GitHub](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_Cohesive_Results_2026-12-06.md) · [Plain-text report](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/updates/HIVE_Cohesive_Results_2026-12-06.md) · [Website view](https://mominc.online/hive/notes/COHESIVE/)
+
+### Latest engineering checkpoint: Cohesive results + PA integration: scoped engineering, learning still open
+
+6 Dec: 1,779 affected-scope tests passed before PA; 280 landed PA tests plus a separate corrected query-only smoke. OBS capture accepted mechanically; its source job failed correctly. PA integrated with zero candidate evaluations and no learning-gain claim. All 48 capabilities, 15 principles and 12 objectives retained.
+
+[Full report on GitHub](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_Cohesive_Results_2026-12-06.md) · [Plain-text report](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/updates/HIVE_Cohesive_Results_2026-12-06.md) · [Website view](https://mominc.online/hive/notes/COHESIVE/)
+
+## Supporting research
+
+- [HIVE / Pantheon — integrated, still unmeasured](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_Pantheon_Integration_2026-12-06.md)
+- [48 capabilities, 15 principles and 12 objectives](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_Capability_Inventory_2026-12-06.md)
+- [Coder directions — revision 0.4](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_Coder_Information_Packet_2026-11-20.md)
+- [The proposed HIVE framework](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/vault/01_Framework.md)
+- [Evidence, disagreements, and research state](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/vault/04_Evidence_and_Disagreement.md)
+
+## Public files and downloads
+
+- [Authoritative current status JSON](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/CURRENT_STATUS.json)
+- [Full-text research index (329 pages)](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/search-index.json)
+- [Agent reference and citation conventions](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/llms.txt)
+- [Source and evidence downloads](https://github.com/MomInc-MBS/mominc-mbs.github.io/tree/main/hive/downloads)
+
+- [Current engineering publication manifest](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/implementation/cohesive-20261206-publication.json)
+- [HIVE_Findings_2026-12-06.zip](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/downloads/HIVE_Findings_2026-12-06.zip)
+- [HIVE_Core_Source_2026-12-06.zip](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/downloads/HIVE_Core_Source_2026-12-06.zip)
+- [obs-run004-video-only.mp4](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/implementation/cohesive-20261206/obs-run004-video-only.mp4)
+
+## Reading the evidence
+
+Keep the dates and scope of each report. Historical accepted experiments, later engineering checks, failed attempts and unmeasured proposals describe different things. Graph links provide context, not proof. The current status above does not turn earlier results into a broader claim.
+
+Website-relative links in source reports begin at https://mominc.online. The direct raw-file links above are alternatives when that host is unavailable to a reader.
+
+## Build and preservation notes
+
+[Original publication and rebuild instructions](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/BUILDING.md). This overview is generated by tools/build_hive.py from CURRENT_STATUS.json and the published source records.

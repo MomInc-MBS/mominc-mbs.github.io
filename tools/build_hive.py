@@ -25,6 +25,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'hive'
 BASE = '/hive/'
 ORIGIN = 'https://mominc.online'
+GITHUB = 'https://github.com/MomInc-MBS/mominc-mbs.github.io'
+GITHUB_BLOB = GITHUB + '/blob/main'
+RAW = 'https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main'
 LABELS = {
     'index': 'Index', 'framework': 'Framework', 'topic': 'Topic',
     'research_path': 'Research path', 'frontier_path': 'Frontier path',
@@ -258,11 +261,14 @@ def main():
 
     def shell(title, content, path, active='', description='', extra='', body_class=''):
         navlinks = ''.join(f'<a href="{url(nodes[k])}" {"aria-current=page" if k == active else ""}>{esc(t)}</a>' for k, t in navigation if k in nodes)
+        markdown_path = source_url(nodes[active]) if active in nodes else BASE + 'README.md'
         return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · HIVE</title><meta name="description" content="{esc(description or 'The HIVE framework research vault: topics, evidence, experiments, decisions, and preserved source history.')}">
 <meta name="theme-color" content="#050403"><link rel="canonical" href="{ORIGIN}{path}">
 <meta property="og:title" content="{esc(title)} · HIVE"><meta property="og:description" content="A framework for specialists that learn. An inspectable record of the research behind it.">
+<meta property="og:type" content="website"><meta property="og:url" content="{ORIGIN}{path}"><meta property="og:site_name" content="HIVE · MOM Inc."><meta name="twitter:card" content="summary">
+<link rel="alternate" type="text/markdown" href="{ORIGIN}{markdown_path}" title="Read as Markdown"><link rel="sitemap" type="application/xml" href="{ORIGIN}{BASE}sitemap.xml">
 <link rel="icon" href="{BASE}assets/hive.svg?v=3" type="image/svg+xml"><link rel="stylesheet" href="{BASE}assets/hive.css?v=4"><link rel="stylesheet" href="{BASE}assets/diagrams.css?v=4"><link rel="stylesheet" href="{BASE}assets/research.css?v=2">
 <script defer src="{BASE}assets/hive.js?v=4"></script>{extra}</head>
 <body class="{body_class}"><a class="skip" href="#main">Skip to content</a>
@@ -272,7 +278,7 @@ def main():
 <button class="menu-button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation">Menu</button></header>
 <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>{navlinks}<a href="{BASE}explore/">Browse all pages</a><a href="{BASE}graph/">Interactive graph</a></nav>
 {content}
-<footer class="footer"><a class="footer-brand" href="{BASE}">HIVE <span>/ Framework 0.2 · Coder directions 0.4</span></a><span>Prepared for Ian Myers · 20 Nov 2026</span><div><a href="{source_url(latest_research)}" download>Research update</a><a href="{source_url(current_coder)}" download>Coder packet · 0.4</a><a href="{BASE}downloads/HIVE_Framework_Research_Vault.zip" download>Original vault · 0.2</a><a href="{BASE}llms.txt">Agent reference</a><a href="https://mominc.online/tv/">MOM Inc.</a></div></footer>
+<footer class="footer"><a class="footer-brand" href="{BASE}">HIVE <span>/ Framework 0.2 · Coder directions 0.4</span></a><span>Prepared for Ian Myers · 20 Nov 2026</span><div><a href="{source_url(latest_research)}" download>Research update</a><a href="{source_url(current_coder)}" download>Coder packet · 0.4</a><a href="{BASE}downloads/HIVE_Framework_Research_Vault.zip" download>Original vault · 0.2</a><a href="{BASE}llms.txt">Agent reference</a><a href="{GITHUB_BLOB}{BASE}README.md">Read on GitHub</a><a href="https://mominc.online/tv/">MOM Inc.</a></div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div></body></html>'''
 
     OUT.mkdir(exist_ok=True)
@@ -335,7 +341,7 @@ def main():
 
     topics = [n for n in nodes.values() if n['type'] == 'topic']
     topic_list = ''.join(f'<a class="topic-row" href="{url(n)}"><span class="topic-id">{n["id"]}</span><span>{esc(n["title"])}</span><span class="topic-open">Explore</span></a>' for n in topics)
-    home = f'''<main id="main"><section class="hero"><div class="hero-copy"><div class="eyebrow light">MOM INC. / RESEARCH & SYSTEMS</div><p class="revision">Coder directions 0.4 <span>Framework 0.2</span></p><h1>Many specialists.<br>One evolving <em>HIVE.</em></h1><p class="hero-deck">A framework for systems that assemble specialists, learn from verified experience, and improve how they work together.</p><p class="hero-sub">Follow the ideas. Inspect the evidence. Keep the alternatives open.</p><div class="hero-actions"><a class="button primary" href="{url(current_coder)}">Read coder directions</a><a class="button ghost" href="{BASE}explore/">Explore the vault</a></div></div>
+    home = f'''<main id="main"><section class="hero"><div class="hero-copy"><div class="eyebrow light">MOM INC. / RESEARCH & SYSTEMS</div><p class="revision">Coder directions 0.4 <span>Framework 0.2</span></p><h1>Many specialists.<br>One evolving <em>HIVE.</em></h1><p class="hero-deck">A framework for systems that assemble specialists, learn from verified experience, and improve how they work together.</p><p class="hero-sub">Follow the ideas. Inspect the evidence. Keep the alternatives open.</p><div class="hero-actions"><a class="button primary" href="{url(current_coder)}">Read coder directions</a><a class="button ghost" href="{BASE}explore/">Explore the vault</a><a class="button ghost" href="{GITHUB_BLOB}{BASE}README.md">Read on GitHub</a></div></div>
 <div class="hero-system" aria-label="Proposed HIVE learning loop"><div class="system-caption">THE PROPOSED LEARNING LOOP</div><div class="system-core"><img src="{BASE}assets/hive.svg?v=3" width="56" height="56" alt=""><strong>HIVE</strong><span>State · selection · resources</span></div><div class="system-stages"><span>Specialists & tools</span><b>+</b><span>Verification</span><b>+</b><span>Evidence & experience</span></div><div class="system-return"><span>Candidate learning</span><span>Retention tests</span><span>Version registry</span></div><div class="system-foot">A candidate is promoted only after its gates pass.</div></div></section>
 <div class="stats-strip"><div><strong>{len(nodes)}</strong><span>linked research pages</span></div><div><strong>{count['topic']}</strong><span>research topics</span></div><div><strong>{count['experiment']}</strong><span>experiment designs</span></div><div><strong>19</strong><span>preserved originals</span></div><a href="{BASE}graph/">Explore {len(graph['edges']):,} connections</a></div>
 <section class="home-section evidence-section implementation-update"><div><p class="eyebrow">IMPLEMENTATION / {esc(release['version'])} ENGINEERING</p><h2>Bounded missions.<br>Inspectable evidence.</h2><p>The shared controller runs video work and isolated Python code repairs. All eleven pressure scenarios have executable engineering fixtures, independent checks and replay. Inspect the exact readiness gates, failures and source identities before treating this as research readiness.</p><a class="button dark" href="{url(latest_implementation)}">Read the readiness report</a> <a class="text-link" href="{BASE}notes/STATUS/">Implementation status</a></div><div class="evidence-key"><div><span class="badge neutral">ENGINEERING EVIDENCE</span><p>Real Docker checks cover a pinned image, restricted mounts, STOP, timeout and host death. The operator CLI runs both task families and checks saved evidence on restart. This campaign used zero new model calls. The source ZIP includes commands, tests and measured receipts.</p><a href="{url(latest_implementation)}">Inspect gates and download source</a></div><div><span class="badge">RESEARCH UNTESTED</span><p>The fresh 12-task acceptance campaign still needs approved sources and independent decisions. Sealed beneficial-learning research needs its own resources and protocol. Fixture model/team arms are proxies. The historical inventory candidate failed and P0 was retained; no policy promotion or transferable gain is claimed.</p><a href="{BASE}notes/INTEGRATION/">Historical dev3 run</a> · <a href="{BASE}notes/WORKING/">Video alpha</a></div></div></section>
@@ -417,6 +423,16 @@ Full-text machine index ({len(nodes)} pages): {ORIGIN}/hive/search-index.json
 Typed graph: {ORIGIN}/hive/graph.json
 Original package: {ORIGIN}/hive/downloads/HIVE_Framework_Research_Vault.zip
 
+## Public reading alternatives
+
+If your reader cannot fetch the canonical domain, the same published repository is available on GitHub. No sign-in or JavaScript is needed for raw files.
+- [Overview and current results on GitHub]({GITHUB_BLOB}{BASE}README.md)
+- [Plain-text overview]({RAW}{BASE}README.md)
+- [Current status JSON]({RAW}{BASE}CURRENT_STATUS.json)
+- [Full-text index]({RAW}{BASE}search-index.json)
+- [Research source files]({GITHUB}/tree/main/hive/updates)
+Site-relative paths in this reference use {ORIGIN} as their base. Keep dates, limitations and unsuccessful results when citing.
+
 ## Current status (read first)
 
 Authoritative record: {ORIGIN}/hive/CURRENT_STATUS.json (as of {current_status['as_of']}).
@@ -467,6 +483,76 @@ Older notes below keep their original claims and dates; they are history, not cu
 
 ''' + '\n'.join(f'- [{nodes[k]["title"]}]({ORIGIN}{url(nodes[k])})' for k, _ in navigation if k in nodes) + '\n'
     write(OUT / 'llms.txt', llms)
+    # A readable GitHub landing page also gives restricted website readers a
+    # second host. Derive its claims from the same record as the website.
+    overview = f'''# HIVE: research, results and source downloads
+
+Canonical website: https://mominc.online/hive/
+
+HIVE is a framework for systems that assemble specialists, learn from verified experience, and improve how they work together. This is the public research and engineering record: findings, failures, source downloads and remaining work. It is not a production HIVE service or a claim of general learning gains.
+
+This overview is published from the same repository as the website. If a reader cannot fetch mominc.online, use the GitHub reports and raw files linked here.
+
+## Current status — {current_status['as_of']}
+
+'''
+    for heading, row in status_rows:
+        source = source_url(nodes[row['note_id']])
+        overview += (f'### {heading}: {row["title"]}\n\n{row["summary"]}\n\n'
+                     f'[Full report on GitHub]({GITHUB_BLOB}{source}) · '
+                     f'[Plain-text report]({RAW}{source}) · '
+                     f'[Website view]({ORIGIN}{url(nodes[row["note_id"]])})\n\n')
+    overview += '## Supporting research\n\n'
+    for note_id in ('PANTHEON', 'CAPDELTA', current_coder['id'], 'FRAMEWORK', 'EVIDENCE'):
+        if note_id in nodes:
+            node = nodes[note_id]
+            title = f'Coder directions — revision {current_coder["revision"]}' if note_id == current_coder['id'] else node['title']
+            overview += f'- [{title}]({GITHUB_BLOB}{source_url(node)})\n'
+    overview += f'''
+## Public files and downloads
+
+- [Authoritative current status JSON]({RAW}{BASE}CURRENT_STATUS.json)
+- [Full-text research index ({len(nodes)} pages)]({RAW}{BASE}search-index.json)
+- [Agent reference and citation conventions]({RAW}{BASE}llms.txt)
+- [Source and evidence downloads]({GITHUB}/tree/main/hive/downloads)
+
+'''
+    if checkpoint and checkpoint.get('publication_manifest'):
+        publication_path = BASE + checkpoint['publication_manifest']
+        published = json.loads((ROOT / publication_path.lstrip('/')).read_text(encoding='utf-8'))
+        overview += f'- [Current engineering publication manifest]({RAW}{publication_path})\n'
+        for rel in published.get('files', {}):
+            if rel.endswith(('.zip', '.mp4')):
+                overview += f'- [{Path(rel).name}]({RAW}{BASE}{quote(rel, safe="/")})\n'
+    overview += ('\n## Reading the evidence\n\n'
+                 'Keep the dates and scope of each report. Historical accepted experiments, later engineering checks, '
+                 'failed attempts and unmeasured proposals describe different things. Graph links provide context, not proof. '
+                 'The current status above does not turn earlier results into a broader claim.\n\n'
+                 'Website-relative links in source reports begin at https://mominc.online. '
+                 'The direct raw-file links above are alternatives when that host is unavailable to a reader.\n')
+    overview += (f'\n## Build and preservation notes\n\n'
+                 f'[Original publication and rebuild instructions]({GITHUB_BLOB}{BASE}BUILDING.md). '
+                 'This overview is generated by tools/build_hive.py from CURRENT_STATUS.json and the published source records.\n')
+    write(OUT / 'README.md', overview)
+    # Keep the site's discovery entry current instead of retaining old counts.
+    root_llms_path = ROOT / 'llms.txt'
+    root_llms = root_llms_path.read_text(encoding='utf-8')
+    discovery = (f'## HIVE research reference\n\n'
+                 f'- [HIVE framework and research vault]({ORIGIN}{BASE}): {len(nodes)} linked research pages, '
+                 f'{len(graph["edges"]):,} typed graph connections and 19 preserved originals. '
+                 f'Public findings, failures, implementation evidence and source downloads.\n'
+                 f'- [Current HIVE status]({ORIGIN}{BASE}CURRENT_STATUS.json): authoritative record as of {current_status["as_of"]}.\n'
+                 f'- [Current HIVE results]({ORIGIN}{url(implementation_node)}): {current_status.get("latest_engineering_checkpoint", current_status["operational_readiness"])["summary"]}\n'
+                 f'- [Latest HIVE research update]({ORIGIN}{url(latest_research)}): {latest_research["title"]}. Research proposals retain their stated limits.\n'
+                 f'- [Current coder directions]({ORIGIN}{url(current_coder)}): revision {current_coder["revision"]}.\n'
+                 f'- [HIVE agent reference]({ORIGIN}{BASE}llms.txt): source paths, full-text index and citation rules.\n'
+                 f'- [Read HIVE on GitHub]({GITHUB_BLOB}{BASE}README.md): the same published research if your reader cannot fetch the website.\n'
+                 f'- [Plain-text overview]({RAW}{BASE}README.md): current results with direct source and evidence links.\n\n')
+    root_llms, replaced = re.subn(r'## HIVE research reference\n.*?(?=^## |\Z)', lambda _: discovery,
+                                 root_llms, count=1, flags=re.M | re.S)
+    if replaced != 1:
+        raise ValueError('Site-wide HIVE discovery section is missing')
+    write(root_llms_path, root_llms)
     all_pages = [BASE, BASE + 'explore/', BASE + 'search/', BASE + 'graph/'] + [url(n) for n in [*nodes.values(), *originals]]
     write(OUT / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'<url><loc>{ORIGIN}{p}</loc></url>' for p in all_pages) + '\n</urlset>\n')
     manifest = dict(framework_revision='0.2', coder_revision=current_coder['revision'], latest_research_id=latest_research['id'], latest_implementation_id=latest_implementation['id'], latest_implementation_id_meaning='frozen engineering baseline named by CURRENT_RELEASE.json; see current_status for latest evidence and runtime', latest_accepted_evidence_id=current_status['latest_accepted_evidence']['note_id'], latest_packaged_runtime_id=current_status['latest_packaged_runtime']['note_id'], operational_readiness_id=current_status['operational_readiness']['note_id'], current_status=current_status, current_release=release, updates=[{k: n[k] for k in ['id', 'path', 'revision', 'date', 'sha256'] if k in n} for n in updates['entries']], source_zip_sha256=hashlib.sha256(args.zip.read_bytes()).hexdigest(),

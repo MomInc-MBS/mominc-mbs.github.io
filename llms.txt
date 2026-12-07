@@ -28,10 +28,14 @@ The television lives at https://mominc.online/tv/ . A channel is a query on that
 
 ## HIVE research reference
 
-- [HIVE framework and research vault](https://mominc.online/hive/): framework 0.2, coder directions revision 0.4, and the adaptive-organization research addendum supplied on 20 November 2026. Includes 288 linked pages, full-text search, 2,413 typed graph connections, evidence labels, experiment designs, and 19 preserved originals. This is a research and implementation specification; proposed experiments do not imply executed results.
-- [Latest HIVE research update: adaptive organization and self-learning](https://mominc.online/hive/notes/ADAPTIVE/): provisional organizational duality, independent learning layers, formula registry, promotion governor, and eight proposed experimental priorities. Read alongside the coder packet. Missing source documents are flagged; no new benchmark or implementation is claimed.
-- [Current HIVE coder directions, revision 0.4](https://mominc.online/hive/notes/CODER/): the complete three-conversation coder packet covering philosophy and mythology, 25 comparison projects, fictional hive minds, architecture, contracts, build sequence, acceptance scenarios, open decisions, and source-recovery limits. These directions take precedence over the earlier 0.2 handoff. The supplied Markdown is downloadable separately; the original vault ZIP remains unchanged.
-- [HIVE agent reference](https://mominc.online/hive/llms.txt): stable page IDs, source Markdown paths, search index, graph exports, and citation rules.
+- [HIVE framework and research vault](https://mominc.online/hive/): 329 linked research pages, 2,569 typed graph connections and 19 preserved originals. Public findings, failures, implementation evidence and source downloads.
+- [Current HIVE status](https://mominc.online/hive/CURRENT_STATUS.json): authoritative record as of 2026-12-06.
+- [Current HIVE results](https://mominc.online/hive/notes/COHESIVE/): 6 Dec: 1,779 affected-scope tests passed before PA; 280 landed PA tests plus a separate corrected query-only smoke. OBS capture accepted mechanically; its source job failed correctly. PA integrated with zero candidate evaluations and no learning-gain claim. All 48 capabilities, 15 principles and 12 objectives retained.
+- [Latest HIVE research update](https://mominc.online/hive/notes/ADAPTIVE/): Adaptive organization and self-learning. Research proposals retain their stated limits.
+- [Current coder directions](https://mominc.online/hive/notes/CODER/): revision 0.4.
+- [HIVE agent reference](https://mominc.online/hive/llms.txt): source paths, full-text index and citation rules.
+- [Read HIVE on GitHub](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/README.md): the same published research if your reader cannot fetch the website.
+- [Plain-text overview](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/README.md): current results with direct source and evidence links.
 
 ## HAUNT engineering inspection
 
