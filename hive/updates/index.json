@@ -725,6 +725,60 @@
     "evidence",
     "resource-governance"
    ]
+  },
+  {
+   "id": "COHESIVE",
+   "path": "updates/HIVE_Cohesive_Results_2026-12-06.md",
+   "title": "HIVE build results — 6 December 2026",
+   "type": "build",
+   "status": "measured",
+   "evidence_status": "scoped_engineering_evidence",
+   "implementation_status": "partial_open",
+   "date": "2026-12-06",
+   "citation_label": "HIVE scoped campaign results (6 December 2026)",
+   "sha256": "d7c51e686e0fa4584051f9c6589690db7927aaedb81d9787e8f7e1244896637d",
+   "tags": [
+    "hive",
+    "scoped-results",
+    "2026-12-06",
+    "no-learning-gain-claim"
+   ]
+  },
+  {
+   "id": "PANTHEON",
+   "path": "updates/HIVE_Pantheon_Integration_2026-12-06.md",
+   "title": "HIVE / Pantheon — integrated, still unmeasured",
+   "type": "build",
+   "status": "measured",
+   "evidence_status": "scoped_engineering_evidence",
+   "implementation_status": "partial_open",
+   "date": "2026-12-06",
+   "citation_label": "HIVE scoped campaign results (6 December 2026)",
+   "sha256": "d8b823cf60f13b77b1f6d8a795404509c2cd2e44d8becaa82dd318bd90fad6a7",
+   "tags": [
+    "hive",
+    "scoped-results",
+    "2026-12-06",
+    "no-learning-gain-claim"
+   ]
+  },
+  {
+   "id": "CAPDELTA",
+   "path": "updates/HIVE_Capability_Inventory_2026-12-06.md",
+   "title": "48 capabilities, 15 principles and 12 objectives",
+   "type": "build",
+   "status": "measured",
+   "evidence_status": "scoped_engineering_evidence",
+   "implementation_status": "partial_open",
+   "date": "2026-12-06",
+   "citation_label": "HIVE scoped campaign results (6 December 2026)",
+   "sha256": "f805fb6adb233a7a8b9ec617ab8561482dd8fc9ddc4277f250ca64d3a7b2dc96",
+   "tags": [
+    "hive",
+    "scoped-results",
+    "2026-12-06",
+    "no-learning-gain-claim"
+   ]
   }
  ],
  "edges": [
@@ -1641,6 +1695,31 @@
   {
    "source": "WORKLOOP",
    "target": "COMPOSITION",
+   "relation": "related_to"
+  },
+  {
+   "source": "STATUS",
+   "target": "COHESIVE",
+   "relation": "related_to"
+  },
+  {
+   "source": "COMPOSITION",
+   "target": "COHESIVE",
+   "relation": "related_to"
+  },
+  {
+   "source": "COHESIVE",
+   "target": "PANTHEON",
+   "relation": "related_to"
+  },
+  {
+   "source": "COHESIVE",
+   "target": "CAPDELTA",
+   "relation": "related_to"
+  },
+  {
+   "source": "PANTHEON",
+   "target": "CAPDELTA",
    "relation": "related_to"
   }
  ],

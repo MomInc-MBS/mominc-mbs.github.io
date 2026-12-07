@@ -1,0 +1,102 @@
+{
+  "schema": "hive-public-evidence-digests-v1",
+  "note": "These identify local retained source evidence. They do not pretend that raw evidence is publicly downloadable. The published aggregate and source-layout files have their own exact hashes.",
+  "records": [
+    {
+      "id": "p12_integrated_result",
+      "sha256": "54c9ac7553a6127474b05ee86cfa4086dc56305257a3e0f52e7d7b57a87fe395",
+      "bytes": 2313,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "p12_integrated_independent_review",
+      "sha256": "759baf86d84e55df08cd9c46c9c745144792ba2727abc82788a81df6765706e7",
+      "bytes": 97497,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "p12_final_stage",
+      "sha256": "5c87b0eabb3e477f00ff24067e09e0a009108b5121a7b060f1d4f8f579dc52eb",
+      "bytes": 20340,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "p12_final_stage_independent_review",
+      "sha256": "797e396d30de9cd3d836b8390f4241f576a32e3b2636b7a2c2a383c3bd73edcf",
+      "bytes": 5704,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "obs_run004",
+      "sha256": "58f7f77290322abc08b9c03b517396444bc70b202092e4a3b9234263d6a13536",
+      "bytes": 10178,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "obs_independent_review",
+      "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd",
+      "bytes": 7433,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "pa_integration",
+      "sha256": "5226ae5e43e74f1d7c0631c09fb1061439883a6e618e8e43b69914251ba0bd62",
+      "bytes": 27401,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "pa_source_manifest",
+      "sha256": "5de29dfdc336861bd3dfcb4a8050cc1c1b300d874f9781d76dead2ac53bef171",
+      "bytes": 73844,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "capability_inventory",
+      "sha256": "830de04697bdf176a1293161f5bf3c27ce1002a1a2e6451c058cd421d657bcfc",
+      "bytes": 300167,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "pa_stage",
+      "sha256": "33166998435e5e6e9c5d47466fa5b9ff2d2a30c8cd225b92dad8180f782dca64",
+      "bytes": 59690,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "pa_landed_tests_and_failed_initial_smoke",
+      "sha256": "ae115f981f0f3cb371ec0b6c37bbe8fa2810bbeb75e5f2198447ce149905f6f3",
+      "bytes": 45410,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "pa_corrected_smoke",
+      "sha256": "4552c20af15614c61ab23a43e393d75e40590c32407f756df01a0dd0f4b7c281",
+      "bytes": 22315,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "pa_independent_review",
+      "sha256": "d304ffea7ce4361502cc8e16ed407cdea5407d3901d83368c0549451b4ee53ae",
+      "bytes": 18279,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "pa_frozen_independent_checks",
+      "sha256": "43f38d930d23d0b36948d7e97b07c7f3621cac228f5f0d0b20cc2171b1034db2",
+      "bytes": 27377,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "accounting",
+      "sha256": "94ed9ae32f57c0b6307a9fa9b66016a56bf1867a7a0841f4e181f28477219fcd",
+      "bytes": 204691,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    },
+    {
+      "id": "obs_future_guard",
+      "sha256": "de4509f7e60c517919b7e9636178429706aaf3fbce11a677149f717c79d7c69d",
+      "bytes": 3031,
+      "availability": "Local retained evidence. Public aggregate only; raw stores, logs and evaluator contents are not exported."
+    }
+  ]
+}

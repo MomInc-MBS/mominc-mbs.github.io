@@ -1,0 +1,2547 @@
+{
+  "schema": "hive-public-capability-inventory-v1",
+  "as_of": "2026-12-06",
+  "source_inventory_sha256": "830de04697bdf176a1293161f5bf3c27ce1002a1a2e6451c058cd421d657bcfc",
+  "scope": "Public projection of historical baseline and scoped P09-P12 deltas. PA integration and later closure are separate addenda; no whole-row or full-campaign completion is claimed.",
+  "later_addenda": {
+    "pa": "INTEGRATED_SCOPED_ENGINEERING_OPEN_UNMEASURED",
+    "candidate_evaluations": 0,
+    "prior_campaign_holds": "RELEASED; publication uses a separate new admission",
+    "obs_guard": "Future guard fixed and fake-tested; run004 was not rerun or relabelled"
+  },
+  "capability_rows": [
+    {
+      "id": "A01",
+      "historical_baseline_cells": [
+        "V canonical CLI/HTTP actual task/output/reconnect, hash-bound preview/patch/ZIP access and intent dedup; p04-surface-runtime.json",
+        "Native T3 /side interception and task/artifact surface qualification remain OPEN; host observation is provenance only. P05/P12"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Final isolated source-layout CLI selection status and shared-reader identity passed against real read-only canonical path.",
+        "gaps": [
+          "Native T3 /side/task/artifact surfaces remain OPEN; source-layout status smoke is not a wheel or full-runtime qualification."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "finalstage",
+          "sha256": "5c87b0eabb3e477f00ff24067e09e0a009108b5121a7b060f1d4f8f579dc52eb"
+        },
+        {
+          "id": "stage_review",
+          "sha256": "797e396d30de9cd3d836b8390f4241f576a32e3b2636b7a2c2a383c3bd73edcf"
+        },
+        {
+          "id": "reader",
+          "sha256": "c0871befe0165ea120e205f5e7637b63b1deac1fd5e51c0cbef4eddaa85a7ec0"
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "historical_baseline_cells": [
+        "V T3-owned Codex start/observe/cancel, interruption and same-thread continuation (P03); actual partial current-context task continued in Claude (P05)",
+        "Raw provider session and usage remain unobservable; full native task UI and cache continuity remain open."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Runtime-owned terminal-v2 source candidate reached controlled selection evidence; ordinary Qwen source jobs both failed.",
+        "gaps": [
+          "No new Codex native continuation/cache qualification or useful-specialist result."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "terminalingest",
+          "sha256": "50fe5ce77bbdaef3f7a344c470c35ce315eca0a9f80852e8dd732499396c4838"
+        },
+        {
+          "id": "qwenfirst",
+          "sha256": "7d74ad0543e5ce8683a3530f8d236c7befc4f4a3c1374b38823c173cfc61f9a8"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "historical_baseline_cells": [
+        "V runtime T3 Claude host callback and ordinary checked HIVE delivery (P03); actual current-context continuation from Codex (P05)",
+        "General native UI controls and resume remain separate; worker usage unknown."
+      ],
+      "current_scoped_delta": {
+        "kind": "NO_NEW_QUALIFICATION",
+        "statement": "No new Claude native host or resume qualification in these lanes.",
+        "gaps": [
+          "Historical host-callback verdict is retained; native UI/resume remains OPEN."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "historical_baseline_cells": [
+        "V installed OpenCode 1.18.33 + resident GPT read/edit/check, public 3/3, ten fully accounted requests",
+        "OpenCode session resume unqualified; broader task routing: P05/P08"
+      ],
+      "current_scoped_delta": {
+        "kind": "NO_NEW_QUALIFICATION",
+        "statement": "No new OpenCode qualification in P09–12 receipts.",
+        "gaps": [
+          "Historical 3/3 public result is retained; session resume and broader routing remain OPEN."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "historical_baseline_cells": [
+        "CONDITIONAL_NOT_REQUIRED for actual selected T3-owned host-callback profile; p05-a05-disposition.json",
+        "No ACP negotiation/stream/control/reconnect exercised. Any future profile requiring ACP needs actual authenticated endpoint qualification."
+      ],
+      "current_scoped_delta": {
+        "kind": "CONDITIONAL_UNCHANGED",
+        "statement": "CONDITIONAL_UNCHANGED: selected host-callback route adds no ACP negotiation evidence.",
+        "gaps": [
+          "ACP remains conditional; do not convert absence of an ACP run into qualification."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "historical_baseline_cells": [
+        "V two actual project roots isolate instructions/tasks/artifacts; CLI/HTTP detach and server reopen preserve source; p05-project-surface-proof.json",
+        "Full native project UI surface remains separate; no source deletion semantics inferred."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Controlled source integration and source-layout staging retain explicit project/source boundaries.",
+        "gaps": [
+          "No new native project UI qualification; failed Qwen jobs accepted no edits."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "qwenfirst",
+          "sha256": "7d74ad0543e5ce8683a3530f8d236c7befc4f4a3c1374b38823c173cfc61f9a8"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        },
+        {
+          "id": "stage",
+          "sha256": "d88f7f57380ed283468db4311b5ba39c6cbc00cb9230d85277e014bee3d1405e"
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "historical_baseline_cells": [
+        "V canonical typed addressed controls, positive revisions, stale refusal, held resume, boundary-emulated side cancellation; P04 actual receipts",
+        "Native provider abort/control support remains per-route; enqueue/new_task focused-checked, not extra runtime delivery. P05/P07"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Four actual registered scoped supervisor cycles completed and returned paused/held under addressed scope controls.",
+        "gaps": [
+          "Scope changed by root between cycles; no unattended recurrence or every-route native abort proof."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "p11readback",
+          "sha256": "1846ec42f1979360fff361e5cc20bfaeaf3b50a26ebd14837b338d8e4fd3cbd7"
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "historical_baseline_cells": [
+        "V same unfinished task sj-f37f0b3aa94a via native T3 Codex then Claude, current r2/c3, ordinary DELIVERED/VERIFIED; p05-runtime-acceptance.json",
+        "Portable new-session transfer; native resume, UI reconnect and cache continuity remain distinct."
+      ],
+      "current_scoped_delta": {
+        "kind": "NO_NEW_QUALIFICATION",
+        "statement": "No new native cross-harness unfinished-task resume receipt.",
+        "gaps": [
+          "Historical portable transfer remains distinct from native session resume/cache continuity."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "historical_baseline_cells": [
+        "V real main inference plus pre-reply routed side children, separate context, independent in-flight cancellation and Laya-unavailable qualified fallback",
+        "Two broad answers rejected; selected narrow answer generated while parent held. Native T3 /side and simultaneous/zero-slowdown claims remain open. P05/P10"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "One CPU residency pass compared five same pairs; real OBS run004 captured one foreground source job mechanically.",
+        "gaps": [
+          "No zero slowdown, GPU gain or comparative performance finding; the source job failed."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "residency",
+          "sha256": "614df300b3d63cfbc830f35520ffc5bea95c14b57a6b2292f96eb4b64b9de8a8"
+        },
+        {
+          "id": "obs004",
+          "sha256": "58f7f77290322abc08b9c03b517396444bc70b202092e4a3b9234263d6a13536"
+        },
+        {
+          "id": "obs_mechanical",
+          "sha256": "5600f2a575aa23ead19df2a651c8793e1cf74608bdb388d3d89748d3db1521d0"
+        },
+        {
+          "id": "obs_useful",
+          "sha256": "df4d59560e6c93ac27516c50d147e9e058ee1386ae11947468b28847c599fcc2"
+        },
+        {
+          "id": "obs_review",
+          "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd"
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "historical_baseline_cells": [
+        "V P04 once-only side promotion and P05 revision-checked branch merge, stale producing-basis refusal and immutable-prefix compaction",
+        "Full native T3 /side routing and controls remain open; CLI/HTTP coverage is scoped."
+      ],
+      "current_scoped_delta": {
+        "kind": "NO_NEW_QUALIFICATION",
+        "statement": "No new native side-branch or merge qualification.",
+        "gaps": [
+          "Historical scoped branch/promotion verdict remains; native T3 /side is OPEN."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "historical_baseline_cells": [
+        "V P04 separate side role packet and retained accounting; P05 useful new-session transfer of one unfinished task from Codex to Claude",
+        "No native-resume, fork-quality comparison or cache-continuity inference."
+      ],
+      "current_scoped_delta": {
+        "kind": "NO_NEW_QUALIFICATION",
+        "statement": "No new fork-quality or native-cache qualification.",
+        "gaps": [
+          "Portable side packets do not establish native resume/cache continuity."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "historical_baseline_cells": [
+        "V held canonical task pause survives registered restart, wrong/obsolete resume refuses; actual steer and independent side cancellation",
+        "In-flight local HTTP cancel is boundary-emulated discard, native abort unsupported; broader native paths P07"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Cycles 32–35 each returned paused/held with retained owner and boundary evidence.",
+        "gaps": [
+          "Four supervised cycles do not establish unattended recurrence or arbitrary native cancellation."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "p11readback",
+          "sha256": "1846ec42f1979360fff361e5cc20bfaeaf3b50a26ebd14837b338d8e4fd3cbd7"
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "historical_baseline_cells": [
+        "V P07 actual independent T3-owned JS/CSS HIVE children, addressed r2 correction, dependency-bound outputs and one parent integrator wo-04ddd7d3a1fdf14e VERIFIED; p07-independent-final-review.json",
+        "Controlled coherent viewer; stale CSS recovery was operator-assisted; no broad multiworker quality gain."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Runtime-owned terminal-v2 candidate has controlled source/check evidence and compatible local integration.",
+        "gaps": [
+          "This adds no new multiworker quality comparison; historical stale-CSS recovery limit remains."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "terminalingest",
+          "sha256": "50fe5ce77bbdaef3f7a344c470c35ce315eca0a9f80852e8dd732499396c4838"
+        },
+        {
+          "id": "terminalparent",
+          "sha256": "3341fb51910faca2ceb9b0adddf27708f8d18c250099e9ab5839be339aeb4fb6"
+        },
+        {
+          "id": "terminalintegration",
+          "sha256": "fd0e3b324b1d2fadadf60adf2b6f2fb3a6ddc69e3a9c62c2b796a6afb97cc5cd"
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "historical_baseline_cells": [
+        "V scoped shared evidence arbitration; actual controlled wrong-majority fixture selects 30/30 over 7/30 with 60 whole-result receipts and correlated claims excluded",
+        "Natural performance and general multi-family arbitration remain unqualified; media comparison has independent case-specific scope."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "The media same-source comparison qualified a tie: INCONCLUSIVE, no winner, no promotion.",
+        "gaps": [
+          "No method advantage or independent natural-task majority-selection claim."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "media",
+          "sha256": "4adb67c895fb42d9fb68fae03a52047ea191d6980f4c3026c3e6db51ebba0adc"
+        },
+        {
+          "id": "mediaclosure",
+          "sha256": "b4dd47ec9da3127f0f46c8a44f7f9dbf7e61c1ceda0cc3f434a4e939d2274e60"
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "historical_baseline_cells": [
+        "V complete path-scoped instructions/fingerprints, actual dirty current source and selected route dispatched after restart; p05-phase2-host-packet.json",
+        "CLI strings truncate at 4000 characters; full packet remains available by portable_ref/Python facade."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Line reply format integration supplies a bounded edit contract; actual Qwen line job still failed with zero accepted edits.",
+        "gaps": [
+          "No successful natural coding response or removal of prior packet/truncation limits is established."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "lineintegration",
+          "sha256": "824d1e58555f51be23b756299f0d2ad0920d021043879de190e71758d3270cb3"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        }
+      ]
+    },
+    {
+      "id": "B16",
+      "historical_baseline_cells": [
+        "V versioned canonical portable handoff, exact duplicate no-op and stale producing-basis refusal without replay; actual p05-branch-merge.json",
+        "Typed claim/skill merge is infrastructure, not P06/P08 retained knowledge quality qualification."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Two registered upstream observations coalesced onto one unchanged action with origin provenance.",
+        "gaps": [
+          "Watch deduplication adds no learned merge or retained-knowledge quality qualification."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "historical_baseline_cells": [
+        "V immutable prefix through event 359, current-boundary install, stale source/revision refusal, semantic suffix event 361 once in actual second worker; p05-late-context.json",
+        "Summary is lossy; authoritative amendments and current instructions stay outside it. Native cache continuity unknown."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "CPU residency timing is descriptive only; no new context-compaction/cache-continuity result.",
+        "gaps": [
+          "Lossy compaction and native cache continuity gaps remain."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "residency",
+          "sha256": "614df300b3d63cfbc830f35520ffc5bea95c14b57a6b2292f96eb4b64b9de8a8"
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "historical_baseline_cells": [
+        "V accepted P02 same healthy Body recovery plus P05 actual portable same-task continuation with original effects unchanged",
+        "Native sessions are not healthy Body handles; each other native family still needs qualification."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Terminal-v2 now bounds ordinary descendant lifetime in its controlled Windows process-tree scope.",
+        "gaps": [
+          "No new Body reattach or native session handle recovery qualification."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "terminalboundary",
+          "sha256": "4c8e3b15481bc15602089c882ff1e87d26c02466e9529ef3987fb42b40406ba2"
+        },
+        {
+          "id": "terminalparent",
+          "sha256": "3341fb51910faca2ceb9b0adddf27708f8d18c250099e9ab5839be339aeb4fb6"
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "historical_baseline_cells": [
+        "V explicit refs then current-byte index validation/lexical retrieval; actual dirty renamed-and-edited source retrieved lexically",
+        "Rename detection is exact-hash only; required renamed-and-edited refs need explicit refresh/query. No semantic ranking claim."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "ASCII path-preflight repair was locally integrated after controlled same-source evidence.",
+        "gaps": [
+          "No semantic retrieval gain; non-BMP Windows, asset/base-patch and delivery-destination coverage remains outside scope."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "pathreview",
+          "sha256": "89b89aef2ad03900599e741704f694d96d522ad8bd51d8a59baf2b0d0a3a1de1"
+        },
+        {
+          "id": "pathintegration",
+          "sha256": "8b3ac12d5d81349feaa67318cd68bf8a140c70769b063e84b095ff4d3fddfb83"
+        }
+      ]
+    },
+    {
+      "id": "C20",
+      "historical_baseline_cells": [
+        "V endpoint missing/zero/retry/duplicate/cumulative/nested semantics, actual retained gateway/native counters, all 3 P05 author observations; p05-context-work.json",
+        "Cache benefit unknown. Metrics distinguish packet construction from 3 actual request dispatches; other reads unmeasured."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Actual gated Qwen attempts retain usage even when failed; residency direct-call accounting stays separate.",
+        "gaps": [
+          "Native usage/cache is unknown; nested parent/service times must not be added; watch child/fetch counts are inferred."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "qwenfirst",
+          "sha256": "7d74ad0543e5ce8683a3530f8d236c7befc4f4a3c1374b38823c173cfc61f9a8"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        },
+        {
+          "id": "residency",
+          "sha256": "614df300b3d63cfbc830f35520ffc5bea95c14b57a6b2292f96eb4b64b9de8a8"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "final_accounting",
+          "sha256": "94ed9ae32f57c0b6307a9fa9b66016a56bf1867a7a0841f4e181f28477219fcd"
+        }
+      ]
+    },
+    {
+      "id": "C21",
+      "historical_baseline_cells": [
+        "V canonical task context/event suffix/provenance survives reopen and portable transfer; original operation/invocation lineage retained",
+        "No second task table or research authority; general learning/claim graph outcome remains P06/P08."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Retained P11 canonical snapshots reconcile registered cycles, provenance, action, and unchanged boundary digests.",
+        "gaps": [
+          "This is no new native T3 surface or general learning-graph quality qualification; public Ruflo sync receipt remains pending."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        }
+      ]
+    },
+    {
+      "id": "C22",
+      "historical_baseline_cells": [
+        "V P06 versioned supportedCSS claims, exact passage provenance, mirrored copy grouping, source refresh/supersession and compact restart retrieval; two ordinary checked research/action jobs",
+        "Exact extracts only; interpretations remain working. Broader semantic accuracy/learning comparison P08."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Two new runtime upstream observations plus two legacy observations support the same unchanged action and source/release references.",
+        "gaps": [
+          "Strict-loader behavior is still OPEN; legacy origins stay legacy, not runtime-relabelled."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "p11readback",
+          "sha256": "1846ec42f1979360fff361e5cc20bfaeaf3b50a26ebd14837b338d8e4fd3cbd7"
+        }
+      ]
+    },
+    {
+      "id": "C23",
+      "historical_baseline_cells": [
+        "V current user/project/nested/skill applicability and absent-probe fingerprints; actual nested v2 reached Claude after compaction",
+        "Two file-symlink tests skipped due privileges; directory-junction escapes tested."
+      ],
+      "current_scoped_delta": {
+        "kind": "NO_NEW_QUALIFICATION",
+        "statement": "No new nested-instruction applicability qualification.",
+        "gaps": [
+          "Historical instruction applicability and symlink/junction boundaries remain."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        }
+      ]
+    },
+    {
+      "id": "C24",
+      "historical_baseline_cells": [
+        "V boundary revalidation before effects/callback adoption; actual late source/correction and stale branch refusal without accepted-effect replay",
+        "Applied stale edits stay as evidence and consume existing attempt; uncertain effects still need positive reconciliation."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Gated CPU requests retain bound source/adapter receipts; terminal-v2 limits uncertain descendant effects.",
+        "gaps": [
+          "Brokered writers outside the JobObject and POSIX behavior remain unqualified; no general replay claim."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "run003",
+          "sha256": "dacdd9b79bc433fa11823224454435c828f98f4ab7607840ca683c8f4ffdee39"
+        },
+        {
+          "id": "qwenfirst",
+          "sha256": "7d74ad0543e5ce8683a3530f8d236c7befc4f4a3c1374b38823c173cfc61f9a8"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        },
+        {
+          "id": "terminalboundary",
+          "sha256": "4c8e3b15481bc15602089c882ff1e87d26c02466e9529ef3987fb42b40406ba2"
+        }
+      ]
+    },
+    {
+      "id": "D25",
+      "historical_baseline_cells": [
+        "V actual deterministic status without inference and qualified resident fallback after unavailable Laya; scope/capability filter precedes generation",
+        "Learned routing and broader task-family quality remain P08; two inaccurate side answers retained"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "OL observe cycle added three fresh signatures and coalesced fourteen repeats without quarantine.",
+        "gaps": [
+          "Learned routing remains unqualified; ranker stays COLLECTING_DATA."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        }
+      ]
+    },
+    {
+      "id": "D26",
+      "historical_baseline_cells": [
+        "V measured lifecycle/restoration in campaign, fresh full-config equality",
+        "Automatic failure restoration only offline-tested: P10"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Both ordinary gated Qwen runs preserved all 31 checked settings; CPU residency owned teardown was observed.",
+        "gaps": [
+          "No new GPU crash/failure-restoration or arbitrary lifecycle qualification."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "qwenfirst",
+          "sha256": "7d74ad0543e5ce8683a3530f8d236c7befc4f4a3c1374b38823c173cfc61f9a8"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        },
+        {
+          "id": "residency",
+          "sha256": "614df300b3d63cfbc830f35520ffc5bea95c14b57a6b2292f96eb4b64b9de8a8"
+        }
+      ]
+    },
+    {
+      "id": "D27",
+      "historical_baseline_cells": [
+        "U LM Studio four slots, eight resident diagnostics",
+        "Same-instance task cancel/batching behavior: P10"
+      ],
+      "current_scoped_delta": {
+        "kind": "NO_NEW_QUALIFICATION",
+        "statement": "No new LM Studio slot, cancel or batch qualification.",
+        "gaps": [
+          "Historical diagnostic/slot boundaries remain; batching and task cancellation gaps stay OPEN."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        }
+      ]
+    },
+    {
+      "id": "D28",
+      "historical_baseline_cells": [
+        "B `adapter_learning.py`, `skill_specialist.py`; actual adapter not exercised",
+        "Compatible train/export/serve path: P09"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "run003 actually trained, exported and gated-served a labelled fixture adapter.",
+        "gaps": [
+          "Useful specialist remains OPEN; frozen fixture qualification does not cover today's changed M2/SW bytes."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "run003",
+          "sha256": "dacdd9b79bc433fa11823224454435c828f98f4ab7607840ca683c8f4ffdee39"
+        },
+        {
+          "id": "run003qual",
+          "sha256": "891f4163dc7fbb290b1d999b73a7f5c3851b9b7de6e383f147457b2a3c6fb1b5"
+        }
+      ]
+    },
+    {
+      "id": "D29",
+      "historical_baseline_cells": [
+        "V P01/P04 disk refusal/wake plus P06 live resident-context/full configuration admission, canonical one-use tickets, deadline and conservative uncertain occupancy; all named holds accounted",
+        "Physical model attestation/native peaks/fairness/OBS margins remain P10; unchanged 512 MiB floor, no cleanup."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "CPU gated serving, automatic terminal-v2 failed-job disk release and four held-return cycles retain receipts; OBS run004 mechanically closed cleanly.",
+        "gaps": [
+          "General physical fairness, peak attestation and representative OBS mixed-workload margins remain OPEN; one mechanical capture is not a performance comparison."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "qwenfirstrelease",
+          "sha256": "87b5e12def5bfd0fcaee2d2cc92af813dcc9cda346c18bbf6dd82b2c9ee889fd"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        },
+        {
+          "id": "terminalintegration",
+          "sha256": "fd0e3b324b1d2fadadf60adf2b6f2fb3a6ddc69e3a9c62c2b796a6afb97cc5cd"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "obs_mechanical",
+          "sha256": "5600f2a575aa23ead19df2a651c8793e1cf74608bdb388d3d89748d3db1521d0"
+        },
+        {
+          "id": "obs_review",
+          "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd"
+        }
+      ]
+    },
+    {
+      "id": "D30",
+      "historical_baseline_cells": [
+        "? No speculation/serving comparison established",
+        "Supported candidate, overhead and OBS comparisons: P10"
+      ],
+      "current_scoped_delta": {
+        "kind": "NO_NEW_QUALIFICATION",
+        "statement": "No speculative-serving comparison was established.",
+        "gaps": [
+          "Speculation and wider serving-efficiency claims remain OPEN."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        },
+        {
+          "id": "residency",
+          "sha256": "614df300b3d63cfbc830f35520ffc5bea95c14b57a6b2292f96eb4b64b9de8a8"
+        }
+      ]
+    },
+    {
+      "id": "D31",
+      "historical_baseline_cells": [
+        "U semantic packets, measured lifecycle",
+        "Native snapshot compatibility/warming waste: P05/P10"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Resident CPU arm was faster in one fixed-order five-pair pass.",
+        "gaps": [
+          "File cache/arm order confound and different serving shapes prevent cache, snapshot-warming or GPU claims."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "residency",
+          "sha256": "614df300b3d63cfbc830f35520ffc5bea95c14b57a6b2292f96eb4b64b9de8a8"
+        },
+        {
+          "id": "residencyreadback",
+          "sha256": "4bc2fa00041d964b8df6460d6b3b7a46035d9499b8967cdbe3ebe6c7fcf55812"
+        }
+      ]
+    },
+    {
+      "id": "D32",
+      "historical_baseline_cells": [
+        "V gateway/usage/provenance plus P06 actual 11 calls including truncated/failed quality attempts, input/output and request/fetch measurements",
+        "Native/cache unknown; canonical cached 0 fallback is not measured zero. No GPU-byte attestation or broad efficiency claim."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Fixture, failed ordinary Qwen, direct residency and failed OBS-overlapped GPT requests retain separate all-attempt usage.",
+        "gaps": [
+          "No native-cache/GPU benefit inference; lease fallback zeros remain unmeasured and nested durations are not added."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "run003",
+          "sha256": "dacdd9b79bc433fa11823224454435c828f98f4ab7607840ca683c8f4ffdee39"
+        },
+        {
+          "id": "qwenfirst",
+          "sha256": "7d74ad0543e5ce8683a3530f8d236c7befc4f4a3c1374b38823c173cfc61f9a8"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        },
+        {
+          "id": "residency",
+          "sha256": "614df300b3d63cfbc830f35520ffc5bea95c14b57a6b2292f96eb4b64b9de8a8"
+        },
+        {
+          "id": "obs_useful",
+          "sha256": "df4d59560e6c93ac27516c50d147e9e058ee1386ae11947468b28847c599fcc2"
+        },
+        {
+          "id": "obs_review",
+          "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd"
+        },
+        {
+          "id": "final_accounting",
+          "sha256": "94ed9ae32f57c0b6307a9fa9b66016a56bf1867a7a0841f4e181f28477219fcd"
+        }
+      ]
+    },
+    {
+      "id": "E33",
+      "historical_baseline_cells": [
+        "V live authorized descriptor projection/expansion; changed/removed registries BLOCKED zeroattempts and Body boundary regression; P07",
+        "Legacy parameter schema explicitly unavailable; no remote MCP negotiation claim."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Pinned native OpenGame interface created, edited and reopened an exact persisted scaffold through its native entry point.",
+        "gaps": [
+          "One tool family only; no finished game or general remote-schema negotiation qualification."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "opengame",
+          "sha256": "2e8a8c334526234fde4c0c8ae153480b029c5e058a4dacdc503b70cf4cf74a3a"
+        },
+        {
+          "id": "opengamereport",
+          "sha256": "933b1707501d6f5e42eb5643bd55e17d79f227b94d11339b4e761a83e4fe0fec"
+        }
+      ]
+    },
+    {
+      "id": "E34",
+      "historical_baseline_cells": [
+        "V P06 research/action plus P07 typed stages and actual interrupted capture/package continuation after registered restart; accepted capture record/invocation unchanged",
+        "Scoped controlled recipe; P06 procedure compiled only, no accepted-effect replay. Broader learning comparison P08."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Runtime-owned terminal-v2 and ASCII path-preflight candidates exercised bounded source/check pipelines.",
+        "gaps": [
+          "Controlled recipes are not broader learning quality; both ordinary Qwen jobs failed without accepted edits."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "terminalingest",
+          "sha256": "50fe5ce77bbdaef3f7a344c470c35ce315eca0a9f80852e8dd732499396c4838"
+        },
+        {
+          "id": "pathreview",
+          "sha256": "89b89aef2ad03900599e741704f694d96d522ad8bd51d8a59baf2b0d0a3a1de1"
+        },
+        {
+          "id": "qwenfirst",
+          "sha256": "7d74ad0543e5ce8683a3530f8d236c7befc4f4a3c1374b38823c173cfc61f9a8"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        }
+      ]
+    },
+    {
+      "id": "E35",
+      "historical_baseline_cells": [
+        "V same Blender PID/start token survives designated Mind death and finishes at new generation; p02-acceptance-summary.json",
+        "Other native families/topologies and task controls: P04/P07"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Terminal-v2 adds controlled process-tree closure evidence.",
+        "gaps": [
+          "No new Body survival/reattach qualification for other application families."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "terminalboundary",
+          "sha256": "4c8e3b15481bc15602089c882ff1e87d26c02466e9529ef3987fb42b40406ba2"
+        }
+      ]
+    },
+    {
+      "id": "E36",
+      "historical_baseline_cells": [
+        "V atomic intent/outbox, strict native lost-ack readback proves one effect; unknown holds retained",
+        "Other effect families need their own receipts: P07"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Ordinary Windows descendants are killed before terminal disk release, including persistent daemon descendants.",
+        "gaps": [
+          "Broker/WMI/Task Scheduler/services/DCOM/WSL/VM/container writers remain outside the JobObject boundary; POSIX unexercised."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "terminalparent",
+          "sha256": "3341fb51910faca2ceb9b0adddf27708f8d18c250099e9ab5839be339aeb4fb6"
+        },
+        {
+          "id": "terminalboundary",
+          "sha256": "4c8e3b15481bc15602089c882ff1e87d26c02466e9529ef3987fb42b40406ba2"
+        },
+        {
+          "id": "terminalintegration",
+          "sha256": "fd0e3b324b1d2fadadf60adf2b6f2fb3a6ddc69e3a9c62c2b796a6afb97cc5cd"
+        }
+      ]
+    },
+    {
+      "id": "E37",
+      "historical_baseline_cells": [
+        "V P07 sole-supervisor dependency graph transitions and native hooks; exact duplicate no-op/conflicting payload refusal/stale and SUPERSEDED results retained",
+        "Hook ingestion alone never accepts; T3 owns native session, HIVE checks delivery."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Four real registered scoped cycles exercised sole-supervisor ownership, due bookkeeping, and return-to-held.",
+        "gaps": [
+          "No unattended four-hour recurrence, full P11 acceptance, or all-hook native acceptance."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "p11integration",
+          "sha256": "8e50300b841e812e93ddb4c3426a5400a32395424801d640ae531d80883ea9a7"
+        }
+      ]
+    },
+    {
+      "id": "E38",
+      "historical_baseline_cells": [
+        "V pinned runtime source repair, exact forward/rollback and delivery hashes; historical cohort retained",
+        "Expected-revision activation of useful new changes: P07/P11"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Compatible terminal-v2 and ASCII path repairs were locally integrated; OL cycle 33 selected awaiting activation.",
+        "gaps": [
+          "Local development integration is separate from checkpoint promotion; promoted=false and CP unchanged."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "terminalintegration",
+          "sha256": "fd0e3b324b1d2fadadf60adf2b6f2fb3a6ddc69e3a9c62c2b796a6afb97cc5cd"
+        },
+        {
+          "id": "pathintegration",
+          "sha256": "8b3ac12d5d81349feaa67318cd68bf8a140c70769b063e84b095ff4d3fddfb83"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        }
+      ]
+    },
+    {
+      "id": "E39",
+      "historical_baseline_cells": [
+        "V ZIP byte oracle; e6c19f1 Blender fresh reopen; campaign A/B recheck",
+        "Preserve exact input/requirement/checker/output binding: P07"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Media retained a qualified same-source tie; OpenGame reopened the exact edited scaffold bytes.",
+        "gaps": [
+          "No winning media method or finished visual-game oracle/acceptance; historical exact bindings remain."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "media",
+          "sha256": "4adb67c895fb42d9fb68fae03a52047ea191d6980f4c3026c3e6db51ebba0adc"
+        },
+        {
+          "id": "opengame",
+          "sha256": "2e8a8c334526234fde4c0c8ae153480b029c5e058a4dacdc503b70cf4cf74a3a"
+        }
+      ]
+    },
+    {
+      "id": "E40",
+      "historical_baseline_cells": [
+        "V P07 scoped native media, local Web interactions, Android offline APK build, isolated OBS V2 baseline, Unity component behavior, fixed file speech and external Sol pixels; p07-route-coverage.json",
+        "Android install/runtime/visual and OpenGame open; Unity OnGUI0, local vision:false, no microphone/generalASR/OBS coexistence. One family does not close another."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Android exact APK install/launch and portrait lock passed; OpenGame scaffold reopened; real OBS run004 capture mechanically accepted.",
+        "gaps": [
+          "Android banner/full-height/required orientation, finished game, general OBS performance, local vision and general ASR/microphone remain OPEN."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "android",
+          "sha256": "1339c771621e43d5bde140ae47db8d37d27985160b85e1c48f076cc727e62eb0"
+        },
+        {
+          "id": "opengame",
+          "sha256": "2e8a8c334526234fde4c0c8ae153480b029c5e058a4dacdc503b70cf4cf74a3a"
+        },
+        {
+          "id": "obs_mechanical",
+          "sha256": "5600f2a575aa23ead19df2a651c8793e1cf74608bdb388d3d89748d3db1521d0"
+        },
+        {
+          "id": "obs_frames",
+          "sha256": "008f9e27f80acc706582f7574c3e5694a65162837b517476ccf7f291ae0af252"
+        },
+        {
+          "id": "obs_useful",
+          "sha256": "df4d59560e6c93ac27516c50d147e9e058ee1386ae11947468b28847c599fcc2"
+        },
+        {
+          "id": "obs_review",
+          "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd"
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "historical_baseline_cells": [
+        "V P02 Body recovery, P03 coding controls, P04 canonical bridge and P05 portable same-task two-harness delivery",
+        "Full native T3 R1/R2 surface and further native application families remain P07/P12."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Four registered scoped maintenance cycles and final isolated source-layout CLI/shared-reader status smoke have retained receipts.",
+        "gaps": [
+          "Native T3 side/resume and other native-family qualifications remain OPEN; no wheel/full-runtime claim."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "finalstage",
+          "sha256": "5c87b0eabb3e477f00ff24067e09e0a009108b5121a7b060f1d4f8f579dc52eb"
+        },
+        {
+          "id": "stage_review",
+          "sha256": "797e396d30de9cd3d836b8390f4241f576a32e3b2636b7a2c2a383c3bd73edcf"
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "historical_baseline_cells": [
+        "V ordinary runtime Claude useful repair,4/4 independent held and3/3 public cases; local OpenCode public 3/3",
+        "Historical cohort3 DELIVERED/9 FAILED preserved; broader lineage-separated evaluation: P08"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Two ordinary gated Qwen source jobs and the OBS-overlapped ordinary GPT source job FAILED without accepted output.",
+        "gaps": [
+          "No new useful coding specialist or independent disjoint natural-task quality result."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "qwenfirst",
+          "sha256": "7d74ad0543e5ce8683a3530f8d236c7befc4f4a3c1374b38823c173cfc61f9a8"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        },
+        {
+          "id": "obs_useful",
+          "sha256": "df4d59560e6c93ac27516c50d147e9e058ee1386ae11947468b28847c599fcc2"
+        },
+        {
+          "id": "obs_review",
+          "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd"
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "historical_baseline_cells": [
+        "V shared immutable candidate/comparison/evaluator/dependency/output lineage pipeline; controlled fixture evaluation and same-source retention exercised",
+        "Same-source mechanism retention is not independent dataset holdout; strict default splits and production gates remain."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Terminal-v2 won 16/16 versus incumbent 11/16 in controlled same-source scope; media qualified a tie.",
+        "gaps": [
+          "These correlated fixture families are not an independent dataset or natural holdout."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "terminalingest",
+          "sha256": "50fe5ce77bbdaef3f7a344c470c35ce315eca0a9f80852e8dd732499396c4838"
+        },
+        {
+          "id": "terminalparent",
+          "sha256": "3341fb51910faca2ceb9b0adddf27708f8d18c250099e9ab5839be339aeb4fb6"
+        },
+        {
+          "id": "media",
+          "sha256": "4adb67c895fb42d9fb68fae03a52047ea191d6980f4c3026c3e6db51ebba0adc"
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "historical_baseline_cells": [
+        "V P06 decline/adaptation preserved; P08 actual dependency-qualified parameterized replay of retained P06 v2 on fresh input, independently checked 33-file ZIP; fixture compatible activate/revert",
+        "Scope is retained procedure plus labelled fixture; no production checkpoint promotion, route fit or weight training."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "run003 adds actual labelled-fixture weight optimization/export/serve to historical procedure replay/fixture activation.",
+        "gaps": [
+          "No production route fit, useful-specialist qualification or checkpoint promotion."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "run003",
+          "sha256": "dacdd9b79bc433fa11823224454435c828f98f4ab7607840ca683c8f4ffdee39"
+        },
+        {
+          "id": "run003qual",
+          "sha256": "891f4163dc7fbb290b1d999b73a7f5c3851b9b7de6e383f147457b2a3c6fb1b5"
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "historical_baseline_cells": [
+        "B ranker remains COLLECTING_DATA: 2 labels, 1 group, no checkpoint; P08 grounded read-only 38-task/68-attempt export and actual incumbent decision adapter",
+        "Unchanged readiness and review thresholds; no fitted policy or matched route-performance claim. Exact P09 data prerequisites retained."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Ranker remains COLLECTING_DATA with two labels and one group; no fitted checkpoint.",
+        "gaps": [
+          "Dataset/ranker thresholds remain exactly 12/4/4/3/6; eligible untouched splits/retention receipts are missing."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        },
+        {
+          "id": "run003qual",
+          "sha256": "891f4163dc7fbb290b1d999b73a7f5c3851b9b7de6e383f147457b2a3c6fb1b5"
+        }
+      ]
+    },
+    {
+      "id": "F46",
+      "historical_baseline_cells": [
+        "B No model-weight training",
+        "Dataset/train/export/serve/evaluate/recover: P09"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Actual fixture run made seven optimizer updates, changing 224 LoRA tensors while base bytes stayed unchanged.",
+        "gaps": [
+          "Weight optimization is now evidenced only for the fixture; useful specialist and eligible evaluation remain OPEN."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "run003",
+          "sha256": "dacdd9b79bc433fa11823224454435c828f98f4ab7607840ca683c8f4ffdee39"
+        },
+        {
+          "id": "run003qual",
+          "sha256": "891f4163dc7fbb290b1d999b73a7f5c3851b9b7de6e383f147457b2a3c6fb1b5"
+        }
+      ]
+    },
+    {
+      "id": "F47",
+      "historical_baseline_cells": [
+        "U isolated source patches/rollback; developer runtime repairs",
+        "HIVE selects/checks/activates/reverts own improvement: P11"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Runtime-owned candidate was delivered and selected awaiting activation; compatible source hunks were locally integrated.",
+        "gaps": [
+          "promoted=false; no CP activation/promotion or general autonomous self-improvement claim."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "terminalingest",
+          "sha256": "50fe5ce77bbdaef3f7a344c470c35ce315eca0a9f80852e8dd732499396c4838"
+        },
+        {
+          "id": "terminalintegration",
+          "sha256": "fd0e3b324b1d2fadadf60adf2b6f2fb3a6ddc69e3a9c62c2b796a6afb97cc5cd"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        }
+      ]
+    },
+    {
+      "id": "F48",
+      "historical_baseline_cells": [
+        "? `repo_intel.py` exists",
+        "Deduplicated actionable upstream signal tied to actual gap: P11"
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Two supervised runtime-numbered upstream watch cycles deduplicated into the unchanged action alongside two legacy observations.",
+        "gaps": [
+          "Action is QUALIFICATION_REQUIRED; strict-loader validation, automatic upgrade and unattended recurrence remain OPEN."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "p11readback",
+          "sha256": "1846ec42f1979360fff361e5cc20bfaeaf3b50a26ebd14837b338d8e4fd3cbd7"
+        }
+      ]
+    }
+  ],
+  "principle_rows": [
+    {
+      "id": "P01",
+      "historical_baseline_cells": [
+        "V persistent Body/source/CLI and P07 actual application integration; exact family scopes and native T3/device/OpenGame gaps retained."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Native scaffold/APK, CPU service, four scoped maintenance cycles, final source-layout staging and mechanical OBS capture add family-specific evidence.",
+        "gaps": [
+          "No whole architecture/family completion; native T3, finished game, vision/ASR, Android cases and broad OBS qualification remain OPEN."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "opengame",
+          "sha256": "2e8a8c334526234fde4c0c8ae153480b029c5e058a4dacdc503b70cf4cf74a3a"
+        },
+        {
+          "id": "android",
+          "sha256": "1339c771621e43d5bde140ae47db8d37d27985160b85e1c48f076cc727e62eb0"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "finalstage",
+          "sha256": "5c87b0eabb3e477f00ff24067e09e0a009108b5121a7b060f1d4f8f579dc52eb"
+        },
+        {
+          "id": "obs_mechanical",
+          "sha256": "5600f2a575aa23ead19df2a651c8793e1cf74608bdb388d3d89748d3db1521d0"
+        },
+        {
+          "id": "obs_review",
+          "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd"
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "historical_baseline_cells": [
+        "V canonical admission, actual P04 low-disk refusal/wake and conservative uncertain model occupancy; full fairness/OBS demand P10."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Gated CPU serving, terminal failed-job disk release, four held-return cycles and one clean mechanical OBS capture have receipts.",
+        "gaps": [
+          "General fairness, representative contention/performance and broker boundaries remain unqualified."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        },
+        {
+          "id": "terminalboundary",
+          "sha256": "4c8e3b15481bc15602089c882ff1e87d26c02466e9529ef3987fb42b40406ba2"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "obs_mechanical",
+          "sha256": "5600f2a575aa23ead19df2a651c8793e1cf74608bdb388d3d89748d3db1521d0"
+        },
+        {
+          "id": "obs_review",
+          "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd"
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "historical_baseline_cells": [
+        "V side isolation, revision-checked merge/compaction plus P07 independently owned source children and one integrator; native UI scope separate."
+      ],
+      "current_scoped_delta": {
+        "kind": "NO_NEW_QUALIFICATION",
+        "statement": "No new native side-context or typed-merge quality qualification.",
+        "gaps": [
+          "Retain historical side isolation/revision merge; native UI remains separate."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "historical_baseline_cells": [
+        "V typed output/packet contracts plus P07 actual authorized tool freshness and staged application generations; remote schema negotiation unavailable."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Line reply contract and exact native OpenGame interface add bounded contract evidence.",
+        "gaps": [
+          "No broader schema negotiation or successful ordinary Qwen edit result."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "lineintegration",
+          "sha256": "824d1e58555f51be23b756299f0d2ad0920d021043879de190e71758d3270cb3"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        },
+        {
+          "id": "opengame",
+          "sha256": "2e8a8c334526234fde4c0c8ae153480b029c5e058a4dacdc503b70cf4cf74a3a"
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "historical_baseline_cells": [
+        "V all-attempt usage with separate authorities; P05 portable work and P06 actual research/action costs measured per useful tasks, native/cache unknown."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Separate receipts retain fixture, failed Qwen, direct residency and failed OBS-overlapped GPT usage.",
+        "gaps": [
+          "Nested times are not added; native cache/tokens remain unknown and watch operation counts remain inferred, not wire counts."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "run003",
+          "sha256": "dacdd9b79bc433fa11823224454435c828f98f4ab7607840ca683c8f4ffdee39"
+        },
+        {
+          "id": "qwenfirst",
+          "sha256": "7d74ad0543e5ce8683a3530f8d236c7befc4f4a3c1374b38823c173cfc61f9a8"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        },
+        {
+          "id": "residency",
+          "sha256": "614df300b3d63cfbc830f35520ffc5bea95c14b57a6b2292f96eb4b64b9de8a8"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "obs_useful",
+          "sha256": "df4d59560e6c93ac27516c50d147e9e058ee1386ae11947468b28847c599fcc2"
+        },
+        {
+          "id": "obs_review",
+          "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd"
+        },
+        {
+          "id": "final_accounting",
+          "sha256": "94ed9ae32f57c0b6307a9fa9b66016a56bf1867a7a0841f4e181f28477219fcd"
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "historical_baseline_cells": [
+        "V deterministic status/receipts and typed addressed canonical controls; unsupported native capabilities labelled explicitly."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Final staged read-only CLI/shared-reader status, registered controls, safe failed preflights and real mechanical OBS closure have deterministic receipts.",
+        "gaps": [
+          "Core layout is not wheel/full-runtime or useful-output acceptance; root release is separate, bounded accounting now available."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "finalstage",
+          "sha256": "5c87b0eabb3e477f00ff24067e09e0a009108b5121a7b060f1d4f8f579dc52eb"
+        },
+        {
+          "id": "stage_review",
+          "sha256": "797e396d30de9cd3d836b8390f4241f576a32e3b2636b7a2c2a383c3bd73edcf"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "obsclosure",
+          "sha256": "35cd808901fe2984f4915556783260d8ceb3c87fb1ef8ee11890713539ed69f0"
+        },
+        {
+          "id": "obs_mechanical",
+          "sha256": "5600f2a575aa23ead19df2a651c8793e1cf74608bdb388d3d89748d3db1521d0"
+        },
+        {
+          "id": "obs_review",
+          "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd"
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "historical_baseline_cells": [
+        "V P07 typed staged graph, sole-supervisor duplicate-safe hooks and registered interrupted continuation retaining accepted effect identities; controlled scope."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Four registered scoped cycles used existing full/own-scope cadence semantics and returned held.",
+        "gaps": [
+          "Root changed scopes between cycles; no new scheduler deadline or unattended recurrence acceptance."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        },
+        {
+          "id": "p11integration",
+          "sha256": "8e50300b841e812e93ddb4c3426a5400a32395424801d640ae531d80883ea9a7"
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "historical_baseline_cells": [
+        "M P08 grounded outcomes, conservative lineage, unknown effort and actual incumbent decision instrumentation; learned router not qualified with 2 labels/1 group."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "No learned-router qualification added; two labels/one group remain.",
+        "gaps": [
+          "Thresholds 12/4/4/3/6 unchanged; broader matched quality and fitted policy remain OPEN."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        },
+        {
+          "id": "run003qual",
+          "sha256": "891f4163dc7fbb290b1d999b73a7f5c3851b9b7de6e383f147457b2a3c6fb1b5"
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "historical_baseline_cells": [
+        "V scoped procedure applicability and retention: P08 actual selected P06 v2 parameterized replay; isolated fixture activation/revert. Weight optimization remains separate exact P09; own harness P11."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Labelled fixture now has actual optimizer/export/gated-serve evidence in addition to historical procedure retention.",
+        "gaps": [
+          "Useful specialist and independent eligible train/dev/holdout/retention qualification remain OPEN."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "run003",
+          "sha256": "dacdd9b79bc433fa11823224454435c828f98f4ab7607840ca683c8f4ffdee39"
+        },
+        {
+          "id": "run003qual",
+          "sha256": "891f4163dc7fbb290b1d999b73a7f5c3851b9b7de6e383f147457b2a3c6fb1b5"
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "historical_baseline_cells": [
+        "V controlled evidence-based wrong-majority selection with independent whole checks, correlated claims excluded, fresh-process compatible revert; natural/general performance remains unqualified."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Controlled terminal-v2 16/16 versus 11/16 and media tie preserve independent-check outcomes within same-source scope.",
+        "gaps": [
+          "No natural disjoint holdout, general majority-quality gain or media method advantage."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "terminalingest",
+          "sha256": "50fe5ce77bbdaef3f7a344c470c35ce315eca0a9f80852e8dd732499396c4838"
+        },
+        {
+          "id": "terminalparent",
+          "sha256": "3341fb51910faca2ceb9b0adddf27708f8d18c250099e9ab5839be339aeb4fb6"
+        },
+        {
+          "id": "media",
+          "sha256": "4adb67c895fb42d9fb68fae03a52047ea191d6980f4c3026c3e6db51ebba0adc"
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "historical_baseline_cells": [
+        "V canonical healthy Body reattachment, strict lost-ack readback and held pause/restart; other effect families require qualification."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "Terminal-v2 process-tree cleanup and exact local rollback/reapply add bounded recovery evidence.",
+        "gaps": [
+          "Broker/POSIX and other native Body-family survival/reattach remain outside qualification."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "terminalparent",
+          "sha256": "3341fb51910faca2ceb9b0adddf27708f8d18c250099e9ab5839be339aeb4fb6"
+        },
+        {
+          "id": "terminalboundary",
+          "sha256": "4c8e3b15481bc15602089c882ff1e87d26c02466e9529ef3987fb42b40406ba2"
+        },
+        {
+          "id": "terminalintegration",
+          "sha256": "fd0e3b324b1d2fadadf60adf2b6f2fb3a6ddc69e3a9c62c2b796a6afb97cc5cd"
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "historical_baseline_cells": [
+        "CONDITIONAL_INACTIVE X12: demonstrated scheduling constraint conflict triggers extension of existing scheduler/admission."
+      ],
+      "current_scoped_delta": {
+        "kind": "CONDITIONAL_UNCHANGED",
+        "statement": "CONDITIONAL_UNCHANGED: scoped maintenance due bookkeeping was exercised without changing runtime cadence.",
+        "gaps": [
+          "X12 scheduler-constraint-conflict trigger remains inactive; no broad scheduler claim."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "historical_baseline_cells": [
+        "V actual sequential/interleaved independent roles on one unchanged resident base; trained specialist remains blocked P09, no zero-slowdown claim."
+      ],
+      "current_scoped_delta": {
+        "kind": "SCOPED_DELTA",
+        "statement": "One CPU residency pass and one mechanically accepted OBS capture exercised resident model work.",
+        "gaps": [
+          "File-cache/arm-order confounds remain; no zero slowdown, useful specialist, comparative OBS benefit or GPU gain."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "residency",
+          "sha256": "614df300b3d63cfbc830f35520ffc5bea95c14b57a6b2292f96eb4b64b9de8a8"
+        },
+        {
+          "id": "obs_mechanical",
+          "sha256": "5600f2a575aa23ead19df2a651c8793e1cf74608bdb388d3d89748d3db1521d0"
+        },
+        {
+          "id": "obs_useful",
+          "sha256": "df4d59560e6c93ac27516c50d147e9e058ee1386ae11947468b28847c599fcc2"
+        },
+        {
+          "id": "obs_review",
+          "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd"
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "historical_baseline_cells": [
+        "CONDITIONAL_INACTIVE X14: measured small-component bottleneck triggers ranker/candidate factorization comparison."
+      ],
+      "current_scoped_delta": {
+        "kind": "CONDITIONAL_UNCHANGED",
+        "statement": "CONDITIONAL_UNCHANGED: reader consolidation removed 477 source bytes and reclaimed zero installed bytes.",
+        "gaps": [
+          "X14 component-bottleneck/factorization trigger remains inactive; consolidation is not ranker factorization."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "reader",
+          "sha256": "c0871befe0165ea120e205f5e7637b63b1deac1fd5e51c0cbef4eddaa85a7ec0"
+        },
+        {
+          "id": "readercorrection",
+          "sha256": "e9f2f824e1b669c3110b5dcee98212a1475f6c150b17f069fe26b85dc983ab83"
+        },
+        {
+          "id": "opengame",
+          "sha256": "2e8a8c334526234fde4c0c8ae153480b029c5e058a4dacdc503b70cf4cf74a3a"
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "historical_baseline_cells": [
+        "CONDITIONAL_INACTIVE X15: real scientific task triggers typed tool/resource/evidence path; no quantum inference claim."
+      ],
+      "current_scoped_delta": {
+        "kind": "CONDITIONAL_UNCHANGED",
+        "statement": "CONDITIONAL_UNCHANGED: no real scientific task triggered the conditional item.",
+        "gaps": [
+          "X15 remains inactive; no scientific or quantum result is claimed."
+        ],
+        "baseline_limits_retained": true,
+        "whole_row_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        }
+      ]
+    }
+  ],
+  "objective_rows": [
+    {
+      "id": "01",
+      "historical_baseline_cells": [
+        "01 baseline, storage, task",
+        "ACCEPTED_SCOPED",
+        "Source 49a6bbd, 122 final affected checks +2 CLI e2e journeys; registered restart and canonical smoke wo-b0c8616a0d8e0ce4 VERIFIED with released disk hold. Map, baseline, bindings and footprint complete. Scope/limits below."
+      ],
+      "current_scoped_delta": {
+        "statement": "Historical ACCEPTED_SCOPED foundation/storage/task objective retained; final affected-public suite and preservation audit add bounded regression/preservation evidence.",
+        "gaps": [
+          "No whole-objective upgrade; full runtime packaging/native UI gaps remain."
+        ],
+        "whole_objective_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38"
+        },
+        {
+          "id": "finalpreservation",
+          "sha256": "5ef49cf87d14b612f603c80f4a8feaf18361ca4af2f28985e0b0302ec5a28dbd"
+        },
+        {
+          "id": "suite_review",
+          "sha256": "759baf86d84e55df08cd9c46c9c745144792ba2727abc82788a81df6765706e7"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "historical_baseline_cells": [
+        "02 persistent recovery",
+        "ACCEPTED_SCOPED",
+        "Real same healthy Blender Body through Mind replacement, lost-ack readback, held pause/restart/matching resume, isolated projections, fresh observer and actual image inspection. [Exact evidence](p02-acceptance-summary.json)."
+      ],
+      "current_scoped_delta": {
+        "statement": "Historical accepted same-Body/lost-ack recovery scope preserved by final audit.",
+        "gaps": [
+          "Other native effect families and topologies still need their own qualification."
+        ],
+        "whole_objective_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38"
+        },
+        {
+          "id": "finalpreservation",
+          "sha256": "5ef49cf87d14b612f603c80f4a8feaf18361ca4af2f28985e0b0302ec5a28dbd"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "historical_baseline_cells": [
+        "03 useful source/harnesses",
+        "ACCEPTED_SCOPED",
+        "Ordinary runtime Claude repair DELIVERED,4/4 held+3/3 public checks; actual resident OpenCode read/edit/check and T3 Codex controls/continuation qualified. [Exact scope](p03-acceptance-summary.json)."
+      ],
+      "current_scoped_delta": {
+        "statement": "Historical accepted Claude/OpenCode/Codex scopes retained; newer Qwen and OBS-overlapped GPT source jobs failed without accepted output.",
+        "gaps": [
+          "Native harness/resume/cache and useful-specialist quality remain OPEN."
+        ],
+        "whole_objective_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38"
+        },
+        {
+          "id": "finalpreservation",
+          "sha256": "5ef49cf87d14b612f603c80f4a8feaf18361ca4af2f28985e0b0302ec5a28dbd"
+        },
+        {
+          "id": "qwenfirst",
+          "sha256": "7d74ad0543e5ce8683a3530f8d236c7befc4f4a3c1374b38823c173cfc61f9a8"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        },
+        {
+          "id": "obs_useful",
+          "sha256": "df4d59560e6c93ac27516c50d147e9e058ee1386ae11947468b28847c599fcc2"
+        },
+        {
+          "id": "obs_review",
+          "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "historical_baseline_cells": [
+        "04 side tasks/control",
+        "ACCEPTED_SCOPED",
+        "Actual composed main VERIFIED; canonical projection/routing/cancel/promotion/correction/reconnect checked. Native T3 /side stays open; [exact scope](p04-acceptance-summary.json)."
+      ],
+      "current_scoped_delta": {
+        "statement": "Historical accepted canonical side/control scope retained through final preservation.",
+        "gaps": [
+          "Full native T3 /side and route-specific native abort/control remain OPEN."
+        ],
+        "whole_objective_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38"
+        },
+        {
+          "id": "finalpreservation",
+          "sha256": "5ef49cf87d14b612f603c80f4a8feaf18361ca4af2f28985e0b0302ec5a28dbd"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "historical_baseline_cells": [
+        "05 portable current context",
+        "ACCEPTED_SCOPED",
+        "Actual same unfinished task Codex to Claude, current instructions/source/correction/compaction/stale merges, DELIVERED r2; exact acceptance and A05 limits in p05-acceptance-summary.json."
+      ],
+      "current_scoped_delta": {
+        "statement": "Historical accepted portable current-context continuation preserved.",
+        "gaps": [
+          "Portable transfer is not native session resume/cache continuity."
+        ],
+        "whole_objective_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38"
+        },
+        {
+          "id": "finalpreservation",
+          "sha256": "5ef49cf87d14b612f603c80f4a8feaf18361ca4af2f28985e0b0302ec5a28dbd"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "historical_baseline_cells": [
+        "06 research to action",
+        "ACCEPTED_SCOPED",
+        "Two ordinary jobs VERIFIED; supported currentCSS claims, correction/supersession before action, independent32-member ZIP checks, fresh procedure applicability refusal/adaptation and restart compact retrieval. Exact limits: p06-acceptance-summary.json."
+      ],
+      "current_scoped_delta": {
+        "statement": "Historical accepted research-to-action records, artifacts and retained claim/procedure checks preserved.",
+        "gaps": [
+          "No broader semantic accuracy or general knowledge quality completion is inferred."
+        ],
+        "whole_objective_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38"
+        },
+        {
+          "id": "finalpreservation",
+          "sha256": "5ef49cf87d14b612f603c80f4a8feaf18361ca4af2f28985e0b0302ec5a28dbd"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "historical_baseline_cells": [
+        "07 application families",
+        "ACCEPTED_SCOPED",
+        "Actual two-worker HIVE integration, continuation/refusals and per-family native checks; Android device/OpenGame/localvision and other exact limits remain open. p07-acceptance-summary.json / p07-route-coverage.json."
+      ],
+      "current_scoped_delta": {
+        "statement": "Historical scoped application-family acceptance retained; later OpenGame scaffold, Android exact install/launch and OBS mechanical capture add precise scopes.",
+        "gaps": [
+          "Finished game, Android banner/required orientation, broad vision/ASR and other families remain OPEN."
+        ],
+        "whole_objective_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38"
+        },
+        {
+          "id": "finalpreservation",
+          "sha256": "5ef49cf87d14b612f603c80f4a8feaf18361ca4af2f28985e0b0302ec5a28dbd"
+        },
+        {
+          "id": "opengame",
+          "sha256": "2e8a8c334526234fde4c0c8ae153480b029c5e058a4dacdc503b70cf4cf74a3a"
+        },
+        {
+          "id": "android",
+          "sha256": "1339c771621e43d5bde140ae47db8d37d27985160b85e1c48f076cc727e62eb0"
+        },
+        {
+          "id": "obs_mechanical",
+          "sha256": "5600f2a575aa23ead19df2a651c8793e1cf74608bdb388d3d89748d3db1521d0"
+        },
+        {
+          "id": "obs_review",
+          "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "historical_baseline_cells": [
+        "08 learning/arbitration",
+        "READY_NEXT_FRESH_CONTEXT",
+        "Exact Prompt08 next, no new permission gate. Inspect grounded P03/P06/P07 outcomes; readiness is unproven, no invented labels or leakage."
+      ],
+      "current_scoped_delta": {
+        "statement": "Later public ledger/top blocks retain P08 ACCEPTED_SCOPED separately from the old campaign-table READY_NEXT status; controlled arbitration/fixture retention stays scoped.",
+        "gaps": [
+          "Ranker COLLECTING_DATA, two labels/one group; unchanged thresholds and no learned-router qualification. No P08 private oracle read."
+        ],
+        "whole_objective_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38"
+        },
+        {
+          "id": "ledger",
+          "sha256": "41cd047022c4a121fe8cea3185f990983aeff8a64d8b98b8efdea54a349c3bbd"
+        },
+        {
+          "id": "result",
+          "sha256": "0259642aca5deec1070859657ba6ba9bae42941b5a7c6ba64ded8222c8d10c42"
+        },
+        {
+          "id": "media",
+          "sha256": "4adb67c895fb42d9fb68fae03a52047ea191d6980f4c3026c3e6db51ebba0adc"
+        },
+        {
+          "id": "run003qual",
+          "sha256": "891f4163dc7fbb290b1d999b73a7f5c3851b9b7de6e383f147457b2a3c6fb1b5"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "historical_baseline_cells": [
+        "09 actual trained specialist",
+        "DEPENDS_08_AND_COMPATIBILITY",
+        "Trainer/base/data/export/serving qualification; do not fabricate labels or training."
+      ],
+      "current_scoped_delta": {
+        "statement": "Actual fixture train/export/gated serve is evidenced, with unchanged base bytes and 224 changed LoRA tensors.",
+        "gaps": [
+          "Useful specialist OPEN: independent-source untouched train/development/holdout/retention splits and useful evaluation receipts missing."
+        ],
+        "whole_objective_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38"
+        },
+        {
+          "id": "run003",
+          "sha256": "dacdd9b79bc433fa11823224454435c828f98f4ab7607840ca683c8f4ffdee39"
+        },
+        {
+          "id": "run003qual",
+          "sha256": "891f4163dc7fbb290b1d999b73a7f5c3851b9b7de6e383f147457b2a3c6fb1b5"
+        },
+        {
+          "id": "qwenfirst",
+          "sha256": "7d74ad0543e5ce8683a3530f8d236c7befc4f4a3c1374b38823c173cfc61f9a8"
+        },
+        {
+          "id": "qwenline",
+          "sha256": "1571f2e7d30a55b3455dc882fcdbe4494f6bc53ad5e71259a8079e5bb9e17e32"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "historical_baseline_cells": [
+        "10 workstation serving",
+        "DISCOVERY_READY_AFTER_01",
+        "Shared resource foundation; early runtime compatibility discovery informs 09."
+      ],
+      "current_scoped_delta": {
+        "statement": "One descriptive CPU residency pass and one mechanically accepted real OBS capture are qualified for their precise paths.",
+        "gaps": [
+          "No comparative OBS performance, GPU benefit, zero slowdown, broad fairness or general serving efficiency claim."
+        ],
+        "whole_objective_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38"
+        },
+        {
+          "id": "residency",
+          "sha256": "614df300b3d63cfbc830f35520ffc5bea95c14b57a6b2292f96eb4b64b9de8a8"
+        },
+        {
+          "id": "obs004",
+          "sha256": "58f7f77290322abc08b9c03b517396444bc70b202092e4a3b9234263d6a13536"
+        },
+        {
+          "id": "obs_mechanical",
+          "sha256": "5600f2a575aa23ead19df2a651c8793e1cf74608bdb388d3d89748d3db1521d0"
+        },
+        {
+          "id": "obs_useful",
+          "sha256": "df4d59560e6c93ac27516c50d147e9e058ee1386ae11947468b28847c599fcc2"
+        },
+        {
+          "id": "obs_review",
+          "sha256": "c1f0bfc32acf7a2b2dd4ac49e4d060beccd4e62f7f1ac27894c454e1dbc81edd"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "historical_baseline_cells": [
+        "11 own improvement",
+        "DEPENDS_03_08",
+        "HIVE-generated change, independent evaluator and compatible activation/revert."
+      ],
+      "current_scoped_delta": {
+        "statement": "Runtime-owned controlled terminal candidate, compatible local integration, selected-awaiting-activation state and four registered supervised cycles have receipts.",
+        "gaps": [
+          "No CP promotion; strict-loader/unattended recurrence/full P11 remain OPEN."
+        ],
+        "whole_objective_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38"
+        },
+        {
+          "id": "terminalingest",
+          "sha256": "50fe5ce77bbdaef3f7a344c470c35ce315eca0a9f80852e8dd732499396c4838"
+        },
+        {
+          "id": "terminalintegration",
+          "sha256": "fd0e3b324b1d2fadadf60adf2b6f2fb3a6ddc69e3a9c62c2b796a6afb97cc5cd"
+        },
+        {
+          "id": "p11runtime",
+          "sha256": "abf2574354fa24c2334deacc1616751aba068c9283422f1d13a38808c2682d34"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "historical_baseline_cells": [
+        "12 consolidation/release",
+        "DISCOVERY_STARTED",
+        "Consumer/footprint map now; complete migrations and exact integrated qualification later."
+      ],
+      "current_scoped_delta": {
+        "statement": "477 source-byte shared-reader consolidation, final isolated 127-file core stage and exact affected-public integrated regression now have final receipts.",
+        "gaps": [
+          "Zero installed reclaim; wheel/full-runtime/native packaging and separate root release remain OPEN. Bounded accounting/source manifests are available; amendment has no added credit."
+        ],
+        "whole_objective_completion_claimed": false
+      },
+      "evidence": [
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38"
+        },
+        {
+          "id": "reader",
+          "sha256": "c0871befe0165ea120e205f5e7637b63b1deac1fd5e51c0cbef4eddaa85a7ec0"
+        },
+        {
+          "id": "finalstage",
+          "sha256": "5c87b0eabb3e477f00ff24067e09e0a009108b5121a7b060f1d4f8f579dc52eb"
+        },
+        {
+          "id": "stage_review",
+          "sha256": "797e396d30de9cd3d836b8390f4241f576a32e3b2636b7a2c2a383c3bd73edcf"
+        },
+        {
+          "id": "suite_review",
+          "sha256": "759baf86d84e55df08cd9c46c9c745144792ba2727abc82788a81df6765706e7"
+        },
+        {
+          "id": "final_accounting",
+          "sha256": "94ed9ae32f57c0b6307a9fa9b66016a56bf1867a7a0841f4e181f28477219fcd"
+        },
+        {
+          "id": "final_source_manifest",
+          "sha256": "52bcd2669485337ccba164cbbf08f167c91045abbfb2e2141d2327bb41b6e015"
+        }
+      ]
+    }
+  ],
+  "conditional_extensions": [
+    {
+      "id": "X12",
+      "principle": "P12",
+      "status": "CONDITIONAL_INACTIVE",
+      "trigger": "demonstrated scheduling constraint conflict",
+      "gap": "No trigger/extension acceptance inferred from scoped maintenance bookkeeping.",
+      "historical_principle_row": "| P12 | CONDITIONAL_INACTIVE X12: demonstrated scheduling constraint conflict triggers extension of existing scheduler/admission. |",
+      "historical_combined_objective_row": "| X12/X14/X15 | CONDITIONAL_INACTIVE | Retain triggers in capability map; not mandatory additions without trigger. |",
+      "unchanged": true,
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b",
+          "bytes": 18018,
+          "reviewed_scope": "public report; scoped relevant fields"
+        },
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38",
+          "bytes": 59003,
+          "reviewed_scope": "exact historical twelve campaign-objective rows and conditional row"
+        }
+      ]
+    },
+    {
+      "id": "X14",
+      "principle": "P14",
+      "status": "CONDITIONAL_INACTIVE",
+      "trigger": "measured small-component bottleneck",
+      "gap": "477-byte source consolidation is not a bottleneck/factorization comparison.",
+      "historical_principle_row": "| P14 | CONDITIONAL_INACTIVE X14: measured small-component bottleneck triggers ranker/candidate factorization comparison. |",
+      "historical_combined_objective_row": "| X12/X14/X15 | CONDITIONAL_INACTIVE | Retain triggers in capability map; not mandatory additions without trigger. |",
+      "unchanged": true,
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b",
+          "bytes": 18018,
+          "reviewed_scope": "public report; scoped relevant fields"
+        },
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38",
+          "bytes": 59003,
+          "reviewed_scope": "exact historical twelve campaign-objective rows and conditional row"
+        }
+      ]
+    },
+    {
+      "id": "X15",
+      "principle": "P15",
+      "status": "CONDITIONAL_INACTIVE",
+      "trigger": "real scientific task",
+      "gap": "No scientific task or quantum result provided.",
+      "historical_principle_row": "| P15 | CONDITIONAL_INACTIVE X15: real scientific task triggers typed tool/resource/evidence path; no quantum inference claim. |",
+      "historical_combined_objective_row": "| X12/X14/X15 | CONDITIONAL_INACTIVE | Retain triggers in capability map; not mandatory additions without trigger. |",
+      "unchanged": true,
+      "evidence": [
+        {
+          "id": "baseline",
+          "sha256": "f4dba853e0b00274dd01a9275bb430dcd8038c671245a0fa76ed2b505fe2347b",
+          "bytes": 18018,
+          "reviewed_scope": "public report; scoped relevant fields"
+        },
+        {
+          "id": "objective_ledger",
+          "sha256": "a885ca8c9bf3fd6e0d64f10bc9a86a69c2df5430f65516e8dd3065ff3afedb38",
+          "bytes": 59003,
+          "reviewed_scope": "exact historical twelve campaign-objective rows and conditional row"
+        }
+      ]
+    }
+  ]
+}

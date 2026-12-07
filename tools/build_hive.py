@@ -150,6 +150,9 @@ def main():
     navigation = list(NAV)
     if latest_pointer and latest_pointer['note_id'] not in {key for key, _ in navigation}:
         navigation.insert(2, (latest_pointer['note_id'], f'Latest engineering · {latest["runtime_version"]}'))
+    if checkpoint and checkpoint['note_id'] not in {key for key, _ in navigation}:
+        navigation.insert(1, (checkpoint['note_id'], 'Current results'))
+    implementation_node = nodes[checkpoint['note_id']] if checkpoint else (nodes[latest_pointer['note_id']] if latest_pointer else latest_implementation)
     # Originals receive a reading view as well as their byte-identical download.
     originals = []
     for p in sorted((vault / '90_Archive/Originals').glob('*')):
@@ -264,7 +267,7 @@ def main():
 <script defer src="{BASE}assets/hive.js?v=4"></script>{extra}</head>
 <body class="{body_class}"><a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><a class="brand" href="{BASE}" aria-label="HIVE home"><img src="{BASE}assets/hive.svg?v=3" width="35" height="35" alt=""><span>HIVE<span class="brand-sub">RESEARCH VAULT</span></span></a>
-<nav class="topnav" aria-label="Primary"><a href="{url(nodes['FRAMEWORK'])}">Framework</a><a href="{BASE}explore/">Explore</a><a href="{BASE}graph/">Graph</a><a href="{url(nodes[latest_pointer['note_id']]) if latest_pointer else url(latest_implementation)}">Implementation</a><a href="{url(current_coder)}">Coder directions</a></nav>
+<nav class="topnav" aria-label="Primary"><a href="{url(nodes['FRAMEWORK'])}">Framework</a><a href="{BASE}explore/">Explore</a><a href="{BASE}graph/">Graph</a><a href="{url(implementation_node)}">Implementation</a><a href="{url(current_coder)}">Coder directions</a></nav>
 <a class="search-trigger" href="{BASE}search/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span>Search the vault</span><kbd>/</kbd></a>
 <button class="menu-button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation">Menu</button></header>
 <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>{navlinks}<a href="{BASE}explore/">Browse all pages</a><a href="{BASE}graph/">Interactive graph</a></nav>
@@ -364,6 +367,15 @@ def main():
                         f'<p>{esc(latest.get("limitations", "The six-task output comparison tied the strongest tool. No learning gain, genuine acceptance or policy promotion is claimed. The next acceptance scope remains six structured-data tasks and six Python tasks."))}</p></div></div></section>')
         home = home.replace('<section class="home-section evidence-section implementation-update">',
                             latest_intro + '<section class="home-section evidence-section implementation-update">', 1)
+    if checkpoint:
+        checkpoint_intro = (f'<section class="home-section evidence-section implementation-update current-checkpoint">'
+                            f'<div><p class="eyebrow">CURRENT RESULTS / {esc(current_status["as_of"])}</p>'
+                            f'<h2>{esc(checkpoint["title"])}</h2><p>{esc(checkpoint["summary"])}</p>'
+                            f'<a class="button dark" href="{url(implementation_node)}">Read all findings and results</a></div>'
+                            f'<div class="evidence-key"><div><span class="badge neutral">{esc(checkpoint["status"])}</span>'
+                            f'<p>Measured outcomes, rejected outputs and unmeasured learning stay separate. Earlier evidence below retains its original source and scope.</p>'
+                            f'<a href="{BASE}{checkpoint["publication_manifest"]}">Public release manifest</a></div></div></section>')
+        home = home.replace('<section class="home-section evidence-section implementation-update">', checkpoint_intro + '<section class="home-section evidence-section implementation-update">', 1)
     write(OUT / 'index.html', shell('Framework & research vault', home, BASE, body_class='home'))
 
     search_records = []

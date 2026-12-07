@@ -1,0 +1,1077 @@
+{
+  "schema": "hive-public-research-agenda-v1",
+  "source_sha256": "0dee9fc025bc66c8de440627c12809f3890d75046eab0d26c235e3c651179757",
+  "scope": "57 retained source records, 38 agenda identities. Inherited references and fixtures are not measured learning or verified reproduction. Raw evidence stores and artifact refs omitted.",
+  "records": [
+    {
+      "agenda_ids": [
+        "A01"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:A01",
+      "local_reproduction": null,
+      "mapped_deliverable": "A3 six-arm F/H/W/HW/S/C, stagewise and compute-matched controls; per-cycle compatibility matrix",
+      "measured_learning": false,
+      "mechanism": "Alternating optimization",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "A02"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:A02",
+      "local_reproduction": null,
+      "mapped_deliverable": "A1 persistent episode/skill loop in candidate overlay (G9)",
+      "measured_learning": false,
+      "mechanism": "Reset-free harness adaptation",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "A03"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:A03",
+      "local_reproduction": null,
+      "mapped_deliverable": "A1 retention and forgetting suite",
+      "measured_learning": false,
+      "mechanism": "Harness continual learning",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "A04"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:A04",
+      "local_reproduction": null,
+      "mapped_deliverable": "A5 external improver descendant comparison and lineage; no self-editing (G8)",
+      "measured_learning": false,
+      "mechanism": "Meta-improvement and lineage",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "A05"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:A05",
+      "local_reproduction": null,
+      "mapped_deliverable": "A3/A5 versioned data/trainer candidates",
+      "measured_learning": false,
+      "mechanism": "Training-harness co-evolution",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "A06"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:A06",
+      "local_reproduction": null,
+      "mapped_deliverable": "A1/A3/A5 matched ablations, leave-one-out attribution, separately counted proposer compute",
+      "measured_learning": false,
+      "mechanism": "Causal credit assignment",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "A07"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:A07",
+      "local_reproduction": null,
+      "mapped_deliverable": "A5 externally authored adaptive diagnostics versus fixed evaluator; X3 hidden checker and red-team fixture",
+      "measured_learning": false,
+      "mechanism": "Evaluator evolution",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "A08"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:A08",
+      "local_reproduction": null,
+      "mapped_deliverable": "A4/A5 competence-driven task selector; Thompson baseline; ActiveSaddler triage",
+      "measured_learning": false,
+      "mechanism": "Data curricula",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "B09"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:B09",
+      "local_reproduction": null,
+      "mapped_deliverable": "A2 comparison against static/unpruned memory",
+      "measured_learning": false,
+      "mechanism": "Learned offline consolidation",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "B10"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:B10",
+      "local_reproduction": null,
+      "mapped_deliverable": "A2/A3 selective internalizer feasibility experiment",
+      "measured_learning": false,
+      "mechanism": "Latent/parametric memory",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "B11"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:B11",
+      "local_reproduction": null,
+      "mapped_deliverable": "A1 Agent Skills format, HIVE sidecar and executable skill compiler",
+      "measured_learning": false,
+      "mechanism": "Experience-to-skill",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "B12"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:B12",
+      "local_reproduction": null,
+      "mapped_deliverable": "A2 action selection over store/retrieve/revise",
+      "measured_learning": false,
+      "mechanism": "Memory policy learning",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "B13"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:B13",
+      "local_reproduction": null,
+      "mapped_deliverable": "A2 version/time-aware delta reconciliation",
+      "measured_learning": false,
+      "mechanism": "Contradiction repair",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "B14"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:B14",
+      "local_reproduction": null,
+      "mapped_deliverable": "A2 delta consolidation, measured cadence, retention and 10-pass collapse test",
+      "measured_learning": false,
+      "mechanism": "Stability/plasticity and sleep",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "B15"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:B15",
+      "local_reproduction": null,
+      "mapped_deliverable": "A1/A2 hierarchical relevant retrieval metrics",
+      "measured_learning": false,
+      "mechanism": "Constant-context skill retrieval",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "B16"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:B16",
+      "local_reproduction": null,
+      "mapped_deliverable": "A2/A3 shared vs specialist memory and adapter swap trial; HarnessForge triage",
+      "measured_learning": false,
+      "mechanism": "Independent memory modules",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "B17"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:B17",
+      "local_reproduction": null,
+      "mapped_deliverable": "A2/A4 separate synthetic records and verification",
+      "measured_learning": false,
+      "mechanism": "Counterfactual dreaming",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "C18"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:C18",
+      "local_reproduction": null,
+      "mapped_deliverable": "A4 common environment/experiment contract",
+      "measured_learning": false,
+      "mechanism": "Cross-domain predictive improvement",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "C19"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:C19",
+      "local_reproduction": null,
+      "mapped_deliverable": "A4 information-gain selector comparison",
+      "measured_learning": false,
+      "mechanism": "Hypothesis exploration",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "C20"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:C20",
+      "local_reproduction": null,
+      "mapped_deliverable": "A1/A4 isolated fixture lifecycle",
+      "measured_learning": false,
+      "mechanism": "Reset–rollout–verify–refine",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "C21"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:C21",
+      "local_reproduction": null,
+      "mapped_deliverable": "A4 mock instruments, synchronized acquisition",
+      "measured_learning": false,
+      "mechanism": "Instrument orchestration",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "C22"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:C22",
+      "local_reproduction": null,
+      "mapped_deliverable": "A4 adaptive configuration trial vs simple baseline",
+      "measured_learning": false,
+      "mechanism": "Inverse design",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "C23"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:C23",
+      "local_reproduction": null,
+      "mapped_deliverable": "A1/A4 owned game fixture; MiniHack or ARC-AGI-3 candidate; held-out variants",
+      "measured_learning": false,
+      "mechanism": "Games as learning environments",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "C24"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:C24",
+      "local_reproduction": null,
+      "mapped_deliverable": "A4 user-goal-bound curiosity",
+      "measured_learning": false,
+      "mechanism": "Emergent goals/curricula",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "C25"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:C25",
+      "local_reproduction": null,
+      "mapped_deliverable": "A4 time-aligned observation/action/outcome fixtures",
+      "measured_learning": false,
+      "mechanism": "Sensory affordances",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "C26"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:C26",
+      "local_reproduction": null,
+      "mapped_deliverable": "A4 calibrated replay and prediction",
+      "measured_learning": false,
+      "mechanism": "Predictive digital twins",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "D27"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:D27",
+      "local_reproduction": null,
+      "mapped_deliverable": "A0/A4/A6 runtime control and read model",
+      "measured_learning": false,
+      "mechanism": "Observer / MAPE-K",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "D28"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:D28",
+      "local_reproduction": null,
+      "mapped_deliverable": "A4 belief-state versus simple policy",
+      "measured_learning": false,
+      "mechanism": "Active inference",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "D29"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:D29",
+      "local_reproduction": null,
+      "mapped_deliverable": "A5 contained population/role comparison or explicit deferred disposition",
+      "measured_learning": false,
+      "mechanism": "Artificial-life role specialization",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "D30"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:D30",
+      "local_reproduction": null,
+      "mapped_deliverable": "A5 role split/merge/retire policy comparison",
+      "measured_learning": false,
+      "mechanism": "Developmental organization",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "D31"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:D31",
+      "local_reproduction": null,
+      "mapped_deliverable": "A5 shared vs specialist skill transfer",
+      "measured_learning": false,
+      "mechanism": "Collective learning",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "D32"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:D32",
+      "local_reproduction": null,
+      "mapped_deliverable": "A0/A5 measured residency and team selection",
+      "measured_learning": false,
+      "mechanism": "Dynamic allocation",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "D33"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:D33",
+      "local_reproduction": null,
+      "mapped_deliverable": "A0 lifecycle, independent repair verification",
+      "measured_learning": false,
+      "mechanism": "Fault isolation and repair",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "D34"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:D34",
+      "local_reproduction": null,
+      "mapped_deliverable": "A1/A5 old/new/unseen retention and G1 protected regression set",
+      "measured_learning": false,
+      "mechanism": "Anti-misevolution tests",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "E35"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:E35",
+      "local_reproduction": null,
+      "mapped_deliverable": "A6 canonical source/combination graph",
+      "measured_learning": false,
+      "mechanism": "Cross-index discovery",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "E36"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:E36",
+      "local_reproduction": null,
+      "mapped_deliverable": "A6 verified identities, PantheonOS/Pantheon-Evolve distinction; capability comparison and naming issue",
+      "measured_learning": false,
+      "mechanism": "Complete systems/competitors",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "E37"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:E37",
+      "local_reproduction": null,
+      "mapped_deliverable": "A0/A3/A6 exact-revision runnable/rights registry and verification_level",
+      "measured_learning": false,
+      "mechanism": "Reproduction/licensing",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "E38"
+      ],
+      "canonical_reference": "directive section 8.2",
+      "content_authority": "data_only",
+      "disposition": "mapped; implementation evidence must be scoped separately from inherited research",
+      "identifier": "agenda:E38",
+      "local_reproduction": null,
+      "mapped_deliverable": "A6 incremental diffs and linked work orders",
+      "measured_learning": false,
+      "mechanism": "Continuous research intake",
+      "rights_status": "unresolved for external code/data/weights",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null
+    },
+    {
+      "agenda_ids": [
+        "A01",
+        "A05",
+        "A06"
+      ],
+      "canonical_reference": "https://arxiv.org/abs/2609.00196",
+      "content_authority": "data_only",
+      "disposition": "Study, selectively reuse permitted interfaces after verification; no automatic cloud reproduction",
+      "identifier": "arxiv:2609.00196",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "A02",
+        "C23"
+      ],
+      "canonical_reference": "https://arxiv.org/abs/2605.09998",
+      "content_authority": "data_only",
+      "disposition": "Inspect reference, wrap/port minimal compatible code",
+      "identifier": "arxiv:2605.09998",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "A03",
+        "B14",
+        "D34"
+      ],
+      "canonical_reference": "https://arxiv.org/abs/2608.19013",
+      "content_authority": "data_only",
+      "disposition": "Independently implement evaluation design first",
+      "identifier": "arxiv:2608.19013",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "C18",
+        "C19",
+        "C20",
+        "C22",
+        "C26"
+      ],
+      "canonical_reference": "https://github.com/Gen-Verse/RSI-Anything",
+      "content_authority": "data_only",
+      "disposition": "Study and selectively reuse eligible parts",
+      "identifier": "github:gen-verse/rsi-anything",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "B09",
+        "B14"
+      ],
+      "canonical_reference": "https://arxiv.org/abs/2605.20616",
+      "content_authority": "data_only",
+      "disposition": "Independently prototype; verify code/weights first",
+      "identifier": "arxiv:2605.20616",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "B10",
+        "B16"
+      ],
+      "canonical_reference": "https://arxiv.org/abs/2611.35707",
+      "content_authority": "data_only",
+      "disposition": "Study; conditional implementation after trainer and rights check",
+      "identifier": "arxiv:2611.35707",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "B11",
+        "B15"
+      ],
+      "canonical_reference": "https://arxiv.org/abs/2608.15071",
+      "content_authority": "data_only",
+      "disposition": "Independently implement minimum; inspect source if accessible",
+      "identifier": "arxiv:2608.15071",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "A05"
+      ],
+      "canonical_reference": "https://arxiv.org/abs/2605.27276",
+      "content_authority": "data_only",
+      "disposition": "Study and compare as candidate after six-arm baseline",
+      "identifier": "arxiv:2605.27276",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "A04",
+        "A07",
+        "D29",
+        "D30",
+        "D31"
+      ],
+      "canonical_reference": "https://arxiv.org/abs/2603.19461",
+      "content_authority": "data_only",
+      "disposition": "Research reference only; independently design without incorporating restricted code",
+      "identifier": "arxiv:2603.19461",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "C18",
+        "C19"
+      ],
+      "canonical_reference": "https://arxiv.org/abs/2610.10498",
+      "content_authority": "data_only",
+      "disposition": "Independently adapt concepts to software fixtures",
+      "identifier": "arxiv:2610.10498",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "C20",
+        "C25"
+      ],
+      "canonical_reference": "https://arxiv.org/abs/2606.19980",
+      "content_authority": "data_only",
+      "disposition": "Study/wrap software interface only initially",
+      "identifier": "arxiv:2606.19980",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "C21"
+      ],
+      "canonical_reference": "https://afrl-ares.github.io/",
+      "content_authority": "data_only",
+      "disposition": "Inspect and wrap compatible modules",
+      "identifier": "https://afrl-ares.github.io",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "D28"
+      ],
+      "canonical_reference": "https://github.com/infer-actively/pymdp",
+      "content_authority": "data_only",
+      "disposition": "Optional isolated CPU trial",
+      "identifier": "github:infer-actively/pymdp",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "A03",
+        "D34"
+      ],
+      "canonical_reference": "https://github.com/ContinualAI/avalanche",
+      "content_authority": "data_only",
+      "disposition": "Use as reference/conditional lightweight adapter",
+      "identifier": "github:continualai/avalanche",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "C23"
+      ],
+      "canonical_reference": "https://github.com/facebookresearch/minihack",
+      "content_authority": "data_only",
+      "disposition": "Optional isolated game environment if preferable to owned fixture",
+      "identifier": "github:facebookresearch/minihack",
+      "local_reproduction": null,
+      "rights_status": "inherited claim; exact revision/dependency/asset terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "title",
+      "verification_origin": "inherited",
+      "verified_on": null,
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "B11",
+        "B15",
+        "E37"
+      ],
+      "canonical_reference": "https://agentskills.io/specification",
+      "content_authority": "data_only",
+      "disposition": "reference only; implementation independently authored",
+      "identifier": "https://agentskills.io/specification",
+      "local_reproduction": null,
+      "rights_status": "format specification read; no code license adoption",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "readme",
+      "verification_origin": "observed",
+      "verified_on": "2026-12-06T23:31:24Z",
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "A01",
+        "A05",
+        "A06"
+      ],
+      "canonical_reference": "https://github.com/krafton-ai/WHALE",
+      "content_authority": "data_only",
+      "disposition": "reference only; implementation independently authored",
+      "identifier": "github:krafton-ai/whale",
+      "local_reproduction": null,
+      "rights_status": "README states Apache-2.0; exact commit, vendored code, model/data terms unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "readme",
+      "verification_origin": "observed",
+      "verified_on": "2026-12-06T23:31:24Z",
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "A04",
+        "B11"
+      ],
+      "canonical_reference": "https://github.com/stanford-iris-lab/meta-harness",
+      "content_authority": "data_only",
+      "disposition": "reference only; implementation independently authored",
+      "identifier": "github:stanford-iris-lab/meta-harness",
+      "local_reproduction": null,
+      "rights_status": "README lists MIT; exact commit/dependencies unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "readme",
+      "verification_origin": "observed",
+      "verified_on": "2026-12-06T23:31:24Z",
+      "external_code_imported": false
+    },
+    {
+      "agenda_ids": [
+        "C18",
+        "E37"
+      ],
+      "canonical_reference": "https://github.com/Gen-Verse/RSI-Anything/blob/main/LICENSE_STATUS.md",
+      "content_authority": "data_only",
+      "disposition": "reference only; implementation independently authored",
+      "identifier": "https://github.com/Gen-Verse/RSI-Anything/blob/main/LICENSE_STATUS.md",
+      "local_reproduction": null,
+      "rights_status": "project-owned code described as Apache-2.0; third-party terms and exact commit still unverified",
+      "schema_version": 2,
+      "source_revision": null,
+      "verification_level": "readme",
+      "verification_origin": "observed",
+      "verified_on": "2026-12-06T23:31:24Z",
+      "external_code_imported": false
+    }
+  ]
+}

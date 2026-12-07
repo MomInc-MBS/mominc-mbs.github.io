@@ -1,0 +1,209 @@
+{
+  "schema": "hive-public-results-v1",
+  "as_of": "2026-12-06",
+  "overall_status": "PARTIAL_SCOPED_ENGINEERING",
+  "full_campaign_accepted": false,
+  "source": {
+    "head": "561aa33f0887cd6b1d135939e04327a4ba83fd87",
+    "dirty_overlay": true,
+    "local_pinned_files": 489,
+    "prior_files_unchanged": 466,
+    "pa_files_added": 23,
+    "public_core_payload_files": 137,
+    "excluded_machine_specific_adapters": 2
+  },
+  "p12": {
+    "affected_public_suite": {
+      "test_files": 92,
+      "frozen_hashes": 224,
+      "passed": 1779,
+      "skipped": 6,
+      "deselected": 8,
+      "warnings": 2,
+      "scope": "Before PA integration; not full P12 acceptance"
+    },
+    "clean_stage": {
+      "status": "PASS_SCOPED_FINAL_CORE_SOURCE_LAYOUT",
+      "payload_files": 127,
+      "logical_bytes": 6449321,
+      "bytecode_files": 0,
+      "dependency": "PyYAML==6.0.3",
+      "wheel_qualified": false,
+      "full_runtime_qualified": false
+    },
+    "consolidation": {
+      "source_bytes_removed": 477,
+      "installed_bytes_reclaimed": 0
+    }
+  },
+  "pa": {
+    "status": "INTEGRATED_SCOPED_ENGINEERING",
+    "learning_status": "OPEN_UNMEASURED",
+    "runtime_modules": 12,
+    "test_files": 11,
+    "frozen_owner_tests": 218,
+    "portable_stage_tests": 216,
+    "landed_tests": 280,
+    "landed_test_failures": 0,
+    "landed_receipt_overall_status": "FAILED_due_to_separate_initial_smoke_harness",
+    "corrected_fresh_smoke": "PASS_SEPARATE_RECEIPT",
+    "canonical_comparisons_read": 7,
+    "comparisons_without_source_manifest_binding": 7,
+    "candidate_evaluations": 0,
+    "training_runs": 0,
+    "promotion": false,
+    "production_registry_adapter_wired": false,
+    "research_records": 57,
+    "agenda_ids": 38,
+    "x3": {
+      "status": "PASS_SCOPED_BOUNDARY_FIXTURES",
+      "attack_classes": 5,
+      "stdout_bytes": 37805,
+      "seconds": 2.45,
+      "candidate_evaluations": 0,
+      "limits": [
+        "ledger-order commitments unproved",
+        "custodian booleans trusted",
+        "output flood untested; no strict output bound",
+        "namespace absence is not ACL proof",
+        "physical incumbent unknown"
+      ]
+    }
+  },
+  "obs": {
+    "run": "004",
+    "status": "ACCEPTED_MECHANICAL",
+    "checks": "C01-C16",
+    "seconds": 63.733,
+    "frames": 1912,
+    "width": 720,
+    "height": 1280,
+    "bytes": 3781234,
+    "sha256": "c479e670f3a5bcc25bbfd57c9982ce40f2f9a9b2bd496660aca7b7305d52f1cd",
+    "full_decode": true,
+    "job_interval_seconds": 33.8118,
+    "rows": {
+      "before": 15,
+      "inside": 17,
+      "after": 1
+    },
+    "protected_files_unchanged": 1317,
+    "useful_source_job": "FAILED_NO_ACCEPTED_DELIVERY",
+    "attempts": [
+      {
+        "target_pass": 0,
+        "retention_pass": 17
+      },
+      {
+        "target_pass": 0,
+        "retention_pass": 17
+      },
+      {
+        "target_pass": 3,
+        "retention_pass": 10
+      }
+    ],
+    "target_cases": 3,
+    "retention_cases": 17,
+    "future_allowance_guard": {
+      "sha256": "54c517d4b8aa2d7eb1a216b1929e834f40c9d525e94d7ff163f746808a7a6f69",
+      "focused_fake_checks": 23,
+      "adjacent_checks": 10,
+      "real_obs_rerun": false,
+      "invalid_current_counter": "stop_with_error"
+    }
+  },
+  "residency": {
+    "status": "DESCRIPTIVE_SINGLE_CPU_PASS",
+    "matching_reply_pairs": 5,
+    "resident_seconds": 17.3959,
+    "fresh_process_seconds": 63.5966,
+    "direct_requests": 10,
+    "processes": 6,
+    "confounds": [
+      "arm order",
+      "file-cache warmth",
+      "different serving shapes"
+    ],
+    "general_efficiency_claim": false
+  },
+  "adapter_fixture": {
+    "status": "QUALIFIED_LABELLED_FIXTURE_ONLY",
+    "optimizer_updates": 7,
+    "changed_lora_tensors": 224,
+    "base_bytes_unchanged": true,
+    "gated_requests": 7,
+    "input_tokens": 168,
+    "output_tokens": 43,
+    "useful_specialist": false
+  },
+  "p11": {
+    "supervised_scoped_cycles": 4,
+    "returned_paused_held": true,
+    "runtime_watch_observations": 2,
+    "legacy_watch_observations": 2,
+    "unchanged_actions": 1,
+    "strict_loader_qualified": false,
+    "unattended_recurrence_qualified": false
+  },
+  "native": {
+    "opengame": "PASS_FROZEN_SAVE_REOPEN_HASH_SCOPE; scaffold plus text, no visual/finished-game proof",
+    "android": "Exact installs/launch/portrait lock PASS; banner/tap/landscape UNKNOWN; jobs AWAITING_CHECK"
+  },
+  "runtime": {
+    "path_preflight": "PASS_SCOPED; UTF16/asset/base-patch/delivery gaps remain",
+    "terminal_v1": "NONPROMOTED_due_to_surviving_detached_writers",
+    "terminal_v2": {
+      "candidate_cases_passed": 16,
+      "incumbent_cases_passed": 11,
+      "cases": 16,
+      "parent_compatibility_passed": true,
+      "windows_job_scope": "Ordinary descendants; OS broker writers out of contract",
+      "posix_tested": false,
+      "all_job_members_terminated_after_checks": true
+    }
+  },
+  "usage": {
+    "cutoff": "Prior P09-P12 accounting, not all campaign/provider effort",
+    "lease_entries": 29,
+    "occupancy_parents": 6,
+    "requests": 23,
+    "input_tokens": 21398,
+    "output_tokens": 3536,
+    "overlapping_accounting_seconds": 1199.688,
+    "seconds_are_wall_time": false,
+    "direct_residency_input_tokens": 240,
+    "direct_residency_output_tokens": 56,
+    "extra_paid_api_spend_reported_usd": 0,
+    "native_cache_subscription_all_agent_usage": "unknown"
+  },
+  "preservation": {
+    "objectives": 12,
+    "capabilities": 48,
+    "principles": 15,
+    "conditional_ids": [
+      "X12",
+      "X14",
+      "X15"
+    ],
+    "historical_pyc_modified_unknown_owners": 8,
+    "stage_zero_pyc_is_stage_only": true,
+    "prior_campaign_holds_released": true,
+    "publication_admission": "fresh separate hold",
+    "supervisor_paused": true,
+    "maintenance_held": true,
+    "checkpoint_activation": false
+  },
+  "not_claimed": [
+    "useful specialist",
+    "learning gain",
+    "full P09-P12 acceptance",
+    "full PA acceptance",
+    "general sandbox certification",
+    "general GPU or efficiency benefit",
+    "finished OpenGame project",
+    "Android banner/orientation acceptance",
+    "wheel/full-runtime qualification"
+  ],
+  "test_count_rule": "Overlapping suites and different source cutoffs must not be summed."
+}

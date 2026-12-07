@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright, expect
 base=os.environ.get('HIVE_BASE','http://127.0.0.1:8877')
 out=Path(os.environ.get('HIVE_QA_DIR','.qa/hive-empirical'));out.mkdir(parents=True,exist_ok=True)
 manifest=json.loads(Path('hive/build-manifest.json').read_text())
+update_titles={entry['id']:entry['title'] for entry in json.loads(Path('hive/updates/index.json').read_text(encoding='utf-8'))['entries']}
 errors,failed=[],[]
 views={'STATUS':'Implementation Status','RUNS':'Experiment Registry','CAPABILITIES':'Capability Registry',
        'LEARNING':'Learning Progress','LEDGER':'Decision Ledger','GAPS':'Known Gaps','RELEASES':'Change / Release History',
@@ -38,7 +39,8 @@ with sync_playwright() as p:
     latest = page.locator('.implementation-update').filter(has_text='LATEST VERIFIED ENGINEERING / '+latest_pub['runtime_version'])
     expect(latest).to_contain_text(latest_pub.get('headline', latest_pub['status']))
     page.locator('.topnav').get_by_role('link', name='Implementation', exact=True).click()
-    expect(page).to_have_url(base+'/hive/notes/'+pointer['note_id']+'/')
+    current_pointer=status_rec.get('latest_engineering_checkpoint',pointer)
+    expect(page).to_have_url(base+'/hive/notes/'+current_pointer['note_id']+'/')
     latest_title=page.locator('.prose h1').inner_text()
     downloaded_latest=ctx.request.get(base+'/hive/'+latest_pub['download'])
     assert downloaded_latest.status==200 and hashlib.sha256(downloaded_latest.body()).hexdigest()==latest_pub['download_sha256']
@@ -56,7 +58,7 @@ with sync_playwright() as p:
     page.goto(base+'/hive/search/?q=0.4.0.dev1')
     expect(page.locator('#results a[href="/hive/notes/OPERATIONAL/"]')).to_have_count(1)
     page.goto(base+'/hive/graph/?focus=OPERATIONAL')
-    expect(page.locator('#graph-selection h2')).to_have_text('Operational Workflow \u2014 0.4.0.dev1')
+    expect(page.locator('#graph-selection h2')).to_have_text(update_titles['OPERATIONAL'])
     page.goto(base+'/hive/')
     expect(page.locator('.implementation-update').filter(has_text='0.3.0.dev4 ENGINEERING')).to_contain_text('0.3.0.dev4 ENGINEERING')
     expect(page.locator('.implementation-update').filter(has_text='0.3.0.dev4 ENGINEERING')).to_contain_text('zero new model calls')
@@ -75,7 +77,7 @@ with sync_playwright() as p:
     page.goto(base+'/hive/search/?q=v0.3.0.dev4')
     expect(page.locator('#results a[href="/hive/notes/READINESS/"]')).to_have_count(1)
     page.goto(base+'/hive/graph/?focus=READINESS')
-    expect(page.locator('#graph-selection h2')).to_have_text(views['READINESS'])
+    expect(page.locator('#graph-selection h2')).to_have_text(update_titles['READINESS'])
     page.goto(base+'/hive/')
     page.locator('.implementation-update').filter(has_text='0.3.0.dev4 ENGINEERING').get_by_role('link',name='Implementation status',exact=True).click()
     expect(page.locator('.prose h1')).to_have_text('Implementation Status')
@@ -102,7 +104,7 @@ with sync_playwright() as p:
     page.goto(base+'/hive/search/?q=v0.3.0.dev3')
     expect(page.locator('#results a[href="/hive/notes/INTEGRATION/"]')).to_have_count(1)
     page.goto(base+'/hive/graph/?focus=INTEGRATION')
-    expect(page.locator('#graph-selection h2')).to_have_text(views['INTEGRATION'])
+    expect(page.locator('#graph-selection h2')).to_have_text(update_titles['INTEGRATION'])
     page.goto(base+'/hive/notes/WORKING/')
     expect(page.locator('.prose')).to_contain_text('17 generated tokens')
     expect(page.locator('.prose')).to_contain_text('235 tests')
@@ -115,7 +117,7 @@ with sync_playwright() as p:
     page.goto(base+'/hive/search/?q=video%20mission%20engineering')
     expect(page.locator('#results a[href="/hive/notes/WORKING/"]')).to_have_count(1)
     page.goto(base+'/hive/graph/?focus=WORKING')
-    expect(page.locator('#graph-selection h2')).to_have_text(views['WORKING'])
+    expect(page.locator('#graph-selection h2')).to_have_text(update_titles['WORKING'])
     page.goto(base+'/hive/notes/CONTROLLER/')
     expect(page.locator('.prose')).to_contain_text('Repeated validation')
     adaptive_publication=json.loads(Path('hive/implementation/adaptive-v021-publication.json').read_text())
@@ -167,7 +169,7 @@ with sync_playwright() as p:
     page.goto(base+'/hive/search/?q=autonomous%20local%20prototype')
     expect(page.locator('#results a[href="/hive/notes/PROTOTYPE/"]')).to_have_count(1)
     page.goto(base+'/hive/graph/?focus=PROTOTYPE')
-    expect(page.locator('#graph-selection h2')).to_have_text(views['PROTOTYPE'])
+    expect(page.locator('#graph-selection h2')).to_have_text(update_titles['PROTOTYPE'])
     expect(page.locator('#graph-pages')).to_contain_text('STATUS')
     page.goto(base+'/hive/notes/LEARNING/')
     expect(page.locator('.prose')).to_contain_text('Compounding learning has not been demonstrated')
@@ -213,7 +215,8 @@ with sync_playwright() as p:
         if width==390:
             page.goto(base+'/hive/')
             page.get_by_role('button',name='Open navigation',exact=True).click()
-            page.locator('#mobile-nav').get_by_role('link',name='Latest engineering \u00b7 '+latest_pub['runtime_version'],exact=True).click()
+            current_label='Current results' if status_rec.get('latest_engineering_checkpoint') else 'Latest engineering \u00b7 '+latest_pub['runtime_version']
+            page.locator('#mobile-nav').get_by_role('link',name=current_label,exact=True).click()
             expect(page.locator('.prose h1')).to_have_text(latest_title)
             page.screenshot(path=str(out/'operational-mobile.png'))
             page.goto(base+'/hive/')

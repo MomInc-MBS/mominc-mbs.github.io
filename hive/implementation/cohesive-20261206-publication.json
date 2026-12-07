@@ -1,0 +1,68 @@
+{
+  "schema": "hive-publication-v1",
+  "as_of": "2026-12-06",
+  "status": "SCOPED_RESULTS_RELEASE",
+  "headline": "Scoped engineering results; useful learning remains open",
+  "release_note": "/hive/notes/COHESIVE/",
+  "source_head": "561aa33f0887cd6b1d135939e04327a4ba83fd87",
+  "source_dirty_overlay": true,
+  "not_runtime_activation": true,
+  "evidence_scope": "Public-safe aggregate projections and exact selected core source. Raw evaluator stores, per-case private results, credentials, model config and runtime databases remain local.",
+  "files": {
+    "updates/HIVE_Cohesive_Results_2026-12-06.md": {
+      "sha256": "d7c51e686e0fa4584051f9c6589690db7927aaedb81d9787e8f7e1244896637d",
+      "bytes": 14074
+    },
+    "updates/HIVE_Pantheon_Integration_2026-12-06.md": {
+      "sha256": "d8b823cf60f13b77b1f6d8a795404509c2cd2e44d8becaa82dd318bd90fad6a7",
+      "bytes": 7216
+    },
+    "updates/HIVE_Capability_Inventory_2026-12-06.md": {
+      "sha256": "f805fb6adb233a7a8b9ec617ab8561482dd8fc9ddc4277f250ca64d3a7b2dc96",
+      "bytes": 32887
+    },
+    "implementation/cohesive-20261206/results.json": {
+      "sha256": "affb83bacc9c75cc6ef409bb530206adf5e2ab1b8025cc543feb8f3eac471475",
+      "bytes": 6233
+    },
+    "implementation/cohesive-20261206/capability-inventory.json": {
+      "sha256": "3924cfff1f078aa4dac00575f54b21cce9ccfc89338d72f7e3dba28ce992c56b",
+      "bytes": 99144
+    },
+    "implementation/cohesive-20261206/research-agenda.json": {
+      "sha256": "540d93c18a059702fa4c3f305e0ead2476fbf73d4a76cce2c700210d80f31de7",
+      "bytes": 40240
+    },
+    "implementation/cohesive-20261206/evidence-digests.json": {
+      "sha256": "790b5541db83b906d996ece599826b17d75d1845a99bde14373e082b6b4b8be1",
+      "bytes": 4836
+    },
+    "implementation/cohesive-20261206/source-layout-manifest.json": {
+      "sha256": "3fb8a91129a1a7893692e020dc8652e55a5991e90fa69f1ae4164a54c3d8bf99",
+      "bytes": 20886
+    },
+    "downloads/HIVE_Findings_2026-12-06.zip": {
+      "sha256": "ab5df5a45128cd77d100249d76b8cdbfc8e89772760d1b96711e70d9871d3fbf",
+      "bytes": 55545
+    },
+    "downloads/HIVE_Core_Source_2026-12-06.zip": {
+      "sha256": "5de1bb905aac97cf54555fadb70e7e04bea563263477d17f755513fe80f8adec",
+      "bytes": 1031706
+    },
+    "implementation/cohesive-20261206/obs-run004-video-only.mp4": {
+      "sha256": "364898ffd6e3a7756a5e1a70b879c7c093532e505ec3caa429d0de4ca67527aa",
+      "bytes": 3764379
+    },
+    "implementation/cohesive-20261206/obs-run004-poster.png": {
+      "sha256": "7447e80740cac7a3fe7e87f6c6dfccc11143f16f91de5b6bbed8fb080ce098b9",
+      "bytes": 69389
+    }
+  },
+  "historical_results_unchanged": true,
+  "no_learning_gain_claim": true,
+  "obs_public_video": {
+    "source_sha256": "c479e670f3a5bcc25bbfd57c9982ce40f2f9a9b2bd496660aca7b7305d52f1cd",
+    "transform": "H.264 stream copy into MP4; audio and metadata omitted, video not re-encoded",
+    "scope": "Synthetic capture rehearsal, not successful source output"
+  }
+}
