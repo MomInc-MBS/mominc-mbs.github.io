@@ -1,0 +1,47 @@
+{
+  "schema": "hive-walkthrough-first-run-capture-v1",
+  "as_of": "2026-12-08",
+  "purpose": "Evidence for the public walkthrough at /hive/walkthrough/: a verbatim rerun of the published INSTALL.md commands.",
+  "install_doc": "/hive/implementation/unified-v4-20261208/INSTALL.md",
+  "install_doc_sha256": "9ff38eb84d68ca65c3a611042593684c7951e460f34d1e0d2bf4c74536adfdfe",
+  "wheel": "/hive/downloads/hive_local-0.4.0.dev1-py3-none-any.whl",
+  "wheel_sha256": "57a2eab03f77f337292a2d8d3204285ac997db450f52bf74b8febc745f0aa36c",
+  "environment": {
+    "os": "Windows 11",
+    "shell": "Windows PowerShell 5.1",
+    "python": "3.11.9",
+    "pyyaml": "6.0.3",
+    "venv": "new, --system-site-packages, as INSTALL.md specifies"
+  },
+  "commands": [
+    {"command": "hive pantheon supported", "exit": 0, "stdout_sha256": "8836614d6a80327c21f7924f11ba387dc1e73bd477d276495b60fabccda39b64"},
+    {"command": "hive pantheon registry", "exit": 0, "stdout_sha256": "95366652e1bc9840ee666d085827e610d6b703336b64055fb23d77c4fc5eb234"},
+    {"command": "hive pantheon guide --edition edition.genie --level simple --pack starship", "exit": 0, "stdout_sha256": "ecb727c10a94a20fe75bdead239de4429015912af68fd6bee1a0fead3912824d"},
+    {"command": "hive pantheon coverage", "exit": 0, "stdout_sha256": "1f6ad7a289cdde0c88a73df3f3627c8b675858bb97d948aff3a3881183823049"}
+  ],
+  "observed": {
+    "supported.executable.topology": "RULES",
+    "supported.executable.models": 0,
+    "registry.counts": {"position": 21, "place": 14, "domain": 9},
+    "guide.controls": {
+      "Stop": "supported",
+      "Permissions": "partial",
+      "Activity": "supported",
+      "Memory": "unsupported",
+      "Data and export": "partial",
+      "Limits": "supported",
+      "Why this result?": "supported"
+    },
+    "guide.progress": "No --job selected; these instructions have not run.",
+    "coverage.authority": "NONE",
+    "coverage.rows": 37,
+    "coverage.readiness_values": ["UNKNOWN"],
+    "coverage.catalog.candidate_count": 338,
+    "coverage.catalog.eligible_count": 0
+  },
+  "limitations": [
+    "Same Windows machine as the original acceptance, not a clean machine. A new venv was used; a global hive-local 0.1.0 visible through --system-site-packages was shadowed by the venv install.",
+    "Raw stdout is not published: the guide output contains local temp paths. Digests above identify the exact bytes kept locally.",
+    "Query-only commands. No Store, job, model call or learning was exercised by this rerun."
+  ]
+}
