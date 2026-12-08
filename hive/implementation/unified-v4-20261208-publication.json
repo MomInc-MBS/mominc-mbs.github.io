@@ -59,8 +59,12 @@
       "bytes": 1197750
     },
     "downloads/HIVE_Runtime_Findings_2026-12-08.zip": {
-      "sha256": "6b7267c76454666f77b34b2eb7e38cff848cceb1d563cdae092ca8faa9c2ff2a",
-      "bytes": 47913
+      "sha256": "9d6722cdc9d358de78679072aa1e9c2efbf1d44309b08fafc6f79586e6a4d823",
+      "bytes": 49002
+    },
+    "implementation/unified-v4-20261208/deployment-attempts.json": {
+      "sha256": "457a699618418b85f9eb664d4680689ec47820bf5078887414bd033ce4cbe07c",
+      "bytes": 1832
     }
   },
   "whole_unified_v4_accepted": false,

@@ -1,0 +1,39 @@
+{
+  "schema": "hive-pages-deployment-history-v1",
+  "recorded_at_utc": "2026-12-08T17:54:48.852682+00:00",
+  "source_release_commit": "a3216a2a5f68d46d86f0b98bc9f3a15085de773f",
+  "scope": "Historical hosting receipts; separate from runtime acceptance and publication QA. This record does not claim a live-domain deployment.",
+  "attempts": [
+    {
+      "run_url": "https://github.com/MomInc-MBS/mominc-mbs.github.io/actions/runs/48117437808",
+      "build": "success",
+      "upload": "success",
+      "deploy": "timeout",
+      "observed_status": "syncing_files, then empty",
+      "deployment_id": "a3216a2a5f68d46d86f0b98bc9f3a15085de773f",
+      "log_sha256": "9ae719e5c264c7285a2ce5a8746620b5401ba200edc2936b366a9cf286356c61"
+    },
+    {
+      "run_url": "https://github.com/MomInc-MBS/mominc-mbs.github.io/actions/runs/48121069019",
+      "build": "success",
+      "upload": "success",
+      "deploy": "timeout",
+      "observed_status": "empty in final polling responses",
+      "deployment_id": "a3216a2a5f68d46d86f0b98bc9f3a15085de773f",
+      "log_sha256": "a6c0e3850e30f74290efaf392b5ebea8d06e89bc94010a33c073b54a394258eb"
+    }
+  ],
+  "retry_note": "Failed-job rerun remained queued; cancel returned that the workflow was already completed. A fresh Pages build was then requested through the Pages API. Both actual deploy attempts timed out.",
+  "live_readback_at_cutoff": {
+    "url": "https://mominc.online/hive/CURRENT_STATUS.json",
+    "http_status": 200,
+    "as_of": "2026-12-06",
+    "checkpoint": "COHESIVE"
+  },
+  "repository_bytes": {
+    "prior_release": 2816309035,
+    "this_release": 2819259687
+  },
+  "first_uploaded_artifact_bytes": 1566124428,
+  "next_action": "A new evidence checkpoint commit creates a fresh Pages deployment identifier. Runtime wheel bytes and accepted scope remain unchanged."
+}
