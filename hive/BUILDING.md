@@ -42,6 +42,13 @@ python tools/check_hive.py
 python tools/gen_game_packs.py
 ```
 
+Hosting limit (8 Dec 2026): GitHub Pages publishes the whole repository and
+rejects artifacts over 1 GB. At 1.57 GB, deployments for `a3216a2a` and `f75be7f5`
+timed out in `syncing_files`. Superseded APKs and unused videos moved to the
+`site-archive-20261208` GitHub Release, byte-identical with checksums. Keep
+superseded binaries in Releases, not in the site tree. Every generated page footer
+shows `Build <source commit> · <UTC date>`.
+
 Keep the tracked `hive/updates/` directory: the builder includes those records
 without rewriting the original vault or treating its proposals as measurements.
 The existing site's `AGENTS.md` requires game-pack regeneration before publication.

@@ -13,7 +13,9 @@ import math
 import posixpath
 import re
 import shutil
+import subprocess
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
@@ -28,6 +30,9 @@ ORIGIN = 'https://mominc.online'
 GITHUB = 'https://github.com/MomInc-MBS/mominc-mbs.github.io'
 GITHUB_BLOB = GITHUB + '/blob/main'
 RAW = 'https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main'
+# Source commit the pages were built from, plus build date (UTC).
+STAMP = (subprocess.run(['git', 'rev-parse', '--short=8', 'HEAD'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+         + ' · ' + datetime.now(timezone.utc).strftime('%Y-%m-%d'))
 LABELS = {
     'index': 'Index', 'framework': 'Framework', 'topic': 'Topic',
     'research_path': 'Research path', 'frontier_path': 'Frontier path',
@@ -278,7 +283,7 @@ def main():
 <button class="menu-button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation">Menu</button></header>
 <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>{navlinks}<a href="{BASE}explore/">Browse all pages</a><a href="{BASE}graph/">Interactive graph</a></nav>
 {content}
-<footer class="footer"><a class="footer-brand" href="{BASE}">HIVE <span>/ Framework 0.2 · Coder directions 0.4</span></a><span>Prepared for Ian Myers · 20 Nov 2026</span><div><a href="{source_url(latest_research)}" download>Research update</a><a href="{source_url(current_coder)}" download>Coder packet · 0.4</a><a href="{BASE}downloads/HIVE_Framework_Research_Vault.zip" download>Original vault · 0.2</a><a href="{BASE}llms.txt">Agent reference</a><a href="{GITHUB_BLOB}{BASE}README.md">Read on GitHub</a><a href="https://mominc.online/tv/">MOM Inc.</a></div></footer>
+<footer class="footer"><a class="footer-brand" href="{BASE}">HIVE <span>/ Framework 0.2 · Coder directions 0.4</span></a><span>Prepared for Ian Myers · 20 Nov 2026</span><span class="build-stamp">Build {STAMP}</span><div><a href="{source_url(latest_research)}" download>Research update</a><a href="{source_url(current_coder)}" download>Coder packet · 0.4</a><a href="{BASE}downloads/HIVE_Framework_Research_Vault.zip" download>Original vault · 0.2</a><a href="{BASE}llms.txt">Agent reference</a><a href="{GITHUB_BLOB}{BASE}README.md">Read on GitHub</a><a href="https://mominc.online/tv/">MOM Inc.</a></div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div></body></html>'''
 
     OUT.mkdir(exist_ok=True)
