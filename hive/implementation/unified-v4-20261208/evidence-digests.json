@@ -1,0 +1,107 @@
+{
+  "schema": "hive-local-evidence-digests-v1",
+  "as_of": "2026-12-08",
+  "scope": "Project-relative identifiers and byte hashes of retained local evidence; raw private command paths and run IDs are not exported.",
+  "files": {
+    "FINAL_RUNTIME_HANDOFF.md": {
+      "sha256": "1a922130a88276282e97c5a78c35a75d0b82e59eb7fdad6add6327e00b96dd8f",
+      "bytes": 20225
+    },
+    "final-runtime-handoff.json": {
+      "sha256": "df8f5fc3792c984b7a47161eedae3a78e83a6063680b95ff1399b07ecab78064",
+      "bytes": 50556
+    },
+    "CORE_FINAL_RECHECK.md": {
+      "sha256": "2a6c224e8c550eb1f242b8d7f9c75e57f1f6d35cde393e13007484cca378f72b",
+      "bytes": 10628
+    },
+    "SELECTION_RECHECK.md": {
+      "sha256": "c608d401ec6bac3651e49549423b643ce1ea822b1579009b059b8671dd333912",
+      "bytes": 14437
+    },
+    "SELECTION_REPAIR.md": {
+      "sha256": "d3fd551d84f7c09ce5cf2e43afadad6f5e72b141813cdbeea9038dba9dcb6bb0",
+      "bytes": 7897
+    },
+    "SELECTION_REPAIR_RECHECK.md": {
+      "sha256": "8360149679535f4080cfb7a68d914e675fbd6601319a8f9bacdf34c3519e18ec",
+      "bytes": 12132
+    },
+    "CATALOG_POLISH.md": {
+      "sha256": "0c9ced9d3a52551183a2ac246589040788e991a98b63675a90abac974769b5b3",
+      "bytes": 7615
+    },
+    "INTEGRATION_RECHECK.md": {
+      "sha256": "77552c5c6c93e6e8eb00a76090c76d9485956a38dd7adfc8ec374aeaa01f0b7c",
+      "bytes": 12827
+    },
+    "EXECUTION_REVIEW.md": {
+      "sha256": "bb532c8ce8832e369d03fd71907a538d7de895ba1389db2920729a480dc19b66",
+      "bytes": 19979
+    },
+    "COVERAGE_RECONCILIATION.md": {
+      "sha256": "1fde8ed8d45efba426da942f55b54b25c9601c87569c08af4cdc1c81557e47a4",
+      "bytes": 12661
+    },
+    "COVERAGE_RECHECK.md": {
+      "sha256": "27b84ffccefdfb19b70a23b155d85331973884782007227dd122b37ca3257875",
+      "bytes": 12389
+    },
+    "COVERAGE_REPAIR.md": {
+      "sha256": "a6ef113cd73cc8ad0eb5ba1d3e4c42aea519c8e48f2e234cc216e9ff08cb361a",
+      "bytes": 3373
+    },
+    "COVERAGE_FINAL_RECHECK.md": {
+      "sha256": "fa6551761959d45c11e93d74d23b2a4a3abb15d6608d76fc90ed693b49c232fc",
+      "bytes": 3419
+    },
+    "PACKAGE_FINAL.md": {
+      "sha256": "21d78d32b5c83d4f920d54b32f550603939cd32dd8b07b74ecbff840567c2c7d",
+      "bytes": 7621
+    },
+    "PACKAGE_ACCEPTED.md": {
+      "sha256": "3d88def774b0768fb04588ae078d1d319daefa77cbd1908bf6dde1042cf46f14",
+      "bytes": 13111
+    },
+    "PACKAGE_CURRENT.md": {
+      "sha256": "60d270a89c237aa67efcafb7a517cac48444de3f79b8e9e08b3681b36aa26e58",
+      "bytes": 9150
+    },
+    "coverage-detachment-repair-pytest.txt": {
+      "sha256": "47484d6f7040b47af796518ee95a54f4d27e8e08b77ec296c600295b43ec2648",
+      "bytes": 694
+    },
+    "scoped-id-reconciliation.json": {
+      "sha256": "f23aaf5b24b6b4bd0c11809ac1487e9a241c3dbff5d7db4b0e7972c0132a3829",
+      "bytes": 134036
+    },
+    "e2e-receipt-fix-20261208-1219/report.json": {
+      "sha256": "e9c713c7f71ee5c9a9f2ccb4a0139b3d3091a29e660a4d1468cf06031d24d21a",
+      "bytes": 14144
+    },
+    "final-package-20261208-051816-coverage-fixed/build-result.json": {
+      "sha256": "800aae8d5abd2c33daf843cd3dc9b8e3c3b221c2cf6efbcb60f5dc3723588946",
+      "bytes": 4134
+    },
+    "final-package-20261208-051816-coverage-fixed/acceptance-result.json": {
+      "sha256": "0aa1ae710971869ff2be1c7c303caf293fe308add456f86843acd1477bc165e3",
+      "bytes": 11545
+    },
+    "final-package-20261208-051816-coverage-fixed/commands.json": {
+      "sha256": "c13614c137f4d33c9d41eea59df91f85b74b523b673ff0f5fac33b321a93db0c",
+      "bytes": 31104
+    },
+    "final-package-20261208-051816-coverage-fixed/source-before.json": {
+      "sha256": "2201c2c62a1018f945d3b475ccd117b7e60ba661146b08bb75e5f34365f37d15",
+      "bytes": 22024
+    },
+    "final-package-20261208-051816-coverage-fixed/source-after.json": {
+      "sha256": "2201c2c62a1018f945d3b475ccd117b7e60ba661146b08bb75e5f34365f37d15",
+      "bytes": 22024
+    },
+    "final-package-20261208-051816-coverage-fixed/negative-control-old-accepted-wheel.json": {
+      "sha256": "2f7e440a07d491ca1ffdb88916ea6412b2e0aa8f0ae8e39230d4cbcb4285d4bb",
+      "bytes": 205
+    }
+  }
+}

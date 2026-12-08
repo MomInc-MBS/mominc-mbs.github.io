@@ -1,0 +1,363 @@
+{
+  "schema": "hive-deterministic-runtime-public-v1",
+  "as_of": "2026-12-08",
+  "status": "SCOPED_DETERMINISTIC_ENGINEERING_ACCEPTED",
+  "scope": "Deterministic local source runtime and evidence handoff; not whole Unified Spec v4 or product-runtime acceptance",
+  "completed_scope": "Bounded deterministic runtime source, retained-selection repair, coverage F1 repair and corrected offline installed engineering package delivered and accepted on stated synthetic fixture scopes",
+  "source": {
+    "head": "561aa33f0887cd6b1d135939e04327a4ba83fd87",
+    "branch": "build/prototype",
+    "dirty_overlay": true,
+    "identity": "per_file_hashes_not_head_alone"
+  },
+  "u_tally": {
+    "implemented_verified": 0,
+    "partial": 23,
+    "planned": 2,
+    "blocked": 0,
+    "unknown": 2,
+    "total": 27
+  },
+  "u_rows": [
+    {
+      "id": "U01",
+      "theme": "Bootstrap (budget/provider/index/merge/topology)",
+      "status": "partial",
+      "evidence": "dispatch_gate.py, usage_ledger.py, governor.py",
+      "residual": "no source index / topology record"
+    },
+    {
+      "id": "U02",
+      "theme": "Identity and object model",
+      "status": "partial",
+      "evidence": "Current slot registry + explicit legacy alias helper; scoped-id-reconciliation.json: plain21/Greek42/starship42 aliases, all21 targets roundtrip, zero alias failures/casefold collisions; no declaration collisions in bounded scan",
+      "residual": "Full object model; Store-wide persisted legacy record-ID to slot migration/unmapped report NOT_INSPECTED"
+    },
+    {
+      "id": "U03",
+      "theme": "Task contract / taxonomy / decomposition",
+      "status": "partial",
+      "evidence": "pantheon_contracts.validate_task_contract; configs/pantheon-capabilities.yaml",
+      "residual": "decomposition unverified"
+    },
+    {
+      "id": "U04",
+      "theme": "Recipe identity / fingerprints / requalification",
+      "status": "partial",
+      "evidence": "qualification_fingerprint/run_fingerprint; selection_pipeline.freeze/frozen; pantheon_runtime._fingerprints",
+      "residual": "requalification unverified"
+    },
+    {
+      "id": "U05",
+      "theme": "Zero-model operators first-class",
+      "status": "partial",
+      "evidence": "Six deterministic operators wired into existing work_orders executor with S08 policy and S05 exact checks; replacement E2E 4/4",
+      "residual": "Synthetic scoped engineering; capability qualification UNKNOWN"
+    },
+    {
+      "id": "U06",
+      "theme": "Durable effects / revisions / recovery",
+      "status": "partial",
+      "evidence": "Existing task_control/work_orders; deterministic E2E checkpoint, STOP, restart, explicit resume, byte-preserving inspection and no-effect replay",
+      "residual": "General durable-effect recovery and full product acceptance unproven"
+    },
+    {
+      "id": "U07",
+      "theme": "Dependency order",
+      "status": "planned",
+      "evidence": "structural/schedule only (SPEC 7.1)",
+      "residual": "no proof by design"
+    },
+    {
+      "id": "U08",
+      "theme": "Permissions / egress / sandbox / risk",
+      "status": "partial",
+      "evidence": "Scoped S08 receipts are authenticated before preparation and again at dispatch/effect boundaries in the existing work_orders executor; R0/R1 deterministic synthetic checks passed",
+      "residual": "full sandbox/egress unverified"
+    },
+    {
+      "id": "U09",
+      "theme": "Global halt / safe mode",
+      "status": "partial",
+      "evidence": "Static current context_policy.py:98,233-241,268 provides Store-wide STOP emergency stop; cli.py:277-279,585-590 exposes controls. Pantheon halt --stop writes same Store STOP; scoped E2E exercises refusal until explicit reset",
+      "residual": "Full V4 6.5 / V3 7.1 global safe-mode, safe drain, lease reconciliation, last-known-good healthy restart, no night/model effects and fresh-grant reset not verified. Earlier audit searched too few modules."
+    },
+    {
+      "id": "U10",
+      "theme": "Resource admission / protected / night",
+      "status": "partial",
+      "evidence": "resource_leases.py present",
+      "residual": "admission policy end-to-end unverified"
+    },
+    {
+      "id": "U11",
+      "theme": "Telemetry / budgets / context economics",
+      "status": "partial",
+      "evidence": "usage_ledger.py; report cites T19 PASS",
+      "residual": "T50 / real budgets unverified"
+    },
+    {
+      "id": "U12",
+      "theme": "Evidence markers / claims / dream boundary",
+      "status": "partial",
+      "evidence": "immutable learning_records.py; read-only learning_status.py",
+      "residual": "MOM anchor claims/auth gated (forbidden)"
+    },
+    {
+      "id": "U13",
+      "theme": "Verifier registry / calibration / independence",
+      "status": "partial",
+      "evidence": "pantheon_verification.py + configs/pantheon-verifiers.yaml, verify_sig",
+      "residual": "calibration/independence unverified"
+    },
+    {
+      "id": "U14",
+      "theme": "Selection / switching / exploration",
+      "status": "partial",
+      "evidence": "Typed selection bridge + final retained-authentication/cost/lock-time state repair independently accepted:21passed282.64s on pinned final source",
+      "residual": "Three retained P3 concurrency/trust notes; no concurrent-process qualification, real exploration or natural-learning measurement"
+    },
+    {
+      "id": "U15",
+      "theme": "Baselines / trial / promotion integrity",
+      "status": "partial",
+      "evidence": "Frozen trial/fixture activation/reuse/rollback plus retained-selection repair scoped acceptance; no forged retained report/cost accepted in final21 tests",
+      "residual": "No natural-learning gain, independent held-out product evaluation or general promotion qualification"
+    },
+    {
+      "id": "U16",
+      "theme": "Capability coverage / product eval",
+      "status": "partial",
+      "evidence": "Pure coverage37UNKNOWN/NONE,338ineligible,48/15/12+3inventory with48UNMAPPED. InitialF1review189pass1fail preserved;rootrepair218pass;independent unchangedF1source1pass+installedtrue/true+oldvenvfalse/false control accepted",
+      "residual": "Owner associations/authenticated query-only registry and product qualification remain unproven; no whole capability qualified"
+    },
+    {
+      "id": "U17",
+      "theme": "Catalog / acquisition / retirement",
+      "status": "partial",
+      "evidence": "Catalog338 candidates,1 material conflict; normalized120/218 hints; all installation not_observed/ineligible; scoped150passed1deselected after P3 polish",
+      "residual": "Registry associations unknown in saved report; no actual acquisition/load/retirement or runtime eligibility from metadata"
+    },
+    {
+      "id": "U18",
+      "theme": "Compositions and aggregation",
+      "status": "partial",
+      "evidence": "compositions.py improve/rollback/choose + reuse_kind",
+      "residual": "aggregation unverified"
+    },
+    {
+      "id": "U19",
+      "theme": "Memory lifecycle / forgetting / provenance",
+      "status": "unknown",
+      "evidence": "memory_store.py present (modified)",
+      "residual": "behavior unproven"
+    },
+    {
+      "id": "U20",
+      "theme": "Observer loop / compounding / research",
+      "status": "partial",
+      "evidence": "learning_status read-only projection; compositions.improve",
+      "residual": "no measured effect"
+    },
+    {
+      "id": "U21",
+      "theme": "Shell / world feed / onboarding",
+      "status": "partial",
+      "evidence": "TUTORIAL_ACTS.md: offline guide12 ordered acts with qualified IDs, pack-derived labels and seven controls; scoped guide tests retained in catalog final150-run",
+      "residual": "No complete world feed, GUI/personalization persistence or interactive product onboarding; completion not tracked"
+    },
+    {
+      "id": "U22",
+      "theme": "Release / installer / Windows ops / repro",
+      "status": "partial",
+      "evidence": "Current57a2wheel accepted:48installedprocesses(46workflow+2F1identity/probe),8blocks,180files184RECORD23resources,214before/aftermatchingpins. Historical5843/368wheels retained",
+      "residual": "Full release/Windows operational qualification,second-device compatibility and clean-source release remain unproven;dirtyoverlay"
+    },
+    {
+      "id": "U23",
+      "theme": "Self-change policy / adaptation",
+      "status": "partial",
+      "evidence": "no-promotion pipes (pantheon_policy, selection revert)",
+      "residual": "adaptation loop unverified"
+    },
+    {
+      "id": "U24",
+      "theme": "Retention / removal / MOM protection",
+      "status": "planned",
+      "evidence": "DEC-28 referenced only",
+      "residual": "real MOM anchor/auth out of scope"
+    },
+    {
+      "id": "U25",
+      "theme": "Weight foundry / adapter runtime",
+      "status": "partial",
+      "evidence": "Catalog and pure coverage report separate metadata from installed/load/eligibility evidence",
+      "residual": "No real weight load/adapter/foundry acceptance; supplied registry snapshot seam is UNVERIFIED only"
+    },
+    {
+      "id": "U26",
+      "theme": "Portability / devices / runtime delegation",
+      "status": "partial",
+      "evidence": "task_packet.py portable render",
+      "residual": "second-device adapter absent"
+    },
+    {
+      "id": "U27",
+      "theme": "Sensing / multimodal",
+      "status": "unknown",
+      "evidence": "src/hive/sensing/{adapter,episode,schema}.py present",
+      "residual": "behavior unread"
+    }
+  ],
+  "evidence": [
+    {
+      "scope": "Core source regression before later S05/selection repairs",
+      "report": "build/unified-v4-20261208/CORE_FINAL_RECHECK.md",
+      "result": "182passed241.10s, no fail/skip/xfail",
+      "limit": "Audited no fixture git/network. Not a final full-suite rerun after every subsequent edit; source drift documented"
+    },
+    {
+      "scope": "S05 duplicate-verdict parent repair",
+      "result": "24passed",
+      "provenance": "Parent supplied targeted evidence; later4-pass E2E confirms the exact active-verdict regression",
+      "limit": "Narrow repair, not a broad suite"
+    },
+    {
+      "scope": "Corrected deterministic CLI source journey",
+      "report": "build/unified-v4-20261208/e2e-receipt-fix-20261208-1219/report.json",
+      "result": "4selected4executed4passed exit0;8 unrelated discovered tests filtered",
+      "details": "Six operators; checkpoint/STOP/restart/explicit resume/read-only/replay; exactly6activeS05 verdicts and6S08 receipts; wrong reference REF acceptance false;2steps exactly2verdicts",
+      "limit": "Tools-only CLI synthetic fixture; no browser/physical device/model"
+    },
+    {
+      "scope": "Final retained-selection repair",
+      "report": "build/unified-v4-20261208/SELECTION_REPAIR_RECHECK.md",
+      "result": "21passed282.64s nofail/skip/xfail;finalhashes identical before/after",
+      "details": "10 original independent +5parent history +4reviewer +author priorfailure +corrected relocated-layout fixture; overlapping counts not totalled",
+      "limit": "Three P3 concurrency/trust notes; no concurrent-process qualification; relocated-layout copy is not real wheel"
+    },
+    {
+      "scope": "Catalog P3 polish",
+      "report": "build/unified-v4-20261208/CATALOG_POLISH.md",
+      "result": "150passed1deselected26.89s,0xfail/failed",
+      "details": "338candidates1conflict;120primary-listing-checked/218needs-recheck normalized hints; all ineligible/not_observed",
+      "limit": "Existing Store reader deliberately deselected; metadata checks do not prove installation, license/runtime qualification"
+    },
+    {
+      "scope": "Bounded static IDs and aliases",
+      "report": "build/unified-v4-20261208/scoped-id-reconciliation.json",
+      "result": "36files1500917bytes;0duplicate declarations;0invalid qualified declarations;65ambiguous suffixes;all explicit alias roundtrips pass",
+      "limit": "No Store read or full historical census; not a test suite"
+    },
+    {
+      "scope": "Pure coverage implementation",
+      "report": "build/unified-v4-20261208/COVERAGE_RECONCILIATION.md",
+      "artifact": "build/unified-v4-20261208/coverage-reconciliation.json",
+      "result": "Original implementation90passed1deselected14.85s; initial independent189passed1failed F1; historical prior5debsource evidence",
+      "details": "37UNKNOWN/NONE;338ineligible/1conflict;6operators,6fixturefiles,52listedcases;3narrowchecker candidates;48/15/12+3inventory,all48UNMAPPED;97catalogrowslackunambiguouscategoryhint",
+      "limit": "Current source7727 includes detachment repair; use COVERAGE_REPAIR.md for218-pass evidence. Saved public report metadata unchanged; no fixture cases executed or registry snapshot supplied."
+    },
+    {
+      "scope": "Prior replacement installed package (historical as-of acceptance)",
+      "report": "build/unified-v4-20261208/PACKAGE_ACCEPTED.md",
+      "build_receipt": "build/unified-v4-20261208/final-package-20261208-045717-accepted/build-result.json",
+      "acceptance_receipt": "build/unified-v4-20261208/final-package-20261208-045717-accepted/acceptance-result.json",
+      "result": "ACCEPTED bounded engineering package;46real installed subprocesses,allreturncodesmatch expected;acceptancepassedtrue;PYTHONPATHabsent",
+      "details": "External fresh offline system-site-packages venv;180source/configfiles,184RECORD,23resources,214source manifest;sourcebefore/after byte-identical. Sixoperators/checkpointSTOPresume/exact6S05+6S08+6issueevents/read-onlybytesmtime/noWALSHM/replay/wrongREF/trialsfixtureactivate-reuse-rollback/coverageintegrated==standalone",
+      "limit": "Accepted only for prior as-of source;5843wheel lacks F1detachment repair and is not equivalent to current7727source. Public synthetic scope;qualificationUNKNOWN;natural learning false."
+    },
+    {
+      "scope": "Coverage F1 detachment repair",
+      "report": "build/unified-v4-20261208/COVERAGE_REPAIR.md",
+      "review_report": "build/unified-v4-20261208/COVERAGE_RECHECK.md",
+      "log": "build/unified-v4-20261208/coverage-detachment-repair-pytest.txt",
+      "result": "218passed59.58s,exit0,noskip/xfail",
+      "details": "One-line deepcopy of operator tool metadata;original regression7083...unchanged;28author+190reviewer cases;prior189pass1fail preserved",
+      "limit": "Accepted by separate independent original F1source1pass and installedtrue/trueprobe;prioroldvenvfalse/falsenegativecontrol. Source218andinstalled48areseparate scopes."
+    },
+    {
+      "scope": "Independent final coverage F1 recheck",
+      "report": "build/unified-v4-20261208/COVERAGE_FINAL_RECHECK.md",
+      "result": "Original unchanged F1sourcecase1passed;installedprobe true/true;oldvenvnegativecontrolfalse/false with unchanged oldmodulebytes",
+      "limit": "Exact coverage output-detachment fix only;root218suite not repeated by reviewer;O.list_tools itself remains shallow in frozen core"
+    },
+    {
+      "scope": "Current corrected installed engineering package",
+      "report": "build/unified-v4-20261208/PACKAGE_CURRENT.md",
+      "build_receipt": "build/unified-v4-20261208/final-package-20261208-051816-coverage-fixed/build-result.json",
+      "acceptance_receipt": "build/unified-v4-20261208/final-package-20261208-051816-coverage-fixed/acceptance-result.json",
+      "result": "48installedprocesses=46workflow+2identity/F1probe;all expected0;8passedblocks;firstattemptPASS",
+      "details": "Currentwheel57a2...;180code/config,184ZIP/RECORD,23resources;214sourcebefore/afterbyteequal;rootverifiedallcurrentpins;onlycoverage.py/RECORDchangedfrom5843wheel",
+      "limit": "Public synthetic engineering scope only;no whole-v4/capability qualification,cleanrelease,naturallearning,multiprocessorseconddeviceacceptance. Notaddedtosourcepytestcounts."
+    }
+  ],
+  "historical_failures_and_exceptions": [
+    {
+      "report": "build/unified-v4-20261208/SELECTION_RECHECK.md",
+      "result": "Original48pass1fail and independent3pass7fail; retained findings preserved; scoped P1/P2 repaired in later final21-pass review"
+    },
+    {
+      "report": "build/unified-v4-20261208/SELECTION_REPAIR.md",
+      "result": "Original repair10pass113.46s used prior bridgeccb8bae.../SP8d131...; intermediate52pass1fail418.09s retained; parent targeted6pass74.64s; not totals"
+    },
+    {
+      "report": "build/unified-v4-20261208/CORE_FINAL_RECHECK.md",
+      "result": "Original3pass1fail E2E duplicate-verdict defect retained; later4pass receipt supersedes for narrow repair"
+    },
+    {
+      "report": "build/unified-v4-20261208/INTEGRATION_RECHECK.md",
+      "result": "Early185-pass batch used prohibited temporary fixture git commits and loopback stub servers. Procedural exception retained; not repeated/counted as compliant final evidence"
+    },
+    {
+      "report": "build/unified-v4-20261208/EXECUTION_REVIEW.md",
+      "result": "Prior execution review c16b... failed provider cyberfilter before finalization; saved findings useful, run not accepted"
+    },
+    {
+      "report": "build/unified-v4-20261208/PACKAGE_ACCEPTED.md",
+      "result": "Package harness attempt1 failed own-script sys.path assertion before any CLI/Store; attempt2 queried S05 issue events by job instead of owner verdict key. Both retained; harness corrections preserved product assertions; attempt3 passed46processes."
+    },
+    {
+      "report": "build/unified-v4-20261208/COVERAGE_RECHECK.md",
+      "result": "Initial independent189pass1failF1,author28/28;output nested operator metadata aliased live process registry. Original failure retained, original test unchanged;rootone-line repair218pass59.58s. Prior5843wheel accepted beforeF1 and now historical."
+    }
+  ],
+  "qualification": "UNKNOWN",
+  "whole_unified_v4_accepted": false,
+  "natural_learning_acceptance": false,
+  "runtime_activated_by_publication": false,
+  "pending_scoped_build_gates": [],
+  "coverage": {
+    "capabilities": 26,
+    "systems": 11,
+    "readiness": "UNKNOWN",
+    "authority": "NONE",
+    "catalog_candidates": 338,
+    "material_conflicts": 1,
+    "eligible": 0,
+    "historical_capability_associations_unmapped": 48,
+    "live_registry_snapshot": "not_supplied"
+  },
+  "selection_limits": [
+    "Possible error after a legitimately committed report during concurrent close.",
+    "Concurrent runners may produce a negative incremental active-time delta.",
+    "Historical status relies on trusted owner-journal authenticity."
+  ],
+  "runtime_constraint": "one_process_per_store",
+  "remaining_gates": [
+    "Filed V2/UA and T17-T18 definitions; AX fallback does not reconstruct missing definitions.",
+    "Persisted record migration and unmapped-record audit.",
+    "Full safe-mode/drain/reconciliation/healthy last-known-good/no-night behavior.",
+    "Owner associations and authenticated live registry, calibrated independent product qualification.",
+    "Natural-learning gain, current real model eligibility/load, weights/foundry, OBS margin, second device, MOM anchor acceptance.",
+    "Full world feed, GUI, persisted personalization/onboarding, retention/removal and unaudited memory/sensing behavior.",
+    "Clean-source release, full Windows operations, R2/R3/model recipes/RCP03+ and multiprocess qualification."
+  ],
+  "accounting": {
+    "deterministic_operators_declared_model_calls": 0,
+    "cli_e2e_reported_model_tokens": 0,
+    "coding_provider_spend": null,
+    "unmeasured_executor_tokens": null,
+    "new_hive_model_calls_for_publication": 0
+  },
+  "publication_boundary": "Public code/resources and aggregate retained receipts only. No private Store, evaluator corpus, per-case holdout labels/results, model configuration, weights, credentials or character/agent memories."
+}

@@ -1,0 +1,33 @@
+{
+  "wheel_sha256": "57a2eab03f77f337292a2d8d3204285ac997db450f52bf74b8febc745f0aa36c",
+  "stale_wheel_sha256": "368770375d9d628dad67c0fc50cd20a6f9dbeacaffd3568f45fecf3eeb3b5d69",
+  "historical_accepted_wheel_sha256": "5843ccacb403cc08d48de750ab9b87b34c8910f654c712b2188d92069da28cad",
+  "changed_vs_accepted_manifest": [
+    "src/hive/pantheon_coverage.py"
+  ],
+  "wheel_vs_accepted": {
+    "differing": [
+      "hive/pantheon_coverage.py",
+      "hive_local-0.4.0.dev1.dist-info/RECORD"
+    ],
+    "entries": 184,
+    "one_line_replacement_reproduces_new_module": true
+  },
+  "head": "561aa33f0887cd6b1d135939e04327a4ba83fd87",
+  "branch": "build/prototype",
+  "dirty_pins_only": true,
+  "frozen_pins": {
+    "src/hive/pantheon_selection_bridge.py": "18fa1c7182851b417cad5c225b8d25b5ae08c0871dba5ef362544e4fb5a0c258",
+    "src/hive/selection_pipeline.py": "db33926faeb7661a27ae2a33c95c0be52d2753db8140f5617636302e9bb8e802",
+    "src/hive/pantheon_verification.py": "cd65f589e6d15401f42e888f8780eac4f0e82066a875b2cd680caff0171178fd",
+    "src/hive/work_orders.py": "47725be7d83b7a8b789eae3fa1b7436610a8bb46e64b3f559a8da0d19bbd325c"
+  },
+  "coverage_sha256": "7727dee2f0c5de51726fb505729640a1434f40dfd52ca46d66853a33937b890a",
+  "source_config_files_checked": 180,
+  "resource_files_checked": 23,
+  "record_entries_checked": 184,
+  "source_before_after_equal": true,
+  "source_manifest_entries": 214,
+  "source_manifest_sha256": "2201c2c62a1018f945d3b475ccd117b7e60ba661146b08bb75e5f34365f37d15",
+  "publication_current_pins_verified": 214
+}

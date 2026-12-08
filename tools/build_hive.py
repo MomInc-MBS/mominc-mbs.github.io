@@ -129,12 +129,12 @@ def main():
                      f'<a href="{url(latest_implementation)}">Read readiness evidence</a></p></section>')
     if latest_pointer := release.get('latest_verified'):
         latest = json.loads((OUT / latest_pointer['publication_manifest']).read_text(encoding='utf-8'))
-        release_block += (f'<section class="release-pointer"><h2>Latest verified engineering: {esc(latest["runtime_version"])}</h2>'
+        release_block += (f'<section class="release-pointer"><h2>Earlier verified engineering: {esc(latest["runtime_version"])}</h2>'
                           f'<p><strong>{esc(latest["status"])}</strong> · {esc(latest.get("evidence_scope", "Synthetic development evidence"))}. '
                           f'Level A remains not accepted; Level B untested; no policy promotion.</p>'
                           f'<p>Runtime SHA-256: <code>{esc(latest["runtime_source_sha256"])}</code><br>'
                           f'Download SHA-256: <code>{esc(latest["download_sha256"])}</code></p>'
-                          f'<p><a href="{url(nodes[latest_pointer["note_id"]])}">Read the latest verified result</a> · '
+                          f'<p><a href="{url(nodes[latest_pointer["note_id"]])}">Read the dated engineering result</a> · '
                           f'<a href="{BASE}{latest["download"]}" download>Download {esc(latest["runtime_version"])}</a> · '
                           f'<a href="{BASE}{latest_pointer["publication_manifest"]}">Publication manifest</a></p></section>')
     # One authoritative current-status record drives every "current" pointer (home, STATUS, llms.txt, manifest).
@@ -152,7 +152,7 @@ def main():
                      f'<p><a href="{BASE}CURRENT_STATUS.json">Authoritative status record</a></p></section>') + release_block
     navigation = list(NAV)
     if latest_pointer and latest_pointer['note_id'] not in {key for key, _ in navigation}:
-        navigation.insert(2, (latest_pointer['note_id'], f'Latest engineering · {latest["runtime_version"]}'))
+        navigation.insert(2, (latest_pointer['note_id'], f'Earlier engineering · {latest["runtime_version"]}'))
     if checkpoint and checkpoint['note_id'] not in {key for key, _ in navigation}:
         navigation.insert(1, (checkpoint['note_id'], 'Current results'))
     implementation_node = nodes[checkpoint['note_id']] if checkpoint else (nodes[latest_pointer['note_id']] if latest_pointer else latest_implementation)
@@ -365,7 +365,7 @@ def main():
                             objective_intro + '<section class="home-section evidence-section implementation-update">', 1)
     if latest_pointer:
         latest_intro = (f'<section class="home-section evidence-section implementation-update">'
-                        f'<div><p class="eyebrow">LATEST VERIFIED ENGINEERING / {esc(latest["runtime_version"])}</p>'
+                        f'<div><p class="eyebrow">EARLIER VERIFIED ENGINEERING / {esc(latest["runtime_version"])}</p>'
                         f'<h2>{esc(latest.get("headline", "Exact tools. Bounded feedback."))}</h2>'
                         f'<p>{esc(latest.get("summary", "The opt-in P2 candidate abstains when its required exact tool cannot run. Its saved decisions and feedback are checked again on replay."))}</p>'
                         f'<a class="button dark" href="{url(nodes[latest_pointer["note_id"]])}">Read results and limits</a></div>'
@@ -378,7 +378,7 @@ def main():
                             f'<div><p class="eyebrow">CURRENT RESULTS / {esc(current_status["as_of"])}</p>'
                             f'<h2>{esc(checkpoint["title"])}</h2><p>{esc(checkpoint["summary"])}</p>'
                             f'<a class="button dark" href="{url(implementation_node)}">Read all findings and results</a></div>'
-                            f'<div class="evidence-key"><div><span class="badge neutral">{esc(checkpoint["status"])}</span>'
+                            f'<div class="evidence-key"><div><span class="badge neutral">{esc(label(checkpoint["status"]))}</span>'
                             f'<p>Measured outcomes, rejected outputs and unmeasured learning stay separate. Earlier evidence below retains its original source and scope.</p>'
                             f'<a href="{BASE}{checkpoint["publication_manifest"]}">Public release manifest</a></div></div></section>')
         home = home.replace('<section class="home-section evidence-section implementation-update">', checkpoint_intro + '<section class="home-section evidence-section implementation-update">', 1)
@@ -390,7 +390,7 @@ def main():
         if n['id'] in ('STATUS', 'RELEASES'):
             text += f' Frozen baseline {release["version"]}: {release["status"]}; Level A {release["level_a"]} ({release["level_a_attempted"]} attempted, {release["level_a_accepted"]} accepted); Level B {release["level_b"]}; candidate promotion false; runtime SHA-256 {release["runtime_source_sha256"]}; ZIP SHA-256 {release["download_sha256"]}.'
             if latest_pointer:
-                text += f' Latest verified engineering {latest["runtime_version"]}: {latest["status"]}; {latest.get("evidence_scope", "synthetic development")}, P2 quarantined, no useful-learning gain. Runtime SHA-256 {latest["runtime_source_sha256"]}; ZIP SHA-256 {latest["download_sha256"]}.'
+                text += f' Earlier verified engineering {latest["runtime_version"]}: {latest["status"]}; {latest.get("evidence_scope", "synthetic development")}, P2 quarantined, no useful-learning gain. Runtime SHA-256 {latest["runtime_source_sha256"]}; ZIP SHA-256 {latest["download_sha256"]}.'
         text = re.sub(r'[`#*|>]', '', text)
         search_records.append({k: n[k] for k in ['id', 'title', 'type', 'evidence_status', 'implementation_status']} | dict(url=url(n), text=re.sub(r'\s+', ' ', text), tags=n['tags']))
     write(OUT / 'search-index.json', json.dumps(search_records, ensure_ascii=False, separators=(',', ':')))
@@ -441,7 +441,7 @@ Older notes below keep their original claims and dates; they are history, not cu
 
 ## Reading rules
 
-{('- Latest verified engineering: /hive/notes/' + latest_pointer['note_id'] + '/. ' + latest['runtime_version'] + ': ' + latest['status'] + '. ' + latest.get('evidence_scope', 'Synthetic development evidence') + '. P2 quarantined; no beneficial-learning gain or promotion. Read the current result and remaining gates.') if latest_pointer else ''}
+{('- Earlier verified engineering: /hive/notes/' + latest_pointer['note_id'] + '/. ' + latest['runtime_version'] + ': ' + latest['status'] + '. ' + latest.get('evidence_scope', 'Synthetic development evidence') + '. P2 quarantined; no beneficial-learning gain or promotion. Read the dated result and remaining gates.') if latest_pointer else ''}
 - Current implementation evidence is at /hive/notes/STATUS/. It links experiments, capabilities, learning progress, gaps, decisions and release history.
 - Objective testing supplement: /hive/notes/OBJECTIVE/. Six Python and six data tasks, exact references and restart replay; public synthetic development, zero new HIVE model calls, P2 quarantined with no quality gain.
 - Frozen engineering baseline: /hive/notes/READINESS/. Shared video/isolated-code missions, H01–H11 synthetic smoke, independent validators and exact R1–R8 gate evidence. Zero new model calls. Read the gate verdict; fixture success is not fresh task acceptance or a sealed learning study. Genuine source inventories and new resource approvals remain required.
@@ -522,7 +522,7 @@ This overview is published from the same repository as the website. If a reader 
         published = json.loads((ROOT / publication_path.lstrip('/')).read_text(encoding='utf-8'))
         overview += f'- [Current engineering publication manifest]({RAW}{publication_path})\n'
         for rel in published.get('files', {}):
-            if rel.endswith(('.zip', '.mp4')):
+            if rel.endswith(('.zip', '.mp4', '.whl')):
                 overview += f'- [{Path(rel).name}]({RAW}{BASE}{quote(rel, safe="/")})\n'
     overview += ('\n## Reading the evidence\n\n'
                  'Keep the dates and scope of each report. Historical accepted experiments, later engineering checks, '

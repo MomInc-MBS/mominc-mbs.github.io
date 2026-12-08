@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIVE v4 deterministic runtime — 8 December 2026 · HIVE</title><meta name="description" content="The HIVE framework research vault: topics, evidence, experiments, decisions, and preserved source history.">
+<meta name="theme-color" content="#050403"><link rel="canonical" href="https://mominc.online/hive/notes/RUNTIMEV4/">
+<meta property="og:title" content="HIVE v4 deterministic runtime — 8 December 2026 · HIVE"><meta property="og:description" content="A framework for specialists that learn. An inspectable record of the research behind it.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://mominc.online/hive/notes/RUNTIMEV4/"><meta property="og:site_name" content="HIVE · MOM Inc."><meta name="twitter:card" content="summary">
+<link rel="alternate" type="text/markdown" href="https://mominc.online/hive/updates/HIVE_Deterministic_Runtime_2026-12-08.md" title="Read as Markdown"><link rel="sitemap" type="application/xml" href="https://mominc.online/hive/sitemap.xml">
+<link rel="icon" href="/hive/assets/hive.svg?v=3" type="image/svg+xml"><link rel="stylesheet" href="/hive/assets/hive.css?v=4"><link rel="stylesheet" href="/hive/assets/diagrams.css?v=4"><link rel="stylesheet" href="/hive/assets/research.css?v=2">
+<script defer src="/hive/assets/hive.js?v=4"></script></head>
+<body class=""><a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><a class="brand" href="/hive/" aria-label="HIVE home"><img src="/hive/assets/hive.svg?v=3" width="35" height="35" alt=""><span>HIVE<span class="brand-sub">RESEARCH VAULT</span></span></a>
+<nav class="topnav" aria-label="Primary"><a href="/hive/notes/FRAMEWORK/">Framework</a><a href="/hive/explore/">Explore</a><a href="/hive/graph/">Graph</a><a href="/hive/notes/RUNTIMEV4/">Implementation</a><a href="/hive/notes/CODER/">Coder directions</a></nav>
+<a class="search-trigger" href="/hive/search/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><span>Search the vault</span><kbd>/</kbd></a>
+<button class="menu-button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation">Menu</button></header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden><a href="/hive/notes/HOME/" >Start here</a><a href="/hive/notes/RUNTIMEV4/" aria-current=page>Current results</a><a href="/hive/notes/STATUS/" >Implementation status</a><a href="/hive/notes/CONNECTED/" >Earlier engineering · connected-goal-runner 033089b</a><a href="/hive/notes/READINESS/" >v0.3.0.dev4 readiness</a><a href="/hive/notes/INTEGRATION/" >Historical dev3 integration</a><a href="/hive/notes/WORKING/" >Video mission alpha</a><a href="/hive/notes/V03/" >v0.3 foundation</a><a href="/hive/notes/CONTROLLER/" >Adaptive controller - v0.2</a><a href="/hive/notes/PROTOTYPE/" >Local prototype - v0.1</a><a href="/hive/notes/ADAPTIVE/" >Latest research update</a><a href="/hive/notes/LANDSCAPE/" >External landscape · 22 Nov</a><a href="/hive/notes/WHOLE/" >Integrated design map</a><a href="/hive/notes/DIRECTION/" >Owner decisions · 22 Nov</a><a href="/hive/notes/KERNELS/" >Kernel comparison</a><a href="/hive/notes/METABASE/" >Base for later self-improvement</a><a href="/hive/notes/LIVEDEMO/" >Live local-model demo · 22 Nov</a><a href="/hive/notes/UNIFIED/" >Unified integration · 22 Nov</a><a href="/hive/notes/V04X/" >Autonomous experiment checkpoint · 23 Nov</a><a href="/hive/notes/ISOLATION/" >Evaluator isolation + lineage · 23 Nov</a><a href="/hive/notes/M1/" >M1 accepted · 24 Nov</a><a href="/hive/notes/M2/" >M2 accepted · 24 Nov</a><a href="/hive/notes/CODER/" >Coder directions · 0.4</a><a href="/hive/notes/FRAMEWORK/" >The framework</a><a href="/hive/notes/MAP/" >Research map</a><a href="/hive/notes/DECISIONS/" >Open decisions</a><a href="/hive/notes/EVIDENCE/" >Evidence &amp; disagreement</a><a href="/hive/notes/HISTORY/" >Previous work</a><a href="/hive/notes/ROADMAP/" >Build roadmap</a><a href="/hive/notes/ARCHIVE/" >Original documents</a><a href="/hive/explore/">Browse all pages</a><a href="/hive/graph/">Interactive graph</a></nav>
+<div class="doc-layout"><aside class="sidebar"><p class="eyebrow">THE RESEARCH</p><a href="/hive/notes/HOME/" >Start here</a><a href="/hive/notes/RUNTIMEV4/" aria-current=page>Current results</a><a href="/hive/notes/STATUS/" >Implementation status</a><a href="/hive/notes/CONNECTED/" >Earlier engineering · connected-goal-runner 033089b</a><a href="/hive/notes/READINESS/" >v0.3.0.dev4 readiness</a><a href="/hive/notes/INTEGRATION/" >Historical dev3 integration</a><a href="/hive/notes/WORKING/" >Video mission alpha</a><a href="/hive/notes/V03/" >v0.3 foundation</a><a href="/hive/notes/CONTROLLER/" >Adaptive controller - v0.2</a><a href="/hive/notes/PROTOTYPE/" >Local prototype - v0.1</a><a href="/hive/notes/ADAPTIVE/" >Latest research update</a><a href="/hive/notes/LANDSCAPE/" >External landscape · 22 Nov</a><a href="/hive/notes/WHOLE/" >Integrated design map</a><a href="/hive/notes/DIRECTION/" >Owner decisions · 22 Nov</a><a href="/hive/notes/KERNELS/" >Kernel comparison</a><a href="/hive/notes/METABASE/" >Base for later self-improvement</a><a href="/hive/notes/LIVEDEMO/" >Live local-model demo · 22 Nov</a><a href="/hive/notes/UNIFIED/" >Unified integration · 22 Nov</a><a href="/hive/notes/V04X/" >Autonomous experiment checkpoint · 23 Nov</a><a href="/hive/notes/ISOLATION/" >Evaluator isolation + lineage · 23 Nov</a><a href="/hive/notes/M1/" >M1 accepted · 24 Nov</a><a href="/hive/notes/M2/" >M2 accepted · 24 Nov</a><a href="/hive/notes/CODER/" >Coder directions · 0.4</a><a href="/hive/notes/FRAMEWORK/" >The framework</a><a href="/hive/notes/MAP/" >Research map</a><a href="/hive/notes/DECISIONS/" >Open decisions</a><a href="/hive/notes/EVIDENCE/" >Evidence &amp; disagreement</a><a href="/hive/notes/HISTORY/" >Previous work</a><a href="/hive/notes/ROADMAP/" >Build roadmap</a><a href="/hive/notes/ARCHIVE/" >Original documents</a><div class="sidebar-rule"></div><a href="/hive/explore/">Browse all 330 pages</a><a href="/hive/explore/?type=experiment">Experiments</a><a href="/hive/explore/?type=source">Primary sources</a><a href="/hive/explore/?type=legacy_catalog_entry">100-project catalog</a><a href="/hive/downloads/HIVE_Framework_Research_Vault.zip" download>Download original vault · 0.2</a><p class="sidebar-note">A proposal is a starting point.<br>Evidence decides what stays.</p></aside>
+<main id="main" class="doc-main"><div class="breadcrumb"><a href="/hive/">HIVE</a><span>/</span><a href="/hive/explore/?type=build">Local build</a><span>/</span><span>RUNTIMEV4</span></div>
+<div class="doc-meta"><span class="badge">Scoped engineering evidence</span><span class="badge neutral">Partial open</span></div><div class="doc-tools"><button class="copy-link" data-title="HIVE v4 deterministic runtime — 8 December 2026" data-id="RUNTIMEV4" data-series="HIVE v4 deterministic engineering (8 December 2026)">Copy reference</button><a href="/hive/updates/HIVE_Deterministic_Runtime_2026-12-08.md">Markdown source</a><a href="/hive/graph/?focus=RUNTIMEV4">View connections</a><button class="print-page">Print</button></div>
+<article class="prose"><h1 id="hive-v4-deterministic-runtime-8-december-2026">HIVE v4 deterministic runtime — 8 December 2026</h1>
+<p><strong>The bounded deterministic runtime and corrected installed package are accepted for their tested engineering scope.</strong> Six local operators now use HIVE's existing task executor, policy receipts, exact checks, checkpoints and fixture trials. The current wheel passed 48 installed command processes across eight check blocks.</p>
+<p>Full v4, whole-runtime and capability qualification remain incomplete. The 27 requirement rows reconcile to <strong>23 partial, 2 planned and 2 unknown; none is fully verified</strong>. All 26 capability rows and 11 system rows remain <strong>UNKNOWN</strong>, with authority <strong>NONE</strong>. There is no new natural-learning acceptance or production runtime activation.</p>
+<h2 id="downloads-and-evidence">Downloads and evidence</h2>
+<ul>
+<li><a href="/hive/downloads/hive_local-0.4.0.dev1-py3-none-any.whl">Corrected installable wheel — 0.4.0.dev1</a></li>
+<li><a href="/hive/downloads/HIVE_Runtime_Source_2026-12-08.zip">Exact packaged Python source and resources — inspection ZIP</a></li>
+<li><a href="/hive/downloads/HIVE_Runtime_Findings_2026-12-08.zip">Public findings and evidence projections — ZIP</a></li>
+<li><a href="/hive/implementation/unified-v4-20261208/INSTALL.md">Installation and query-only quickstart</a></li>
+<li><a href="/hive/implementation/unified-v4-20261208-publication.json">Publication manifest and download hashes</a></li>
+<li><a href="/hive/implementation/unified-v4-20261208/results.json">Machine-readable results, requirement rows and retained failures</a></li>
+<li><a href="/hive/implementation/unified-v4-20261208/installed-acceptance.json">Installed acceptance projection</a></li>
+<li><a href="/hive/implementation/unified-v4-20261208/coverage-reconciliation.json">37-row coverage report and candidate catalog</a></li>
+<li><a href="/hive/implementation/unified-v4-20261208/evidence-digests.json">Evidence digest register</a></li>
+</ul>
+<p>The wheel SHA-256 is <code>57a2eab03f77f337292a2d8d3204285ac997db450f52bf74b8febc745f0aa36c</code>. Its 184 ZIP entries contain 180 code/configuration payload files. The source ZIP preserves those 180 payloads byte for byte, with a manifest and README; it is an inspection layout, not a complete repository or historical test reproduction package.</p>
+<p>The source was a <strong>shared dirty overlay</strong> on branch <code>build/prototype</code>, HEAD <code>561aa33f0887cd6b1d135939e04327a4ba83fd87</code>. HEAD alone does not identify the accepted bytes. The 214-entry before/after source manifests match, and publication independently rehashed all 214 current entries. Installed trial identity is <code>installed_byte_snapshot</code>, with Git commit and dirty state both null. This is not a clean-source release or second-device qualification. Unrelated native adapters retain machine-specific source paths; their presence does not establish portability or grant access to those services.</p>
+<h2 id="delivered-behavior">Delivered behavior</h2>
+<p>The theme-neutral registry has 21 positions, 14 places and 9 domains. Qualified identities and explicit aliases keep plain, Greek and Starship labels cosmetic. Edition and level limits do not confer execution authority.</p>
+<p>Typed task and recipe contracts bind inputs, source fingerprints and frozen execution choices. Six deterministic operators—<strong>arith, pyast, lexrank, fields, contradict and docparse</strong>—reuse the existing <code>task_control</code> and <code>work_orders</code> executor, accounting, leases and journals. AST inspection does not execute programs; structured contradiction is not general factual truth; document parsing covers text, Markdown and HTML, without PDF/OCR.</p>
+<p>Scoped R0/R1 policy receipts default to denial, and S05 checks bind exact artifacts and references. A completed job, an accepted task and a qualified capability remain different states. A wrong reference produces REF and remains unaccepted. Six executed operators leave exactly six active S05 verdicts and six S08 receipts.</p>
+<p>The exercised CLI path supports checkpoint, STOP/held pause, process restart, explicit resume, read-only inspection and replay without new effects. Fixture recipe trials support freeze, run, inspect, activate, disjoint reuse and rollback. Authenticated retained reports, cumulative costs and admission under the writer lock are checked. These are public synthetic engineering fixtures, not natural-learning or general promotion evidence.</p>
+<p>The offline catalog contains 338 metadata candidates and preserves one material conflict. All remain ineligible, with installation <code>not_observed</code>. Its 120 listing-checked and 218 needs-recheck hints do not prove license verification, installation, weight loading or an authorized model route. The 12-act scripted guide exists; persisted preferences, completion tracking, full world feed, GUI and interactive onboarding remain incomplete.</p>
+<h2 id="evidence-and-its-limits">Evidence and its limits</h2>
+<p>These runs overlap or measure different things. <strong>Do not add them into one test total.</strong> This publication verifies their retained receipts and artifact identities; it does not claim to have rerun every historical source test.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Recorded result</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Audited core source regression</td>
+<td>182 passed in 241.10s; no failed, skipped or xfail</td>
+<td>Before later S05/selection changes; not a final broad suite for every subsequent edit.</td>
+</tr>
+<tr>
+<td>S05 duplicate-verdict repair</td>
+<td>24 passed</td>
+<td>Narrow parent repair; the corrected journey also checks verdict counts.</td>
+</tr>
+<tr>
+<td>Corrected source CLI journey</td>
+<td>4 selected, executed and passed; exit 0; 8 filtered</td>
+<td>Six operators, checkpoint/STOP/restart/resume, inspection, replay and wrong-reference refusal. Tools-only synthetic CLI cases.</td>
+</tr>
+<tr>
+<td>Retained-selection final recheck</td>
+<td>21 passed in 282.64s; no fail, skip or xfail</td>
+<td>Pinned source and unchanged original reproducer. Relocated-layout fixture is not installed-wheel acceptance.</td>
+</tr>
+<tr>
+<td>Catalog and guide polish</td>
+<td>150 passed, 1 deselected in 26.89s</td>
+<td>Metadata/privacy/resource/guide scope. Existing Store-reader case deliberately excluded.</td>
+</tr>
+<tr>
+<td>Coverage F1 repair</td>
+<td>218 passed in 59.58s</td>
+<td>One-line deep-copy fix; includes 28 author and 190 reviewer cases.</td>
+</tr>
+<tr>
+<td>Independent final F1 recheck</td>
+<td>Original source regression: 1 passed; installed probe true/true</td>
+<td>Historical installed negative control remains false/false; its bytes were unchanged.</td>
+</tr>
+<tr>
+<td>Corrected installed wheel</td>
+<td>48 processes, all expected exit 0; eight blocks; first attempt passed</td>
+<td>46 workflow commands plus two identity/F1 commands. Separate from source test counts.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The installed acceptance used a fresh external offline venv and existing PyYAML 6.0.3 through <code>--system-site-packages</code>, with no PYTHONPATH or editable install. It ran from an unrelated directory containing invalid local configs, so bundled defaults had to resolve correctly. Checks covered all six operators; STOP and explicit resume; exact verdict/receipt/event counts; Store bytes, size and mtimes; no new WAL/SHM; no-effect replay; REF refusal; trial activation/reuse/rollback; CLI/module coverage parity; and report detachment.</p>
+<p>The coverage defect allowed a returned nested metadata object to alias the process registry. The repaired wheel differs from historical <code>5843ccac…</code> only in <code>hive/pantheon_coverage.py</code> and RECORD. The original failing test was retained, then passed independently in source and against the corrected installed wheel. The earlier wheel's 46-process acceptance remains historical and does not establish equivalence to the corrected package.</p>
+<p>Deterministic operators declare zero model calls/spend and the corrected CLI runner reports zero model tokens. Executor tokens remain null where unmeasured. Those values do not measure coding-provider cost; final provider spend is unavailable. Publication adds no HIVE model inference, policy promotion or weight activation.</p>
+<h2 id="retained-failures-and-limitations">Retained failures and limitations</h2>
+<ul>
+<li>Original selection evidence included 3 passes/7 failures; an intermediate repair had 52 passes/1 failure. The later scoped repair does not erase either receipt.</li>
+<li>The first CLI journey exposed duplicate verdicts. Its failure remains recorded alongside the corrected 4-pass journey.</li>
+<li>The initial independent coverage review had 189 passes/1 failure. The 218-pass repair and independent source/installed confirmation address that specific F1.</li>
+<li>The older package harness failed first on its own <code>sys.path</code> assertion and then on an issue-event query using the wrong key. Corrected harness runs preserve the product assertions. The still-older <code>36877037…</code> wheel remains historical HOLD.</li>
+<li>An early 185-pass integration batch used prohibited loopback stubs and temporary fixture Git commits. It remains a procedural exception and is not counted as compliant final evidence. The audited 182-test run avoided those paths.</li>
+<li>An earlier execution review failed at the provider filter before finalization. Its saved findings are historical evidence, not an accepted review. Two canceled Grok attempts produced no accepted review.</li>
+</ul>
+<p>Three retained-selection P3 limitations remain: an error can follow a report legitimately committed just before a concurrent decision closes the run; concurrent runners could yield a negative incremental active-time delta; and historical status depends on trusted owner-journal authenticity. <strong>Use one process per Store.</strong> Concurrent-process qualification is absent.</p>
+<h2 id="u01u27-reconciliation">U01–U27 reconciliation</h2>
+<p>No whole requirement row is accepted by module tests alone. U09 is partial because Store-wide STOP/emergency controls exist; full safe mode is unverified. U21 is partial because the guide exists; full onboarding is incomplete.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+<th>Delivered evidence and remaining work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U01</td>
+<td>Partial</td>
+<td>Budget, provider and dispatch surfaces exist; full source index/topology record absent.</td>
+</tr>
+<tr>
+<td>U02</td>
+<td>Partial</td>
+<td>44 slots and explicit aliases; persisted record migration and unmapped-record audit uninspected.</td>
+</tr>
+<tr>
+<td>U03</td>
+<td>Partial</td>
+<td>Typed contracts and taxonomy; full decomposition unverified.</td>
+</tr>
+<tr>
+<td>U04</td>
+<td>Partial</td>
+<td>Fingerprints and frozen bindings; general requalification unproven.</td>
+</tr>
+<tr>
+<td>U05</td>
+<td>Partial</td>
+<td>Six operators through the existing executor; capability qualification UNKNOWN.</td>
+</tr>
+<tr>
+<td>U06</td>
+<td>Partial</td>
+<td>Scoped checkpoint/STOP/restart/replay; general effect recovery unproven.</td>
+</tr>
+<tr>
+<td>U07</td>
+<td>Planned</td>
+<td>Dependency schedule is a design obligation.</td>
+</tr>
+<tr>
+<td>U08</td>
+<td>Partial</td>
+<td>Scoped R0/R1 policy receipts; full sandbox, egress and R2/R3 unverified.</td>
+</tr>
+<tr>
+<td>U09</td>
+<td>Partial</td>
+<td>Store STOP exists; safe drain, reconciliation, healthy last-known-good restart, no-night effects and fresh-grant reset unverified.</td>
+</tr>
+<tr>
+<td>U10</td>
+<td>Partial</td>
+<td>Resource admission exists; real protected-workload and OBS margin unmeasured.</td>
+</tr>
+<tr>
+<td>U11</td>
+<td>Partial</td>
+<td>Usage accounting exists; full context economics and real budget result unverified.</td>
+</tr>
+<tr>
+<td>U12</td>
+<td>Partial</td>
+<td>Immutable claims/markers and exact checks; full dream/MOM boundary unaccepted.</td>
+</tr>
+<tr>
+<td>U13</td>
+<td>Partial</td>
+<td>Three narrow checker candidates; empirical calibration and independence unqualified.</td>
+</tr>
+<tr>
+<td>U14</td>
+<td>Partial</td>
+<td>Retained-selection repair accepted within synthetic scope; three P3 limits remain.</td>
+</tr>
+<tr>
+<td>U15</td>
+<td>Partial</td>
+<td>Frozen trials and authenticated retained cost/history; natural-learning gain and general promotion unproven.</td>
+</tr>
+<tr>
+<td>U16</td>
+<td>Partial</td>
+<td>Coverage/F1 reporting accepted; all 37 UNKNOWN/NONE and all 48 historical associations UNMAPPED.</td>
+</tr>
+<tr>
+<td>U17</td>
+<td>Partial</td>
+<td>338 candidates and one conflict, all ineligible; real acquisition/retirement unaccepted.</td>
+</tr>
+<tr>
+<td>U18</td>
+<td>Partial</td>
+<td>Composition APIs; full aggregation acceptance unproven.</td>
+</tr>
+<tr>
+<td>U19</td>
+<td>Unknown</td>
+<td>Memory lifecycle behavior not audited.</td>
+</tr>
+<tr>
+<td>U20</td>
+<td>Partial</td>
+<td>Observer/query projection; compounding and research improvement unmeasured.</td>
+</tr>
+<tr>
+<td>U21</td>
+<td>Partial</td>
+<td>12-act guide; full world feed, GUI, persisted personalization/onboarding incomplete.</td>
+</tr>
+<tr>
+<td>U22</td>
+<td>Partial</td>
+<td>Corrected wheel and installed acceptance; clean release, second device and full operations unproven.</td>
+</tr>
+<tr>
+<td>U23</td>
+<td>Partial</td>
+<td>Selection/revert/self-change boundaries; adaptation loop unverified.</td>
+</tr>
+<tr>
+<td>U24</td>
+<td>Planned</td>
+<td>Retention/removal and MOM protection not demonstrated.</td>
+</tr>
+<tr>
+<td>U25</td>
+<td>Partial</td>
+<td>Metadata reporting; real weight load, foundry and adapter qualification absent from this scope.</td>
+</tr>
+<tr>
+<td>U26</td>
+<td>Partial</td>
+<td>Portable packet surface; second-device runtime unverified.</td>
+</tr>
+<tr>
+<td>U27</td>
+<td>Unknown</td>
+<td>Sensing modules present; multimodal behavior not audited.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="coverage-identity-and-next-gates">Coverage, identity and next gates</h2>
+<p>The new 26 capability plus 11 system rows are distinct from the historical <a href="/hive/notes/CAPDELTA/">48 capabilities, 15 principles and 12 objectives</a>, with three conditional extensions. All 48 historical capability associations remain UNMAPPED. The saved coverage report has no live registry snapshot, so revocations, duplicates and registry association state remain unknown. Optional supplied snapshots are UNVERIFIED. Metadata hints and shared numeric suffixes do not establish associations.</p>
+<p>A bounded ID scan covered 36 allowlisted files and 1,500,917 bytes: zero duplicate or invalid qualified declarations, and 65 ambiguous suffixes. Plain 21, Greek 42 and Starship 42 explicit alias keys cover all 21 positions without roundtrip or casefold-target collisions. These table checks do not demonstrate Store-wide migration.</p>
+<p>Unfulfilled prerequisites include filed V2/UA and T17–T18 definitions; the AX01→T19 through AX15→T33 fallback does not reconstruct them. Full original contract/worktree receipts are unavailable; actual work used a shared checkout. Real topology/current load, measured OBS margin, owner associations, independent calibrated product evaluation, natural learning, weights/foundry, second device and MOM anchor acceptance remain absent or outside scope. Private evaluator stores, per-case holdout labels/results and character/agent memories are excluded from this publication.</p>
+<p>The <a href="/hive/notes/COHESIVE/">6 December cohesive record</a>, <a href="/hive/notes/PANTHEON/">Pantheon integration</a> and <a href="/hive/notes/M2/">M2 accepted experiment</a> keep their original evidence and limits. This milestone closes the scoped deterministic build gates and publishes their evidence; it does not complete the entire v4 specification.</p>
+</article><section class="backlinks"><h2>Referenced by <span>4</span></h2><div><a href="/hive/notes/CAPDELTA/"><span>CAPDELTA</span>48 capabilities, 15 principles and 12 objectives<small>related to</small></a><a href="/hive/notes/PANTHEON/"><span>PANTHEON</span>HIVE / Pantheon — integrated, still unmeasured<small>related to</small></a><a href="/hive/notes/COHESIVE/"><span>COHESIVE</span>HIVE build results — 6 December 2026<small>related to</small></a><a href="/hive/notes/STATUS/"><span>STATUS</span>Implementation Status<small>related to</small></a></div></section></main>
+<aside class="toc"><p class="eyebrow">ON THIS PAGE</p><a class="toc-h2" href="#downloads-and-evidence">Downloads and evidence</a><a class="toc-h2" href="#delivered-behavior">Delivered behavior</a><a class="toc-h2" href="#evidence-and-its-limits">Evidence and its limits</a><a class="toc-h2" href="#retained-failures-and-limitations">Retained failures and limitations</a><a class="toc-h2" href="#u01u27-reconciliation">U01–U27 reconciliation</a><a class="toc-h2" href="#coverage-identity-and-next-gates">Coverage, identity and next gates</a><a class="back-top" href="#main">Back to top</a></aside></div>
+<footer class="footer"><a class="footer-brand" href="/hive/">HIVE <span>/ Framework 0.2 · Coder directions 0.4</span></a><span>Prepared for Ian Myers · 20 Nov 2026</span><div><a href="/hive/updates/HIVE_Research_Update_Adaptive_Organization_and_Self_Learning_2026-11-20.md" download>Research update</a><a href="/hive/updates/HIVE_Coder_Information_Packet_2026-11-20.md" download>Coder packet · 0.4</a><a href="/hive/downloads/HIVE_Framework_Research_Vault.zip" download>Original vault · 0.2</a><a href="/hive/llms.txt">Agent reference</a><a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/README.md">Read on GitHub</a><a href="https://mominc.online/tv/">MOM Inc.</a></div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div></body></html>

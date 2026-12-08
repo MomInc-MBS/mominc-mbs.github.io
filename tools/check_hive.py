@@ -35,6 +35,41 @@ def main():
     errors = []
     updates = json.loads((OUT / 'updates/index.json').read_text(encoding='utf-8'))
     release = json.loads((OUT / 'CURRENT_RELEASE.json').read_text(encoding='utf-8'))
+    current_status = json.loads((OUT / 'CURRENT_STATUS.json').read_text(encoding='utf-8'))
+    checkpoint = current_status.get('latest_engineering_checkpoint')
+    if checkpoint and checkpoint.get('publication_manifest'):
+        current_publication = json.loads((OUT / checkpoint['publication_manifest']).read_text(encoding='utf-8'))
+        for relative, entry in current_publication.get('files', {}).items():
+            path = (OUT / relative).resolve()
+            if (not path.is_relative_to(OUT.resolve()) or not path.is_file()
+                    or path.stat().st_size != entry['bytes']
+                    or hashlib.sha256(path.read_bytes()).hexdigest() != entry['sha256']):
+                errors.append('Current publication artifact mismatch: ' + relative)
+        packaged = current_status['latest_packaged_runtime']
+        if packaged.get('publication_manifest') == checkpoint['publication_manifest']:
+            for key in ('download', 'download_sha256'):
+                if packaged[key] != current_publication[key]:
+                    errors.append('Current package pointer differs from publication: ' + key)
+        if current_publication.get('source_manifest'):
+            source_manifest = json.loads((OUT / current_publication['source_manifest']).read_text(encoding='utf-8'))
+            with zipfile.ZipFile(OUT / current_publication['source_download']) as source_zip, zipfile.ZipFile(OUT / current_publication['download']) as wheel:
+                payloads = source_manifest['files']
+                if (source_manifest['payload_count'] != len(payloads)
+                        or set(source_zip.namelist()) != set(payloads) | {'README.md', 'source-manifest.json'}
+                        or {n for n in wheel.namelist() if n.startswith('hive/')} != set(payloads)
+                        or source_zip.read('source-manifest.json') != (OUT / current_publication['source_manifest']).read_bytes()
+                        or source_manifest['wheel_sha256'] != current_publication['download_sha256']):
+                    errors.append('Packaged source inspection manifest differs from archive or wheel')
+                for name, entry in payloads.items():
+                    raw = source_zip.read(name)
+                    if len(raw) != entry['bytes'] or hashlib.sha256(raw).hexdigest() != entry['sha256'] or wheel.read(name) != raw:
+                        errors.append('Packaged source/wheel payload mismatch: ' + name)
+            if (current_publication['whole_unified_v4_accepted']
+                    or current_publication['qualification'] != 'UNKNOWN'
+                    or current_publication['natural_learning_acceptance']
+                    or current_publication['clean_source_release']
+                    or not current_publication['not_runtime_activation']):
+                errors.append('Deterministic package publication exceeds its accepted scope')
     publication = json.loads((OUT / release['publication_manifest']).read_text(encoding='utf-8'))
     readiness = json.loads((OUT / publication['readiness_report']).read_text(encoding='utf-8'))
     release_zip = OUT / release['download']
@@ -110,6 +145,8 @@ def main():
         errors.append('Search and graph IDs differ or canonical pages are missing')
     for page_path in (OUT / 'index.html', OUT / 'notes/STATUS/index.html', OUT / 'notes/RELEASES/index.html'):
         page_text = page_path.read_text(encoding='utf-8')
+        if checkpoint and ('/hive/notes/' + checkpoint['note_id'] + '/') not in page_text:
+            errors.append('Current checkpoint missing from generated release page: ' + str(page_path.relative_to(ROOT)))
         for expected in (release['version'], release['status'], release['runtime_source_sha256'], release['download_sha256'], '/hive/' + release['download']):
             if expected not in page_text:
                 errors.append(f'Generated release page drift: {page_path.relative_to(ROOT)} missing {expected}')
@@ -120,6 +157,8 @@ def main():
                 if expected not in page_text:
                     errors.append(f'Latest verified engineering drift: {page_path.relative_to(ROOT)} missing {expected}')
     build_manifest = json.loads((OUT / 'build-manifest.json').read_text(encoding='utf-8'))
+    if build_manifest.get('current_status') != current_status:
+        errors.append('Generated build manifest differs from authoritative current status')
     if build_manifest.get('current_release') != release or build_manifest.get('latest_implementation_id') != release['release_id']:
         errors.append('Generated build manifest differs from canonical release pointer')
     for entry in updates['entries']:

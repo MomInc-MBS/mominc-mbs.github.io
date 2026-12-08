@@ -1,0 +1,72 @@
+{
+  "schema": "hive-publication-v1",
+  "as_of": "2026-12-08",
+  "status": "SCOPED_DETERMINISTIC_ENGINEERING_ACCEPTED",
+  "headline": "Deterministic runtime and corrected installed wheel; full v4 qualification remains open",
+  "release_note": "/hive/notes/RUNTIMEV4/",
+  "source_head": "561aa33f0887cd6b1d135939e04327a4ba83fd87",
+  "source_dirty_overlay": true,
+  "not_runtime_activation": true,
+  "evidence_scope": "Exact accepted wheel and runtime source payload; sanitized aggregate retained evidence. Public synthetic engineering scope only.",
+  "download": "downloads/hive_local-0.4.0.dev1-py3-none-any.whl",
+  "download_sha256": "57a2eab03f77f337292a2d8d3204285ac997db450f52bf74b8febc745f0aa36c",
+  "source_download": "downloads/HIVE_Runtime_Source_2026-12-08.zip",
+  "source_manifest": "implementation/unified-v4-20261208/source-manifest.json",
+  "findings_download": "downloads/HIVE_Runtime_Findings_2026-12-08.zip",
+  "files": {
+    "updates/HIVE_Deterministic_Runtime_2026-12-08.md": {
+      "sha256": "ebc4b589d95306581681a724e711b83f3b183a6a2f1323072eea72cff9c8c1b4",
+      "bytes": 13789
+    },
+    "implementation/unified-v4-20261208/coverage-reconciliation.json": {
+      "sha256": "958e300aee949aaa382f0fb462962790b35ccb930ce7a4601007e3604638b0cb",
+      "bytes": 369672
+    },
+    "implementation/unified-v4-20261208/evidence-digests.json": {
+      "sha256": "d7396c2fed3a8f9a268e422bae08a43f2f008cf20247822744a9be74a8a2fd2c",
+      "bytes": 4114
+    },
+    "implementation/unified-v4-20261208/installed-acceptance.json": {
+      "sha256": "2f01a754ff5e8b0143983015e7b7f609268baf1573cefdc1e747cc01fabdafbb",
+      "bytes": 7838
+    },
+    "implementation/unified-v4-20261208/package-identity.json": {
+      "sha256": "311d0cdaa8d50238efe41a5fc8090697831edad79d9d29a80314d82ddf4b11e1",
+      "bytes": 1542
+    },
+    "implementation/unified-v4-20261208/publication-checks.json": {
+      "sha256": "37f063c0d61696760ef2a84c208f9c42a06ba6be9664981631ddcae05c55f107",
+      "bytes": 2713
+    },
+    "implementation/unified-v4-20261208/results.json": {
+      "sha256": "5c27b26b4297361b7b76d068d0854f4489c693ec2108e674c72a0b482f0307be",
+      "bytes": 19693
+    },
+    "implementation/unified-v4-20261208/source-manifest.json": {
+      "sha256": "874b0c410d02a3890cd76d838edcf5689a37b7fd14bcaa2e565a53db312f1ca1",
+      "bytes": 36386
+    },
+    "implementation/unified-v4-20261208/INSTALL.md": {
+      "sha256": "9ff38eb84d68ca65c3a611042593684c7951e460f34d1e0d2bf4c74536adfdfe",
+      "bytes": 3209
+    },
+    "downloads/hive_local-0.4.0.dev1-py3-none-any.whl": {
+      "sha256": "57a2eab03f77f337292a2d8d3204285ac997db450f52bf74b8febc745f0aa36c",
+      "bytes": 1195592
+    },
+    "downloads/HIVE_Runtime_Source_2026-12-08.zip": {
+      "sha256": "72cd49ff0411bc3a6cce5e31a18c354126207563312d79b4f5f98ada2ba677a3",
+      "bytes": 1197750
+    },
+    "downloads/HIVE_Runtime_Findings_2026-12-08.zip": {
+      "sha256": "6b7267c76454666f77b34b2eb7e38cff848cceb1d563cdae092ca8faa9c2ff2a",
+      "bytes": 47913
+    }
+  },
+  "whole_unified_v4_accepted": false,
+  "qualification": "UNKNOWN",
+  "natural_learning_acceptance": false,
+  "historical_results_unchanged": true,
+  "new_hive_model_calls": 0,
+  "clean_source_release": false
+}

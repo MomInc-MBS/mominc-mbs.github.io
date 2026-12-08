@@ -6,7 +6,7 @@ HIVE is a framework for systems that assemble specialists, learn from verified e
 
 This overview is published from the same repository as the website. If a reader cannot fetch mominc.online, use the GitHub reports and raw files linked here.
 
-## Current status — 2026-12-06
+## Current status — 2026-12-08
 
 ### Latest accepted evidence: M2 accepted: a local model found two new effects
 
@@ -14,23 +14,23 @@ Historical accepted learning experiment retained; later engineering checks do no
 
 [Full report on GitHub](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_M2_Accepted_2026-11-24.md) · [Plain-text report](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/updates/HIVE_M2_Accepted_2026-11-24.md) · [Website view](https://mominc.online/hive/notes/M2/)
 
-### Latest packaged runtime: HIVE prototype ee175b5
+### Latest packaged runtime: HIVE 0.4.0.dev1 — corrected deterministic wheel
 
-27 Nov: packaged HIVE_Prototype_ee175b5.zip. 7 of 12 real goals accepted (site link checks 3/4 and release diffs 4/4, all with 0 model calls); image workflow blocked (no open-source matcher passed the transparency-aware contract); improvement and rollback not shown. Product gate NOT met. Auto model choice is now the default, with one bounded fallback and store-scoped revocation.
+8 Dec: corrected wheel 57a2eab0… accepted for public synthetic deterministic engineering: 48 installed processes, eight check blocks. Exact wheel and 180 packaged source/resource files downloadable. Dirty source overlay; full runtime, clean-release and second-device qualification remain open.
 
-[Full report on GitHub](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_Prototype_Continuation_2026-11-27.md) · [Plain-text report](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/updates/HIVE_Prototype_Continuation_2026-11-27.md) · [Website view](https://mominc.online/hive/notes/PROTOFINAL/)
+[Full report on GitHub](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_Deterministic_Runtime_2026-12-08.md) · [Plain-text report](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/updates/HIVE_Deterministic_Runtime_2026-12-08.md) · [Website view](https://mominc.online/hive/notes/RUNTIMEV4/)
 
-### Operational readiness: Trusted local runtime — paused and held
+### Operational readiness: Scoped deterministic runtime; broader operations unqualified
 
-Persistent recovery and selected native/CPU paths were exercised. No active checkpoint; no useful specialist or full P09-P12 acceptance. Prior resource holds released. PA production adapters and measured learning remain open; this release publishes evidence, not a runtime deployment.
+Six operators, checkpoint/STOP/restart/explicit resume, read-only replay and fixture trials exercised in source and the corrected installed package. One process per Store. All 37 capability/system rows remain UNKNOWN/NONE; full safe mode, production operations and second device unverified. No runtime activation by publication.
 
-[Full report on GitHub](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_Cohesive_Results_2026-12-06.md) · [Plain-text report](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/updates/HIVE_Cohesive_Results_2026-12-06.md) · [Website view](https://mominc.online/hive/notes/COHESIVE/)
+[Full report on GitHub](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_Deterministic_Runtime_2026-12-08.md) · [Plain-text report](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/updates/HIVE_Deterministic_Runtime_2026-12-08.md) · [Website view](https://mominc.online/hive/notes/RUNTIMEV4/)
 
-### Latest engineering checkpoint: Cohesive results + PA integration: scoped engineering, learning still open
+### Latest engineering checkpoint: Deterministic runtime delivered; full v4 qualification remains open
 
-6 Dec: 1,779 affected-scope tests passed before PA; 280 landed PA tests plus a separate corrected query-only smoke. OBS capture accepted mechanically; its source job failed correctly. PA integrated with zero candidate evaluations and no learning-gain claim. All 48 capabilities, 15 principles and 12 objectives retained.
+8 Dec: retained-selection repair independently passed 21 checks; coverage repair passed 218 source checks, followed by the unchanged independent F1 check and installed probe. Corrected package passed 48 processes. Counts overlap and are not summed. U01–U27: 23 partial, 2 planned, 2 unknown; no new natural-learning acceptance.
 
-[Full report on GitHub](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_Cohesive_Results_2026-12-06.md) · [Plain-text report](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/updates/HIVE_Cohesive_Results_2026-12-06.md) · [Website view](https://mominc.online/hive/notes/COHESIVE/)
+[Full report on GitHub](https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/hive/updates/HIVE_Deterministic_Runtime_2026-12-08.md) · [Plain-text report](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/updates/HIVE_Deterministic_Runtime_2026-12-08.md) · [Website view](https://mominc.online/hive/notes/RUNTIMEV4/)
 
 ## Supporting research
 
@@ -43,14 +43,14 @@ Persistent recovery and selected native/CPU paths were exercised. No active chec
 ## Public files and downloads
 
 - [Authoritative current status JSON](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/CURRENT_STATUS.json)
-- [Full-text research index (329 pages)](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/search-index.json)
+- [Full-text research index (330 pages)](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/search-index.json)
 - [Agent reference and citation conventions](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/llms.txt)
 - [Source and evidence downloads](https://github.com/MomInc-MBS/mominc-mbs.github.io/tree/main/hive/downloads)
 
-- [Current engineering publication manifest](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/implementation/cohesive-20261206-publication.json)
-- [HIVE_Findings_2026-12-06.zip](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/downloads/HIVE_Findings_2026-12-06.zip)
-- [HIVE_Core_Source_2026-12-06.zip](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/downloads/HIVE_Core_Source_2026-12-06.zip)
-- [obs-run004-video-only.mp4](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/implementation/cohesive-20261206/obs-run004-video-only.mp4)
+- [Current engineering publication manifest](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/implementation/unified-v4-20261208-publication.json)
+- [hive_local-0.4.0.dev1-py3-none-any.whl](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/downloads/hive_local-0.4.0.dev1-py3-none-any.whl)
+- [HIVE_Runtime_Source_2026-12-08.zip](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/downloads/HIVE_Runtime_Source_2026-12-08.zip)
+- [HIVE_Runtime_Findings_2026-12-08.zip](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/downloads/HIVE_Runtime_Findings_2026-12-08.zip)
 
 ## Reading the evidence
 

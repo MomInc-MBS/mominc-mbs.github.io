@@ -16,6 +16,11 @@
 *.woff binary
 *.woff2 binary
 *.ico binary
+*.whl binary
+
+# The deterministic v4 package evidence is bound to exact publication hashes.
+hive/implementation/unified-v4-20261208/** -text whitespace=cr-at-eol
+hive/implementation/unified-v4-20261208-*.json -text whitespace=cr-at-eol
 
 # Frozen experiment inputs and supplied handoffs are evidence, including BOM/CRLF.
 tools/hive_engine/data/inputs/*.srt -text whitespace=cr-at-eol

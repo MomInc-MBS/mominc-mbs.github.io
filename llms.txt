@@ -28,9 +28,9 @@ The television lives at https://mominc.online/tv/ . A channel is a query on that
 
 ## HIVE research reference
 
-- [HIVE framework and research vault](https://mominc.online/hive/): 329 linked research pages, 2,569 typed graph connections and 19 preserved originals. Public findings, failures, implementation evidence and source downloads.
-- [Current HIVE status](https://mominc.online/hive/CURRENT_STATUS.json): authoritative record as of 2026-12-06.
-- [Current HIVE results](https://mominc.online/hive/notes/COHESIVE/): 6 Dec: 1,779 affected-scope tests passed before PA; 280 landed PA tests plus a separate corrected query-only smoke. OBS capture accepted mechanically; its source job failed correctly. PA integrated with zero candidate evaluations and no learning-gain claim. All 48 capabilities, 15 principles and 12 objectives retained.
+- [HIVE framework and research vault](https://mominc.online/hive/): 330 linked research pages, 2,573 typed graph connections and 19 preserved originals. Public findings, failures, implementation evidence and source downloads.
+- [Current HIVE status](https://mominc.online/hive/CURRENT_STATUS.json): authoritative record as of 2026-12-08.
+- [Current HIVE results](https://mominc.online/hive/notes/RUNTIMEV4/): 8 Dec: retained-selection repair independently passed 21 checks; coverage repair passed 218 source checks, followed by the unchanged independent F1 check and installed probe. Corrected package passed 48 processes. Counts overlap and are not summed. U01–U27: 23 partial, 2 planned, 2 unknown; no new natural-learning acceptance.
 - [Latest HIVE research update](https://mominc.online/hive/notes/ADAPTIVE/): Adaptive organization and self-learning. Research proposals retain their stated limits.
 - [Current coder directions](https://mominc.online/hive/notes/CODER/): revision 0.4.
 - [HIVE agent reference](https://mominc.online/hive/llms.txt): source paths, full-text index and citation rules.

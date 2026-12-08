@@ -36,12 +36,20 @@ with sync_playwright() as p:
     latest_pub=json.loads(Path('hive/'+pointer['publication_manifest']).read_text())
     status_rec=json.loads(Path('hive/CURRENT_STATUS.json').read_text(encoding='utf-8'))
     expect(page.locator('.release-pointer').first).to_contain_text('Latest packaged runtime')
-    latest = page.locator('.implementation-update').filter(has_text='LATEST VERIFIED ENGINEERING / '+latest_pub['runtime_version'])
+    latest = page.locator('.implementation-update').filter(has_text='EARLIER VERIFIED ENGINEERING / '+latest_pub['runtime_version'])
     expect(latest).to_contain_text(latest_pub.get('headline', latest_pub['status']))
     page.locator('.topnav').get_by_role('link', name='Implementation', exact=True).click()
     current_pointer=status_rec.get('latest_engineering_checkpoint',pointer)
     expect(page).to_have_url(base+'/hive/notes/'+current_pointer['note_id']+'/')
     latest_title=page.locator('.prose h1').inner_text()
+    current_package=status_rec['latest_packaged_runtime']
+    downloaded_current=ctx.request.get(base+'/hive/'+current_package['download'])
+    assert downloaded_current.status==200 and hashlib.sha256(downloaded_current.body()).hexdigest()==current_package['download_sha256']
+    page.screenshot(path=str(out/'current-results-desktop.png'))
+    page.goto(base+'/hive/search/?q='+current_pointer['note_id'])
+    expect(page.locator('#results a[href="/hive/notes/'+current_pointer['note_id']+'/"]')).to_have_count(1)
+    page.goto(base+'/hive/graph/?focus='+current_pointer['note_id'])
+    expect(page.locator('#graph-selection h2')).to_have_text(update_titles[current_pointer['note_id']])
     downloaded_latest=ctx.request.get(base+'/hive/'+latest_pub['download'])
     assert downloaded_latest.status==200 and hashlib.sha256(downloaded_latest.body()).hexdigest()==latest_pub['download_sha256']
     status_json=ctx.request.get(base+'/hive/CURRENT_STATUS.json')
@@ -206,7 +214,7 @@ with sync_playwright() as p:
     expect(page.locator('#research-graph line')).to_have_count(manifest['counts']['graph_edges'])
     for width in (1024,900,390,320):
         page.set_viewport_size({'width':width,'height':844})
-        for path in ['/hive/']+['/hive/notes/'+key+'/' for key in views]+['/hive/notes/GAPPLAN/','/hive/notes/ADAPTIVE/','/hive/graph/?focus=STATUS']:
+        for path in ['/hive/','/hive/notes/'+current_pointer['note_id']+'/']+['/hive/notes/'+key+'/' for key in views]+['/hive/notes/GAPPLAN/','/hive/notes/ADAPTIVE/','/hive/graph/?focus=STATUS']:
             page.goto(base+path)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(width,path)
             if path=='/hive/notes/INTEGRATION/':
@@ -215,7 +223,7 @@ with sync_playwright() as p:
         if width==390:
             page.goto(base+'/hive/')
             page.get_by_role('button',name='Open navigation',exact=True).click()
-            current_label='Current results' if status_rec.get('latest_engineering_checkpoint') else 'Latest engineering \u00b7 '+latest_pub['runtime_version']
+            current_label='Current results' if status_rec.get('latest_engineering_checkpoint') else 'Earlier engineering \u00b7 '+latest_pub['runtime_version']
             page.locator('#mobile-nav').get_by_role('link',name=current_label,exact=True).click()
             expect(page.locator('.prose h1')).to_have_text(latest_title)
             page.screenshot(path=str(out/'operational-mobile.png'))
@@ -240,6 +248,8 @@ with sync_playwright() as p:
             page.screenshot(path=str(out/'integration-diagram-mobile.png'))
     plain=browser.new_context(java_script_enabled=False)
     note=plain.new_page()
+    note.goto(base+'/hive/notes/'+current_pointer['note_id']+'/')
+    expect(note.locator('.prose h1')).to_have_text(latest_title)
     for key in views:
         note.goto(base+'/hive/notes/'+key+'/')
         expect(note.locator('.prose h1')).to_have_text(views[key])
@@ -253,6 +263,7 @@ report=dict(ok=True,base=base,views=list(views),widths=[1440,1024,900,390,320],p
             integration_download_digest=True,measured_source_download_digest=True,integration_search_graph=True,
             readiness_download_digest=True,readiness_search_graph=True,
             operational_download_digest=True,operational_search_graph=True,latest_desktop_mobile_navigation=True,
+            current_package_download_digest=True,current_results_search_graph=True,current_results_no_javascript=True,
             page_errors=errors,failed_requests=failed)
 (out/'report.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

@@ -779,6 +779,25 @@
     "2026-12-06",
     "no-learning-gain-claim"
    ]
+  },
+  {
+   "id": "RUNTIMEV4",
+   "path": "updates/HIVE_Deterministic_Runtime_2026-12-08.md",
+   "title": "HIVE v4 deterministic runtime — 8 December 2026",
+   "type": "build",
+   "status": "measured",
+   "evidence_status": "scoped_engineering_evidence",
+   "implementation_status": "partial_open",
+   "date": "2026-12-08",
+   "citation_label": "HIVE v4 deterministic engineering (8 December 2026)",
+   "sha256": "ebc4b589d95306581681a724e711b83f3b183a6a2f1323072eea72cff9c8c1b4",
+   "tags": [
+    "hive",
+    "deterministic-runtime",
+    "installed-wheel",
+    "2026-12-08",
+    "no-learning-gain-claim"
+   ]
   }
  ],
  "edges": [
@@ -1720,6 +1739,26 @@
   {
    "source": "PANTHEON",
    "target": "CAPDELTA",
+   "relation": "related_to"
+  },
+  {
+   "source": "STATUS",
+   "target": "RUNTIMEV4",
+   "relation": "related_to"
+  },
+  {
+   "source": "COHESIVE",
+   "target": "RUNTIMEV4",
+   "relation": "related_to"
+  },
+  {
+   "source": "PANTHEON",
+   "target": "RUNTIMEV4",
+   "relation": "related_to"
+  },
+  {
+   "source": "CAPDELTA",
+   "target": "RUNTIMEV4",
    "relation": "related_to"
   }
  ],

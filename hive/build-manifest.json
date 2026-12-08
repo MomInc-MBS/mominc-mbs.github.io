@@ -5,11 +5,11 @@
   "latest_implementation_id": "READINESS",
   "latest_implementation_id_meaning": "frozen engineering baseline named by CURRENT_RELEASE.json; see current_status for latest evidence and runtime",
   "latest_accepted_evidence_id": "M2",
-  "latest_packaged_runtime_id": "PROTOFINAL",
-  "operational_readiness_id": "COHESIVE",
+  "latest_packaged_runtime_id": "RUNTIMEV4",
+  "operational_readiness_id": "RUNTIMEV4",
   "current_status": {
     "schema_version": 1,
-    "as_of": "2026-12-06",
+    "as_of": "2026-12-08",
     "note": "Authoritative source for current pointers on the home page, STATUS, llms.txt and build-manifest.json. Older notes keep their original claims and dates.",
     "latest_accepted_evidence": {
       "note_id": "M2",
@@ -17,25 +17,25 @@
       "summary": "Historical accepted learning experiment retained; later engineering checks do not supersede it. Protocol m2-local-model-two-effects-v1 accepted 24 Nov (runtime 1799c58, protocol d4b71d2): R 60/60 vs 0/60, C 60/60 vs 30/60, reuse 20/20; synthetic data, tiny search space, no search-skill claim."
     },
     "latest_packaged_runtime": {
-      "note_id": "PROTOFINAL",
-      "title": "HIVE prototype ee175b5",
-      "summary": "27 Nov: packaged HIVE_Prototype_ee175b5.zip. 7 of 12 real goals accepted (site link checks 3/4 and release diffs 4/4, all with 0 model calls); image workflow blocked (no open-source matcher passed the transparency-aware contract); improvement and rollback not shown. Product gate NOT met. Auto model choice is now the default, with one bounded fallback and store-scoped revocation.",
-      "download": "downloads/HIVE_Prototype_ee175b5.zip",
-      "download_sha256": "ce13bb46baff0d8d8dfd7bf5dc287608a160b1af479916fb5e9547775327a0f0",
-      "publication_manifest": "implementation/proto-final-publication.json"
+      "note_id": "RUNTIMEV4",
+      "title": "HIVE 0.4.0.dev1 \u2014 corrected deterministic wheel",
+      "summary": "8 Dec: corrected wheel 57a2eab0\u2026 accepted for public synthetic deterministic engineering: 48 installed processes, eight check blocks. Exact wheel and 180 packaged source/resource files downloadable. Dirty source overlay; full runtime, clean-release and second-device qualification remain open.",
+      "download": "downloads/hive_local-0.4.0.dev1-py3-none-any.whl",
+      "download_sha256": "57a2eab03f77f337292a2d8d3204285ac997db450f52bf74b8febc745f0aa36c",
+      "publication_manifest": "implementation/unified-v4-20261208-publication.json"
     },
     "operational_readiness": {
-      "note_id": "COHESIVE",
-      "title": "Trusted local runtime \u2014 paused and held",
-      "status": "LOCAL_SCOPED_RUNTIME_PAUSED_HELD",
-      "summary": "Persistent recovery and selected native/CPU paths were exercised. No active checkpoint; no useful specialist or full P09-P12 acceptance. Prior resource holds released. PA production adapters and measured learning remain open; this release publishes evidence, not a runtime deployment."
+      "note_id": "RUNTIMEV4",
+      "title": "Scoped deterministic runtime; broader operations unqualified",
+      "status": "SCOPED_DETERMINISTIC_ENGINEERING_ACCEPTED",
+      "summary": "Six operators, checkpoint/STOP/restart/explicit resume, read-only replay and fixture trials exercised in source and the corrected installed package. One process per Store. All 37 capability/system rows remain UNKNOWN/NONE; full safe mode, production operations and second device unverified. No runtime activation by publication."
     },
     "latest_engineering_checkpoint": {
-      "note_id": "COHESIVE",
-      "title": "Cohesive results + PA integration: scoped engineering, learning still open",
-      "status": "PARTIAL_SCOPED_ENGINEERING",
-      "summary": "6 Dec: 1,779 affected-scope tests passed before PA; 280 landed PA tests plus a separate corrected query-only smoke. OBS capture accepted mechanically; its source job failed correctly. PA integrated with zero candidate evaluations and no learning-gain claim. All 48 capabilities, 15 principles and 12 objectives retained.",
-      "publication_manifest": "implementation/cohesive-20261206-publication.json"
+      "note_id": "RUNTIMEV4",
+      "title": "Deterministic runtime delivered; full v4 qualification remains open",
+      "status": "SCOPED_DETERMINISTIC_ENGINEERING_ACCEPTED",
+      "summary": "8 Dec: retained-selection repair independently passed 21 checks; coverage repair passed 218 source checks, followed by the unchanged independent F1 check and installed probe. Corrected package passed 48 processes. Counts overlap and are not summed. U01\u2013U27: 23 partial, 2 planned, 2 unknown; no new natural-learning acceptance.",
+      "publication_manifest": "implementation/unified-v4-20261208-publication.json"
     }
   },
   "current_release": {
@@ -322,12 +322,18 @@
       "path": "updates/HIVE_Capability_Inventory_2026-12-06.md",
       "date": "2026-12-06",
       "sha256": "f805fb6adb233a7a8b9ec617ab8561482dd8fc9ddc4277f250ca64d3a7b2dc96"
+    },
+    {
+      "id": "RUNTIMEV4",
+      "path": "updates/HIVE_Deterministic_Runtime_2026-12-08.md",
+      "date": "2026-12-08",
+      "sha256": "ebc4b589d95306581681a724e711b83f3b183a6a2f1323072eea72cff9c8c1b4"
     }
   ],
   "source_zip_sha256": "2b726d055a17a25495854890d8d0001cb791006273e0f8eb5515788b7e00c61a",
   "counts": {
-    "research_pages": 329,
-    "graph_edges": 2569,
+    "research_pages": 330,
+    "graph_edges": 2573,
     "originals": 19
   },
   "scope": "Static research reference plus executable local model/tool controller evidence. No production model runtime or compounding-learning claim."
