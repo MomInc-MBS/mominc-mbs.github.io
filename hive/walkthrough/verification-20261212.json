@@ -1,6 +1,6 @@
 {
   "schema": "hive-walkthrough-verification-v1",
-  "recorded_at_utc": "2026-12-13T01:04:05.850099+00:00",
+  "recorded_at_utc": "2026-12-13T01:17:15.593341+00:00",
   "source_base": "107a9e5be5b2345cb79b4c69cd3d715573040321",
   "scope": "Website publication and query-only installation checks; no runtime, policy or learning qualification.",
   "phase0": {
@@ -43,7 +43,8 @@
       "58852a0e": 1563634823,
       "f75be7f5": 1566126734,
       "550f631d": 1037826066,
-      "107a9e5b": 999083070
+      "107a9e5b": 999083070,
+      "92ce9b55": 996622901
     },
     "symlinks": [],
     "build_wait_review": "No custom build or input prompt; managed checkout/upload/Pages synchronization. Local generator is offline.",
@@ -143,12 +144,40 @@
   },
   "game_packs": "Regenerated; no manifest content changes.",
   "live_after_this_change": {
-    "status": "pending deployment readback"
+    "status": "verified",
+    "content_commit": "92ce9b557aa98fc9cd8834d03de220c193ade216",
+    "pages_run": "https://github.com/MomInc-MBS/mominc-mbs.github.io/actions/runs/49049579625",
+    "pages_conclusion": "success",
+    "url": "https://mominc.online/hive/walkthrough/",
+    "build_stamp": "Build 107a9e5b \u00b7 2026-12-13",
+    "build_stamp_meaning": "Source base SHA and UTC build date",
+    "five_steps": true,
+    "home_entry_click": true,
+    "files_byte_matched": [
+      "hive/index.html",
+      "hive/walkthrough/index.html",
+      "hive/CURRENT_STATUS.json",
+      "hive/release-assets.json",
+      "hive/walkthrough/install-check-20261212.json",
+      "hive/sitemap.xml"
+    ],
+    "wheel_download_click": true,
+    "wheel_sha256": "57a2eab03f77f337292a2d8d3204285ac997db450f52bf74b8febc745f0aa36c"
   },
   "limitations": [
     "No fresh physical-machine or second-device qualification.",
     "Themed narration and interactive H3XC0RTEX experience are planned, outside this kickoff.",
     "FINAL_RUNTIME_HANDOFF.md is not in this repository; public RUNTIMEV4, INSTALL.md and Release evidence are the cited references."
   ],
-  "new_hive_model_calls": 0
+  "new_hive_model_calls": 0,
+  "fresh_machine_attempt": {
+    "status": "blocked before execution",
+    "reason": "GitHub OAuth token has repo/read:org/gist scopes, but no workflow scope.",
+    "error": "refusing to allow an OAuth App to create or update workflow without workflow scope",
+    "prepared_commit": "7ae8dcd",
+    "local_branch": "pending/hive-fresh-windows-check-20261212",
+    "public_workflow_created": false,
+    "tests_run_on_fresh_host": false,
+    "needed": "An authorized GitHub login with workflow scope to publish and run the prepared check."
+  }
 }

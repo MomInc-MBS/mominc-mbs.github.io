@@ -4,8 +4,9 @@ Live page: https://mominc.online/hive/walkthrough/ (source `hive/walkthrough/ind
 Entry point: one "Start the walkthrough" button on https://mominc.online/hive/.
 
 This file covers the site and demo side only. Runtime instructions live in
-`hive/implementation/unified-v4-20261208/INSTALL.md` and the evidence files next
-to it; the walkthrough links to them and never restates them.
+`hive/implementation/unified-v4-20261208/INSTALL.md` and the published Release
+evidence; this document links to them. The page reproduces only the recorded
+installation and query commands.
 
 ## Rules
 
@@ -73,9 +74,9 @@ The publication trees contain no symlinks. The managed pipeline checks out and a
 
 On 12 Dec, the remaining v4 wheel, source/findings ZIPs and eight raw evidence JSON files moved to the tagged v4 Release: 11 files, 2,886,134 bytes, identical after public redownload. The site retains docs, links and hashes. The original publication manifest is unchanged; `release-assets.json` resolves its original paths. Generated footers show the source base SHA and UTC build date. The walkthrough is included in the generated sitemap.
 
-See [BUILDING.md](../hive/BUILDING.md) for the ongoing hosting constraint and the [verification receipt](../hive/walkthrough/verification-20261212.json) for current checks and deployment readback.
+Content commit `92ce9b55` [deployed successfully](https://github.com/MomInc-MBS/mominc-mbs.github.io/actions/runs/49049579625); its uploaded artifact is 996,622,901 bytes. Six live resources byte-match that commit, the home-page walkthrough link works, and the live footer reads `Build 107a9e5b · 2026-12-13` (source base and UTC build date). The wheel link downloads the exact SHA-256 pinned above. See [BUILDING.md](../hive/BUILDING.md) for the ongoing hosting constraint and the [verification receipt](../hive/walkthrough/verification-20261212.json) for the full readback.
 
 ## Open items for the owner
 
-- A fresh physical machine and second device remain untested; current Windows evidence is explicit about this limit.
+- Fresh-machine acceptance remains open: the prepared GitHub-hosted Windows check could not be published because the current OAuth login lacks `workflow` scope. GitHub rejected that push before any fresh-runner test executed. The ready check is retained locally at commit `7ae8dcd`, branch `pending/hive-fresh-windows-check-20261212`; an authorized login with that scope is needed to run it. Existing checks passed on the same Windows host, including an isolated venv.
 - The later themed/interactive H3XC0RTEX experience still needs the FWBO and waitlist/privacy inputs named in the WEB roadmap; it is outside this kickoff.
