@@ -1,0 +1,63 @@
+{
+  "schema": "hive-release-assets-v1",
+  "tag": "hive-v4-20261208",
+  "release": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/tag/hive-v4-20261208",
+  "source_commit": "f75be7f52a36c374965a87ce11140ac6635c0fef",
+  "assets": {
+    "implementation/unified-v4-20261208/coverage-reconciliation.json": {
+      "url": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/coverage-reconciliation.json",
+      "sha256": "958e300aee949aaa382f0fb462962790b35ccb930ce7a4601007e3604638b0cb",
+      "bytes": 369672
+    },
+    "implementation/unified-v4-20261208/evidence-digests.json": {
+      "url": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/evidence-digests.json",
+      "sha256": "d7396c2fed3a8f9a268e422bae08a43f2f008cf20247822744a9be74a8a2fd2c",
+      "bytes": 4114
+    },
+    "implementation/unified-v4-20261208/installed-acceptance.json": {
+      "url": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/installed-acceptance.json",
+      "sha256": "2f01a754ff5e8b0143983015e7b7f609268baf1573cefdc1e747cc01fabdafbb",
+      "bytes": 7838
+    },
+    "implementation/unified-v4-20261208/package-identity.json": {
+      "url": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/package-identity.json",
+      "sha256": "311d0cdaa8d50238efe41a5fc8090697831edad79d9d29a80314d82ddf4b11e1",
+      "bytes": 1542
+    },
+    "implementation/unified-v4-20261208/publication-checks.json": {
+      "url": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/publication-checks.json",
+      "sha256": "37f063c0d61696760ef2a84c208f9c42a06ba6be9664981631ddcae05c55f107",
+      "bytes": 2713
+    },
+    "implementation/unified-v4-20261208/results.json": {
+      "url": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/results.json",
+      "sha256": "5c27b26b4297361b7b76d068d0854f4489c693ec2108e674c72a0b482f0307be",
+      "bytes": 19693
+    },
+    "implementation/unified-v4-20261208/source-manifest.json": {
+      "url": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/source-manifest.json",
+      "sha256": "874b0c410d02a3890cd76d838edcf5689a37b7fd14bcaa2e565a53db312f1ca1",
+      "bytes": 36386
+    },
+    "downloads/hive_local-0.4.0.dev1-py3-none-any.whl": {
+      "url": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/hive_local-0.4.0.dev1-py3-none-any.whl",
+      "sha256": "57a2eab03f77f337292a2d8d3204285ac997db450f52bf74b8febc745f0aa36c",
+      "bytes": 1195592
+    },
+    "downloads/HIVE_Runtime_Source_2026-12-08.zip": {
+      "url": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/HIVE_Runtime_Source_2026-12-08.zip",
+      "sha256": "72cd49ff0411bc3a6cce5e31a18c354126207563312d79b4f5f98ada2ba677a3",
+      "bytes": 1197750
+    },
+    "downloads/HIVE_Runtime_Findings_2026-12-08.zip": {
+      "url": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/HIVE_Runtime_Findings_2026-12-08.zip",
+      "sha256": "9d6722cdc9d358de78679072aa1e9c2efbf1d44309b08fafc6f79586e6a4d823",
+      "bytes": 49002
+    },
+    "implementation/unified-v4-20261208/deployment-attempts.json": {
+      "url": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/deployment-attempts.json",
+      "sha256": "457a699618418b85f9eb664d4680689ec47820bf5078887414bd033ce4cbe07c",
+      "bytes": 1832
+    }
+  }
+}

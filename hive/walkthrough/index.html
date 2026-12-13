@@ -42,13 +42,13 @@
     "topology": "RULES",
     "models": 0,
   …</code></pre>
-<p class="walk-evidence">Evidence: <a href="/hive/walkthrough/first-run-capture-20261208.json">first-run capture</a><a href="/hive/implementation/unified-v4-20261208/installed-acceptance.json">installed acceptance (catalog check)</a><a href="/hive/implementation/unified-v4-20261208/results.json">results (accounting)</a></p>
+<p class="walk-evidence">Evidence: <a href="/hive/walkthrough/first-run-capture-20261208.json">first-run capture</a><a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/installed-acceptance.json">installed acceptance (catalog check)</a><a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/results.json">results (accounting)</a></p>
 </section>
 
 <section class="walk-step" id="W02" data-step-id="web:walk:W02" aria-labelledby="W02-h">
 <p class="walk-id">STEP 2 · web:walk:W02</p>
 <h2 id="W02-h">Install</h2>
-<p>Download the <a href="/hive/downloads/hive_local-0.4.0.dev1-py3-none-any.whl">wheel</a>, then run these commands in PowerShell from the download folder; they check the SHA-256 and install offline into a new virtual environment. They need Python 3.11 with PyYAML 6.0.3 already installed and are the exact commands from <a href="/hive/implementation/unified-v4-20261208/INSTALL.md">INSTALL.md</a>.</p>
+<p>With Python 3.11 and PyYAML 6.0.3 already installed, download the <a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/hive_local-0.4.0.dev1-py3-none-any.whl">wheel</a> and paste these exact <a href="/hive/implementation/unified-v4-20261208/INSTALL.md">INSTALL.md</a> commands into PowerShell in the download folder. They verify the SHA-256 and install the wheel offline into a new environment that reuses system packages; the recorded run used the same Windows machine, not a fresh machine.</p>
 <pre><code>$wheel = (Resolve-Path '.\hive_local-0.4.0.dev1-py3-none-any.whl').Path
 $expected = '57a2eab03f77f337292a2d8d3204285ac997db450f52bf74b8febc745f0aa36c'
 if ((Get-FileHash -LiteralPath $wheel -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) { throw 'Wheel hash mismatch' }
@@ -66,34 +66,24 @@ $env:HIVE_RESOURCE_FIXTURE = '1'
 $env:HIVE_RUNTIME_PROFILE = 'development'
 $env:PYTHONDONTWRITEBYTECODE = '1'
 $env:PYTHONIOENCODING = 'utf-8'</code></pre>
-<p class="walk-evidence">Evidence: <a href="/hive/implementation/unified-v4-20261208/publication-checks.json">fresh-install check</a><a href="/hive/walkthrough/first-run-capture-20261208.json">rerun on 8 Dec</a><a href="/hive/implementation/unified-v4-20261208-publication.json">download hashes</a></p>
+<p class="walk-evidence">Evidence: <a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/publication-checks.json">recorded install check</a><a href="/hive/walkthrough/install-check-20261212.json">12 Dec rerun and isolated check</a><a href="/hive/implementation/unified-v4-20261208-publication.json">download hashes</a></p>
 </section>
 
 <section class="walk-step" id="W03" data-step-id="web:walk:W03" aria-labelledby="W03-h">
 <p class="walk-id">STEP 3 · web:walk:W03</p>
 <h2 id="W03-h">First run</h2>
 <p>Type the four query-only commands below; they create no Store and make no model calls. The last one prints a coverage report: 37 rows, every one <code>UNKNOWN</code>, with authority <code>NONE</code>.</p>
-<pre><code>PS&gt; &amp; $hivePython -B -m hive pantheon supported
-PS&gt; &amp; $hivePython -B -m hive pantheon registry
-PS&gt; &amp; $hivePython -B -m hive pantheon guide --edition edition.genie --level simple --pack starship
-PS&gt; &amp; $hivePython -B -m hive pantheon coverage
-{
-  "schema": "hive-pantheon-coverage-v1",
-  "generated_by": "hive.pantheon_coverage",
-  "authority": "NONE",
-  "coverage_rows": [
-    {
-      "id": "hive:cap:C01",
-      "name": "Language generation",
-      "readiness": "UNKNOWN",
-  …</code></pre>
-<p class="walk-evidence">Evidence: <a href="/hive/implementation/unified-v4-20261208/publication-checks.json">fresh-install check (6 query processes)</a><a href="/hive/walkthrough/first-run-capture-20261208.json">rerun capture and digests</a></p>
+<pre><code>&amp; $hivePython -B -m hive pantheon supported
+&amp; $hivePython -B -m hive pantheon registry
+&amp; $hivePython -B -m hive pantheon guide --edition edition.genie --level simple --pack starship
+&amp; $hivePython -B -m hive pantheon coverage</code></pre>
+<p class="walk-evidence">Evidence: <a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/publication-checks.json">fresh-install check (6 query processes)</a><a href="/hive/walkthrough/first-run-capture-20261208.json">rerun capture and digests</a></p>
 </section>
 
 <section class="walk-step" id="W04" data-step-id="web:walk:W04" aria-labelledby="W04-h">
 <p class="walk-id">STEP 4 · web:walk:W04</p>
 <h2 id="W04-h">What happens next</h2>
-<p>The guide prints a tutorial and the seven always-on controls with how far each is supported today. In the recorded installed acceptance, six built-in operators submitted, paused, resumed, checkpointed, ran, inspected and replayed jobs on public test fixtures with zero model calls.</p>
+<p>The guide lists seven always-on controls and their current support; it has not run a job or saved preferences. Separate recorded installed checks exercised six operators through submit, STOP, resume, checkpoint, run, inspect and replay on public synthetic fixtures with zero model calls.</p>
 <pre><code>Control from hive pantheon guide    Support
 Stop                                supported
 Permissions                         partial
@@ -102,8 +92,7 @@ Memory                              unsupported
 Data and export                     partial
 Limits                              supported
 Why this result?                    supported</code></pre>
-<p class="walk-evidence">Evidence: <a href="/hive/walkthrough/first-run-capture-20261208.json">guide controls</a><a href="/hive/implementation/unified-v4-20261208/installed-acceptance.json">installed acceptance (48 processes, 8 check blocks)</a></p>
-<p><span class="badge planned">Planned</span> Not yet demonstrated: using your own model, learning from real work, a graphical app, and running across a second device. <a href="/hive/implementation/unified-v4-20261208/results.json">Remaining gates</a></p>
+<p class="walk-evidence">Evidence: <a href="/hive/walkthrough/first-run-capture-20261208.json">guide controls</a><a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/installed-acceptance.json">installed acceptance (48 processes, 8 check blocks)</a></p>
 </section>
 
 <section class="walk-step" id="W05" data-step-id="web:walk:W05" aria-labelledby="W05-h">
@@ -113,10 +102,11 @@ Why this result?                    supported</code></pre>
 <pre><code>57a2eab03f77f337292a2d8d3204285ac997db450f52bf74b8febc745f0aa36c  hive_local-0.4.0.dev1-py3-none-any.whl</code></pre>
 <ul>
 <li>Docs: <a href="/hive/notes/RUNTIMEV4/">Current results · HIVE v4 deterministic runtime</a> · <a href="/hive/implementation/unified-v4-20261208/INSTALL.md">INSTALL.md</a></li>
-<li>Source: <a href="/hive/downloads/HIVE_Runtime_Source_2026-12-08.zip">packaged Python source ZIP</a> · <a href="https://github.com/MomInc-MBS/mominc-mbs.github.io">site repository</a></li>
-<li>Evidence: <a href="/hive/implementation/unified-v4-20261208/results.json">results</a> · <a href="/hive/implementation/unified-v4-20261208/installed-acceptance.json">installed acceptance</a> · <a href="/hive/implementation/unified-v4-20261208/publication-checks.json">publication checks</a> · <a href="/hive/implementation/unified-v4-20261208-publication.json">publication manifest</a></li>
+<li>Source: <a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/HIVE_Runtime_Source_2026-12-08.zip">packaged Python source ZIP</a> · <a href="https://github.com/MomInc-MBS/mominc-mbs.github.io">site repository</a></li>
+<li>Evidence: <a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/results.json">results</a> · <a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/installed-acceptance.json">installed acceptance</a> · <a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/publication-checks.json">publication checks</a> · <a href="/hive/implementation/unified-v4-20261208-publication.json">publication manifest</a></li>
 </ul>
 </section>
+<aside aria-label="Planned work"><p><span class="badge planned">Planned</span> Using your own model, learning from real work, a graphical app, and a second device remain outside this demonstrated scope (<a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/results.json">remaining gates</a>).</p></aside>
 </article></div></main>
-<footer class="footer"><a class="footer-brand" href="/hive/">HIVE <span>/ Walkthrough v1</span></a><span>Steps checked against commit f75be7f5 evidence · 8 Dec 2026</span><div><a href="/hive/">HIVE home</a><a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/docs/WEBSITE_WALKTHROUGH.md">Build notes</a><a href="https://mominc.online/tv/">MOM Inc.</a></div></footer>
+<footer class="footer"><a class="footer-brand" href="/hive/">HIVE <span>/ Walkthrough v1</span></a><span>Runtime evidence: f75be7f5 · 8 Dec 2026</span><span class="build-stamp">Build 107a9e5b · 2026-12-13</span><div><a href="/hive/">HIVE home</a><a href="https://github.com/MomInc-MBS/mominc-mbs.github.io/blob/main/docs/WEBSITE_WALKTHROUGH.md">Build notes</a><a href="https://mominc.online/tv/">MOM Inc.</a></div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div></body></html>

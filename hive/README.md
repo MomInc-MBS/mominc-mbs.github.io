@@ -48,9 +48,9 @@ Six operators, checkpoint/STOP/restart/explicit resume, read-only replay and fix
 - [Source and evidence downloads](https://github.com/MomInc-MBS/mominc-mbs.github.io/tree/main/hive/downloads)
 
 - [Current engineering publication manifest](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/implementation/unified-v4-20261208-publication.json)
-- [hive_local-0.4.0.dev1-py3-none-any.whl](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/downloads/hive_local-0.4.0.dev1-py3-none-any.whl)
-- [HIVE_Runtime_Source_2026-12-08.zip](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/downloads/HIVE_Runtime_Source_2026-12-08.zip)
-- [HIVE_Runtime_Findings_2026-12-08.zip](https://raw.githubusercontent.com/MomInc-MBS/mominc-mbs.github.io/main/hive/downloads/HIVE_Runtime_Findings_2026-12-08.zip)
+- [hive_local-0.4.0.dev1-py3-none-any.whl](https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/hive_local-0.4.0.dev1-py3-none-any.whl)
+- [HIVE_Runtime_Source_2026-12-08.zip](https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/HIVE_Runtime_Source_2026-12-08.zip)
+- [HIVE_Runtime_Findings_2026-12-08.zip](https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/HIVE_Runtime_Findings_2026-12-08.zip)
 
 ## Reading the evidence
 

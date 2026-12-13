@@ -42,12 +42,19 @@ python tools/check_hive.py
 python tools/gen_game_packs.py
 ```
 
-Hosting limit (8 Dec 2026): GitHub Pages publishes the whole repository and
-rejects artifacts over 1 GB. At 1.57 GB, deployments for `a3216a2a` and `f75be7f5`
-timed out in `syncing_files`. Superseded APKs and unused videos moved to the
+Hosting limit (updated 12 Dec 2026): GitHub Pages publishes the whole repository;
+its deploy action warns that artifacts over 1 GB may fail. At 1.57 GB, deployments
+for `a3216a2a` and `f75be7f5` timed out in `syncing_files`. Superseded APKs and unused videos moved to the
 `site-archive-20261208` GitHub Release, byte-identical with checksums. Keep
 superseded binaries in Releases, not in the site tree. Every generated page footer
-shows `Build <source commit> · <UTC date>`.
+shows `Build <source base commit> · <UTC date>`. The v4 wheel, source/findings ZIPs
+and raw evidence now live in the `hive-v4-20261208` Release, with their original
+hashes in `release-assets.json`. Generated reading views resolve those links;
+preserved source reports and publication manifests retain their original bytes.
+`tools/check_hive.py` redownloads archived artifacts as needed, validates hashes,
+and caches them in the operating system's temporary directory, outside the site.
+The generator itself remains offline. Full diagnosis and payload measurements:
+[`docs/WEBSITE_WALKTHROUGH.md`](../docs/WEBSITE_WALKTHROUGH.md).
 
 Keep the tracked `hive/updates/` directory: the builder includes those records
 without rewriting the original vault or treating its proposals as measurements.

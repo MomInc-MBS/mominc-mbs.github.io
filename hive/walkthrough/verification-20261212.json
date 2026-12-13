@@ -1,0 +1,154 @@
+{
+  "schema": "hive-walkthrough-verification-v1",
+  "recorded_at_utc": "2026-12-13T01:04:05.850099+00:00",
+  "source_base": "107a9e5be5b2345cb79b4c69cd3d715573040321",
+  "scope": "Website publication and query-only installation checks; no runtime, policy or learning qualification.",
+  "phase0": {
+    "platform": "GitHub Pages legacy branch publication, main:/; not Cloudflare",
+    "failed_run": "https://github.com/MomInc-MBS/mominc-mbs.github.io/actions/runs/48124008239",
+    "failed_step": "deploy / Deploy to GitHub Pages",
+    "step_started": "2026-12-08T17:57:59Z",
+    "step_finished": "2026-12-08T18:08:33Z",
+    "elapsed_seconds": 634,
+    "last_status": "syncing_files, then empty",
+    "error": "Timeout reached, aborting!",
+    "last_log_line": "Canceled deployment with ID f75be7f52a36c374965a87ce11140ac6635c0fef",
+    "log_sha256": "70908680adb6ca2346fe771ea3bf55784e43c738021e479ce51f425fb67bd0fb",
+    "explicit_warning": "Uploaded artifact size of 1566126734 bytes exceeds the allowed size of 1 GB. Deployment might fail.",
+    "build_and_upload": "passed",
+    "incident_check": {
+      "url": "https://www.githubstatus.com/api/v2/incidents.json",
+      "checked": "2026-12-12",
+      "returned_incidents": 50,
+      "range_start": "2026-10-26T18:48:26.235Z",
+      "range_end": "2026-12-10T18:01:50.840Z",
+      "overlapping_incidents": [],
+      "limitation": "No listed incident is not proof of no service fault."
+    },
+    "diagnosis": "Oversized artifact / file synchronization pressure; supported by action warning and recovery after asset removal. Exact GitHub-internal cause unproven; an earlier oversized artifact succeeded.",
+    "retries": {
+      "unchanged_commit": "a3216a2a5f68d46d86f0b98bc9f3a15085de773f",
+      "historical_runs": [
+        48117437808,
+        48121069019
+      ],
+      "historical_outcome": "Both actual deploy attempts timed out; failed-job rerun had a queued/completed state mismatch.",
+      "resumption": "Already recovered; did not retry an obsolete failed build."
+    },
+    "successful_repair_run": "https://github.com/MomInc-MBS/mominc-mbs.github.io/actions/runs/48155933280",
+    "walkthrough_run": "https://github.com/MomInc-MBS/mominc-mbs.github.io/actions/runs/48157288820",
+    "latest_before_changes": "https://github.com/MomInc-MBS/mominc-mbs.github.io/actions/runs/48908703140",
+    "payload_inventory": "/hive/walkthrough/pages-payload-inventory-20261212.json",
+    "compressed_artifact_bytes": {
+      "58852a0e": 1563634823,
+      "f75be7f5": 1566126734,
+      "550f631d": 1037826066,
+      "107a9e5b": 999083070
+    },
+    "symlinks": [],
+    "build_wait_review": "No custom build or input prompt; managed checkout/upload/Pages synchronization. Local generator is offline.",
+    "v4_relocation": {
+      "release": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/tag/hive-v4-20261208",
+      "files_removed_from_pages": 11,
+      "bytes_removed": 2886134,
+      "release_assets_redownloaded": 14,
+      "all_bytes_equal": true,
+      "old_manifest_unchanged": true,
+      "index": "/hive/release-assets.json"
+    },
+    "limits_doc": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+  },
+  "static": {
+    "ok": true,
+    "html_pages": 362,
+    "local_links_checked": 38482,
+    "searchable_pages": 330,
+    "graph_edges": 2573,
+    "preserved_originals": 19,
+    "errors": []
+  },
+  "existing_browser_suite": {
+    "ok": true,
+    "views": [
+      "STATUS",
+      "RUNS",
+      "CAPABILITIES",
+      "LEARNING",
+      "LEDGER",
+      "GAPS",
+      "RELEASES",
+      "PROTOTYPE",
+      "CONTROLLER",
+      "V03",
+      "INTEGRATION",
+      "READINESS",
+      "WORKING",
+      "OPERATIONAL"
+    ],
+    "widths": [
+      1440,
+      1024,
+      900,
+      390,
+      320
+    ],
+    "physical_phone": false,
+    "no_javascript": true,
+    "search_graph": true,
+    "existing_diagrams": 7,
+    "adaptive_diagram": true,
+    "adaptive_equations": 2,
+    "prototype_download_digest": true,
+    "prototype_search_graph": true,
+    "adaptive_download_digest": true,
+    "v03_download_digest": true,
+    "v03_chart_loaded": true,
+    "working_download_digest": true,
+    "working_search_graph": true,
+    "integration_download_digest": true,
+    "measured_source_download_digest": true,
+    "integration_search_graph": true,
+    "readiness_download_digest": true,
+    "readiness_search_graph": true,
+    "operational_download_digest": true,
+    "operational_search_graph": true,
+    "latest_desktop_mobile_navigation": true,
+    "current_package_download_digest": true,
+    "current_results_search_graph": true,
+    "current_results_no_javascript": true,
+    "page_errors": [],
+    "failed_requests": []
+  },
+  "walkthrough": {
+    "steps": 5,
+    "stable_ids": [
+      "web:walk:W01",
+      "web:walk:W02",
+      "web:walk:W03",
+      "web:walk:W04",
+      "web:walk:W05"
+    ],
+    "one_heading_and_code_block_per_step": true,
+    "max_two_prose_sentences_per_step": true,
+    "exact_install_commands": true,
+    "mobile_widths": [
+      390,
+      320
+    ],
+    "horizontal_overflow": false,
+    "scripts_disabled_check": true,
+    "physical_phone": false,
+    "claims": "/docs/WEBSITE_WALKTHROUGH.md",
+    "install_receipt": "/hive/walkthrough/install-check-20261212.json"
+  },
+  "game_packs": "Regenerated; no manifest content changes.",
+  "live_after_this_change": {
+    "status": "pending deployment readback"
+  },
+  "limitations": [
+    "No fresh physical-machine or second-device qualification.",
+    "Themed narration and interactive H3XC0RTEX experience are planned, outside this kickoff.",
+    "FINAL_RUNTIME_HANDOFF.md is not in this repository; public RUNTIMEV4, INSTALL.md and Release evidence are the cited references."
+  ],
+  "new_hive_model_calls": 0
+}

@@ -20,8 +20,9 @@
       "note_id": "RUNTIMEV4",
       "title": "HIVE 0.4.0.dev1 \u2014 corrected deterministic wheel",
       "summary": "8 Dec: corrected wheel 57a2eab0\u2026 accepted for public synthetic deterministic engineering: 48 installed processes, eight check blocks. Exact wheel and 180 packaged source/resource files downloadable. Dirty source overlay; full runtime, clean-release and second-device qualification remain open.",
-      "download": "downloads/hive_local-0.4.0.dev1-py3-none-any.whl",
+      "download": "https://github.com/MomInc-MBS/mominc-mbs.github.io/releases/download/hive-v4-20261208/hive_local-0.4.0.dev1-py3-none-any.whl",
       "download_sha256": "57a2eab03f77f337292a2d8d3204285ac997db450f52bf74b8febc745f0aa36c",
+      "release_assets_manifest": "release-assets.json",
       "publication_manifest": "implementation/unified-v4-20261208-publication.json"
     },
     "operational_readiness": {

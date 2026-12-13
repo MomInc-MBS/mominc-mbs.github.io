@@ -7,6 +7,7 @@ import json
 import os
 import hashlib
 from pathlib import Path
+from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright, expect
 
 base=os.environ.get('HIVE_BASE','http://127.0.0.1:8877')
@@ -43,7 +44,7 @@ with sync_playwright() as p:
     expect(page).to_have_url(base+'/hive/notes/'+current_pointer['note_id']+'/')
     latest_title=page.locator('.prose h1').inner_text()
     current_package=status_rec['latest_packaged_runtime']
-    downloaded_current=ctx.request.get(base+'/hive/'+current_package['download'])
+    downloaded_current=ctx.request.get(urljoin(base+'/hive/',current_package['download']))
     assert downloaded_current.status==200 and hashlib.sha256(downloaded_current.body()).hexdigest()==current_package['download_sha256']
     page.screenshot(path=str(out/'current-results-desktop.png'))
     page.goto(base+'/hive/search/?q='+current_pointer['note_id'])

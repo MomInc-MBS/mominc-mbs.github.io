@@ -1,0 +1,45 @@
+{
+  "schema": "hive-walkthrough-check-v1",
+  "as_of": "2026-12-13T00:59:55.551158+00:00",
+  "static": true,
+  "commands_match_install": true,
+  "steps": [
+    "W01",
+    "W02",
+    "W03",
+    "W04",
+    "W05"
+  ],
+  "release_assets": 11,
+  "new_hive_model_calls": 0,
+  "published_setup": {
+    "ok": true,
+    "python": "3.11",
+    "pyyaml": "6.0.3",
+    "query_processes": 4,
+    "system_site_packages": true,
+    "installed_import": true,
+    "no_store_created": true,
+    "stdout_sha256": [
+      "8836614d6a80327c21f7924f11ba387dc1e73bd477d276495b60fabccda39b64",
+      "95366652e1bc9840ee666d085827e610d6b703336b64055fb23d77c4fc5eb234",
+      "4c13b127e604364e951f93c1d9f9b54ea4395c0f3b5a647c7f4ddeca65388754",
+      "1f6ad7a289cdde0c88a73df3f3627c8b675858bb97d948aff3a3881183823049"
+    ]
+  },
+  "isolated_setup": {
+    "ok": true,
+    "system_site_packages": false,
+    "query_processes": 4,
+    "pyyaml": "6.0.3",
+    "dependency_install_from_pypi": true,
+    "wheel_install_offline": true,
+    "no_store_created": true,
+    "supported_registry_coverage_equal": true
+  },
+  "limitations": [
+    "Same Windows machine, not a fresh physical machine or second-device test.",
+    "Isolated dependency setup is supplemental; published commands retain the recorded system-site-packages setup.",
+    "Query-only smoke; no job, model service or new runtime qualification."
+  ]
+}

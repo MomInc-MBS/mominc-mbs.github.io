@@ -1,12 +1,13 @@
 """Validate generated HIVE links, source preservation, search and typed graph."""
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urlsplit, unquote, urljoin
 import hashlib
 import json
 import sys
 import zipfile
 import re
+from hive_release_assets import asset_path, asset_url
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'hive'
@@ -40,24 +41,30 @@ def main():
     if checkpoint and checkpoint.get('publication_manifest'):
         current_publication = json.loads((OUT / checkpoint['publication_manifest']).read_text(encoding='utf-8'))
         for relative, entry in current_publication.get('files', {}).items():
-            path = (OUT / relative).resolve()
-            if (not path.is_relative_to(OUT.resolve()) or not path.is_file()
+            path = asset_path(relative)
+            if (not path.is_file()
                     or path.stat().st_size != entry['bytes']
                     or hashlib.sha256(path.read_bytes()).hexdigest() != entry['sha256']):
                 errors.append('Current publication artifact mismatch: ' + relative)
         packaged = current_status['latest_packaged_runtime']
         if packaged.get('publication_manifest') == checkpoint['publication_manifest']:
             for key in ('download', 'download_sha256'):
-                if packaged[key] != current_publication[key]:
+                expected = current_publication[key]
+                actual = packaged[key]
+                if key == 'download':
+                    expected = urljoin('https://mominc.online/hive/', asset_url(expected))
+                    actual = urljoin('https://mominc.online/hive/', actual)
+                if actual != expected:
                     errors.append('Current package pointer differs from publication: ' + key)
         if current_publication.get('source_manifest'):
-            source_manifest = json.loads((OUT / current_publication['source_manifest']).read_text(encoding='utf-8'))
-            with zipfile.ZipFile(OUT / current_publication['source_download']) as source_zip, zipfile.ZipFile(OUT / current_publication['download']) as wheel:
+            source_manifest_path = asset_path(current_publication['source_manifest'])
+            source_manifest = json.loads(source_manifest_path.read_text(encoding='utf-8'))
+            with zipfile.ZipFile(asset_path(current_publication['source_download'])) as source_zip, zipfile.ZipFile(asset_path(current_publication['download'])) as wheel:
                 payloads = source_manifest['files']
                 if (source_manifest['payload_count'] != len(payloads)
                         or set(source_zip.namelist()) != set(payloads) | {'README.md', 'source-manifest.json'}
                         or {n for n in wheel.namelist() if n.startswith('hive/')} != set(payloads)
-                        or source_zip.read('source-manifest.json') != (OUT / current_publication['source_manifest']).read_bytes()
+                        or source_zip.read('source-manifest.json') != source_manifest_path.read_bytes()
                         or source_manifest['wheel_sha256'] != current_publication['download_sha256']):
                     errors.append('Packaged source inspection manifest differs from archive or wheel')
                 for name, entry in payloads.items():

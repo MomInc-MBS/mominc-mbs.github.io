@@ -22,6 +22,7 @@ from urllib.parse import quote, unquote, urlsplit
 import yaml
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
+from hive_release_assets import relocate_links
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'hive'
@@ -79,6 +80,8 @@ def source_url(node):
 
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix in ('.html', '.md', '.txt'):
+        text = relocate_links(text)
     path.write_text(text, encoding='utf-8', newline='\n')
 
 
@@ -558,7 +561,13 @@ This overview is published from the same repository as the website. If a reader 
     if replaced != 1:
         raise ValueError('Site-wide HIVE discovery section is missing')
     write(root_llms_path, root_llms)
-    all_pages = [BASE, BASE + 'explore/', BASE + 'search/', BASE + 'graph/'] + [url(n) for n in [*nodes.values(), *originals]]
+    walkthrough = OUT / 'walkthrough/index.html'
+    if walkthrough.is_file():
+        content = re.sub(r'<span class="build-stamp">.*?</span>',
+                         f'<span class="build-stamp">Build {STAMP}</span>',
+                         walkthrough.read_text(encoding='utf-8'))
+        write(walkthrough, content)
+    all_pages = [BASE, BASE + 'explore/', BASE + 'search/', BASE + 'graph/', BASE + 'walkthrough/'] + [url(n) for n in [*nodes.values(), *originals]]
     write(OUT / 'sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'<url><loc>{ORIGIN}{p}</loc></url>' for p in all_pages) + '\n</urlset>\n')
     manifest = dict(framework_revision='0.2', coder_revision=current_coder['revision'], latest_research_id=latest_research['id'], latest_implementation_id=latest_implementation['id'], latest_implementation_id_meaning='frozen engineering baseline named by CURRENT_RELEASE.json; see current_status for latest evidence and runtime', latest_accepted_evidence_id=current_status['latest_accepted_evidence']['note_id'], latest_packaged_runtime_id=current_status['latest_packaged_runtime']['note_id'], operational_readiness_id=current_status['operational_readiness']['note_id'], current_status=current_status, current_release=release, updates=[{k: n[k] for k in ['id', 'path', 'revision', 'date', 'sha256'] if k in n} for n in updates['entries']], source_zip_sha256=hashlib.sha256(args.zip.read_bytes()).hexdigest(),
                     counts=dict(research_pages=len(nodes), graph_edges=len(graph['edges']), originals=19),

@@ -1,0 +1,359 @@
+{
+  "schema": "hive-pages-payload-inventory-v1",
+  "as_of": "2026-12-12",
+  "method": "Exact Git blob bytes of the branch publication root, excluding .git/.github as upload-pages-artifact does; uncompressed file content, not the compressed Actions artifact or tar headers.",
+  "revisions": [
+    {
+      "commit": "58852a0e",
+      "tracked_published_bytes": 2816309035,
+      "file_count": 9187,
+      "symlinks": [],
+      "largest_20": [
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.14.0.apk",
+          "bytes": 97144240
+        },
+        {
+          "path": "download/lilboyfriend/moms-little-boyfriend-live-0.16.0.apk",
+          "bytes": 96783857
+        },
+        {
+          "path": "download/lilboyfriend/moms-little-boyfriend-live-0.15.0.apk",
+          "bytes": 96705411
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.13.0.apk",
+          "bytes": 95687958
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.12.0.apk",
+          "bytes": 95677590
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.11.0.apk",
+          "bytes": 95659362
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.8.0.apk",
+          "bytes": 94536579
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.9.0.apk",
+          "bytes": 94313086
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.7.0.apk",
+          "bytes": 94006286
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.6.0.apk",
+          "bytes": 88517870
+        },
+        {
+          "path": "handborne/downloads/handborne-sections.zip",
+          "bytes": 87437313
+        },
+        {
+          "path": "handborne/downloads/handborne-complete-hands.zip",
+          "bytes": 76577580
+        },
+        {
+          "path": "download/haunt/haunt-v6-location-test.apk",
+          "bytes": 74488985
+        },
+        {
+          "path": "download/haunt/haunt-v7.apk",
+          "bytes": 71529795
+        },
+        {
+          "path": "download/haunt/haunt-v5.apk",
+          "bytes": 71260901
+        },
+        {
+          "path": "hive/downloads/HIVE_Composition_Source_0c1dfbb.zip",
+          "bytes": 42764500
+        },
+        {
+          "path": "hive/downloads/HIVE_Work_Loop_Source_afab2e6.zip",
+          "bytes": 42486762
+        },
+        {
+          "path": "hive/downloads/HIVE_Function_First_Source_a44fd84.zip",
+          "bytes": 42365418
+        },
+        {
+          "path": "hive/downloads/HIVE_Function_First_Source_63a32e2.zip",
+          "bytes": 36136165
+        },
+        {
+          "path": "tv/assets/planets/mom-spaceport-invasions-large-labels.mp4",
+          "bytes": 35121638
+        }
+      ]
+    },
+    {
+      "commit": "f75be7f5",
+      "tracked_published_bytes": 2819262788,
+      "file_count": 9202,
+      "symlinks": [],
+      "largest_20": [
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.14.0.apk",
+          "bytes": 97144240
+        },
+        {
+          "path": "download/lilboyfriend/moms-little-boyfriend-live-0.16.0.apk",
+          "bytes": 96783857
+        },
+        {
+          "path": "download/lilboyfriend/moms-little-boyfriend-live-0.15.0.apk",
+          "bytes": 96705411
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.13.0.apk",
+          "bytes": 95687958
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.12.0.apk",
+          "bytes": 95677590
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.11.0.apk",
+          "bytes": 95659362
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.8.0.apk",
+          "bytes": 94536579
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.9.0.apk",
+          "bytes": 94313086
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.7.0.apk",
+          "bytes": 94006286
+        },
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.6.0.apk",
+          "bytes": 88517870
+        },
+        {
+          "path": "handborne/downloads/handborne-sections.zip",
+          "bytes": 87437313
+        },
+        {
+          "path": "handborne/downloads/handborne-complete-hands.zip",
+          "bytes": 76577580
+        },
+        {
+          "path": "download/haunt/haunt-v6-location-test.apk",
+          "bytes": 74488985
+        },
+        {
+          "path": "download/haunt/haunt-v7.apk",
+          "bytes": 71529795
+        },
+        {
+          "path": "download/haunt/haunt-v5.apk",
+          "bytes": 71260901
+        },
+        {
+          "path": "hive/downloads/HIVE_Composition_Source_0c1dfbb.zip",
+          "bytes": 42764500
+        },
+        {
+          "path": "hive/downloads/HIVE_Work_Loop_Source_afab2e6.zip",
+          "bytes": 42486762
+        },
+        {
+          "path": "hive/downloads/HIVE_Function_First_Source_a44fd84.zip",
+          "bytes": 42365418
+        },
+        {
+          "path": "hive/downloads/HIVE_Function_First_Source_63a32e2.zip",
+          "bytes": 36136165
+        },
+        {
+          "path": "tv/assets/planets/mom-spaceport-invasions-large-labels.mp4",
+          "bytes": 35121638
+        }
+      ]
+    },
+    {
+      "commit": "550f631d",
+      "tracked_published_bytes": 1801734540,
+      "file_count": 9168,
+      "symlinks": [],
+      "largest_20": [
+        {
+          "path": "download/lilboyfriend/little-boyfriend-live-0.14.0.apk",
+          "bytes": 97144240
+        },
+        {
+          "path": "download/lilboyfriend/moms-little-boyfriend-live-0.16.0.apk",
+          "bytes": 96783857
+        },
+        {
+          "path": "handborne/downloads/handborne-sections.zip",
+          "bytes": 87437313
+        },
+        {
+          "path": "handborne/downloads/handborne-complete-hands.zip",
+          "bytes": 76577580
+        },
+        {
+          "path": "download/haunt/haunt-v6-location-test.apk",
+          "bytes": 74488985
+        },
+        {
+          "path": "download/haunt/haunt-v7.apk",
+          "bytes": 71529795
+        },
+        {
+          "path": "hive/downloads/HIVE_Composition_Source_0c1dfbb.zip",
+          "bytes": 42764500
+        },
+        {
+          "path": "hive/downloads/HIVE_Work_Loop_Source_afab2e6.zip",
+          "bytes": 42486762
+        },
+        {
+          "path": "hive/downloads/HIVE_Function_First_Source_a44fd84.zip",
+          "bytes": 42365418
+        },
+        {
+          "path": "hive/downloads/HIVE_Function_First_Source_63a32e2.zip",
+          "bytes": 36136165
+        },
+        {
+          "path": "tv/assets/planets/mom-spaceport-invasions-large-labels.mp4",
+          "bytes": 35121638
+        },
+        {
+          "path": "hive/downloads/HIVE_Connected_Runner_033089b.zip",
+          "bytes": 34783864
+        },
+        {
+          "path": "hive/downloads/HIVE_Operator_Prototype_c7683fe.zip",
+          "bytes": 34581324
+        },
+        {
+          "path": "hive/downloads/HIVE_Operational_Prototype_v0_4_0_dev1.zip",
+          "bytes": 33233229
+        },
+        {
+          "path": "tv/channels/armie.html",
+          "bytes": 32076949
+        },
+        {
+          "path": "hive/downloads/HIVE_P2_Safety_v0_3_0_dev6.zip",
+          "bytes": 31776530
+        },
+        {
+          "path": "hive/downloads/HIVE_Objective_Testing_v0_3_0_dev5.zip",
+          "bytes": 30242550
+        },
+        {
+          "path": "hive/downloads/MOM_Banner_Verified_20261130.zip",
+          "bytes": 28872694
+        },
+        {
+          "path": "hive/downloads/HIVE_Readiness_v0_3_0_dev4.zip",
+          "bytes": 28008769
+        },
+        {
+          "path": "handborne/models/family-20.glb",
+          "bytes": 26110648
+        }
+      ]
+    },
+    {
+      "commit": "107a9e5b",
+      "tracked_published_bytes": 1710190326,
+      "file_count": 9420,
+      "symlinks": [],
+      "largest_20": [
+        {
+          "path": "download/lilboyfriend/moms-little-boyfriend-live-0.16.0.apk",
+          "bytes": 96783857
+        },
+        {
+          "path": "handborne/downloads/handborne-sections.zip",
+          "bytes": 87437313
+        },
+        {
+          "path": "handborne/downloads/handborne-complete-hands.zip",
+          "bytes": 76577580
+        },
+        {
+          "path": "download/haunt/haunt-v6-location-test.apk",
+          "bytes": 74488985
+        },
+        {
+          "path": "download/haunt/haunt-v7.apk",
+          "bytes": 71529795
+        },
+        {
+          "path": "hive/downloads/HIVE_Composition_Source_0c1dfbb.zip",
+          "bytes": 42764500
+        },
+        {
+          "path": "hive/downloads/HIVE_Work_Loop_Source_afab2e6.zip",
+          "bytes": 42486762
+        },
+        {
+          "path": "hive/downloads/HIVE_Function_First_Source_a44fd84.zip",
+          "bytes": 42365418
+        },
+        {
+          "path": "hive/downloads/HIVE_Function_First_Source_63a32e2.zip",
+          "bytes": 36136165
+        },
+        {
+          "path": "tv/assets/planets/mom-spaceport-invasions-large-labels.mp4",
+          "bytes": 35121638
+        },
+        {
+          "path": "hive/downloads/HIVE_Connected_Runner_033089b.zip",
+          "bytes": 34783864
+        },
+        {
+          "path": "hive/downloads/HIVE_Operator_Prototype_c7683fe.zip",
+          "bytes": 34581324
+        },
+        {
+          "path": "hive/downloads/HIVE_Operational_Prototype_v0_4_0_dev1.zip",
+          "bytes": 33233229
+        },
+        {
+          "path": "tv/channels/armie.html",
+          "bytes": 32076949
+        },
+        {
+          "path": "hive/downloads/HIVE_P2_Safety_v0_3_0_dev6.zip",
+          "bytes": 31776530
+        },
+        {
+          "path": "hive/downloads/HIVE_Objective_Testing_v0_3_0_dev5.zip",
+          "bytes": 30242550
+        },
+        {
+          "path": "hive/downloads/MOM_Banner_Verified_20261130.zip",
+          "bytes": 28872694
+        },
+        {
+          "path": "hive/downloads/HIVE_Readiness_v0_3_0_dev4.zip",
+          "bytes": 28008769
+        },
+        {
+          "path": "handborne/models/family-20.glb",
+          "bytes": 26110648
+        },
+        {
+          "path": "tv/assets/armie-intro/myr5/models/anatomy.glb",
+          "bytes": 20843540
+        }
+      ]
+    }
+  ]
+}
