@@ -179,8 +179,8 @@
     },
     {
       "url": "/apps/apps.json",
-      "revision": "76e3a910be96162f55c1bd7e6c9af235d3a9c403",
-      "bytes": 10249
+      "revision": "5a966018ffcb66062d0bd49b63e9701ce867983a",
+      "bytes": 10315
     },
     {
       "url": "/apps/corgi/app.css",
@@ -219,8 +219,8 @@
     },
     {
       "url": "/apps/jump/menu.mjs",
-      "revision": "7add22a0afe7dccbef12c6af1ae6593be604cac1",
-      "bytes": 7948
+      "revision": "d9301ce1a2b798d8b55943350e0524dbef7f15d6",
+      "bytes": 7978
     },
     {
       "url": "/apps/jump/music/manifest.json",
@@ -319,8 +319,8 @@
     },
     {
       "url": "/coach-setup/coach-draft.mjs",
-      "revision": "ac904953ad3a514be7f3957ca2dee122cafc3c91",
-      "bytes": 1841
+      "revision": "57d16b469172de85ed8167bb394c25b91140dec5",
+      "bytes": 1847
     },
     {
       "url": "/coach-setup/completion.mjs",
@@ -329,18 +329,18 @@
     },
     {
       "url": "/coach-setup/onboarding-domain.mjs",
-      "revision": "dd157060cfb9e22d949dbbb45312eb61088387ee",
-      "bytes": 6613
+      "revision": "86002503891320fbe388397de0d6f4475da9225b",
+      "bytes": 6678
     },
     {
       "url": "/coach-setup/onboarding-questions.mjs",
-      "revision": "0660a988fe732861e0e3ef9ef5d84289ec7d4e8a",
-      "bytes": 2377
+      "revision": "3e7c2461eebe138eb0fcfaac040fba183c3fd367",
+      "bytes": 2410
     },
     {
       "url": "/coach-setup/studio-finish.mjs",
-      "revision": "7e896b98f797232375dd9826be3692fd34eb66e9",
-      "bytes": 1461
+      "revision": "e446a148484f02037a8c5da7c80e98e299fc148c",
+      "bytes": 1486
     },
     {
       "url": "/games/armie/index.html",
@@ -484,8 +484,8 @@
     },
     {
       "url": "/tv/assets/armie-intro/creature-tv.html",
-      "revision": "51a137d431d5dca553973974b1ab6c8fc4e4db6f",
-      "bytes": 5764
+      "revision": "731c625f859821b41b9d34fd61326d0a7ce1ac5d",
+      "bytes": 5788
     },
     {
       "url": "/tv/assets/armie-intro/creature-tv.js",
@@ -664,8 +664,8 @@
     },
     {
       "url": "/tv/assets/armie-intro/myr5/animation/index.html",
-      "revision": "a80f2649b75642b0fc46c149c532655a829e7721",
-      "bytes": 6638
+      "revision": "6542ce9dfca3c5c24f5fddf31847cd0808f9b0bb",
+      "bytes": 6726
     },
     {
       "url": "/tv/assets/armie-intro/myr5/animation/styles/00.png",
@@ -1164,8 +1164,8 @@
     },
     {
       "url": "/tv/card.js",
-      "revision": "f5e500bebff2e9f933ed486eb432c49696d70077",
-      "bytes": 8536
+      "revision": "797a8ec186c5b5d6f60fad2a2ee93ce5b4602e78",
+      "bytes": 8542
     },
     {
       "url": "/tv/channel-runtime.js",
@@ -1239,8 +1239,8 @@
     },
     {
       "url": "/tv/game-loader.js",
-      "revision": "224b85ae4070ca3300d8ec119153a61ceaa7f29c",
-      "bytes": 18252
+      "revision": "19a9755206518976a5943f528284489ae5985190",
+      "bytes": 18258
     },
     {
       "url": "/tv/identity.css",
@@ -1254,8 +1254,8 @@
     },
     {
       "url": "/tv/index.html",
-      "revision": "56872165d49357785ccdede2bd19a76d895c5433",
-      "bytes": 15340
+      "revision": "5a65cbbd82e34f66454556621568dffefbddb6dd",
+      "bytes": 15352
     },
     {
       "url": "/tv/landing.css",
@@ -1284,8 +1284,8 @@
     },
     {
       "url": "/tv/mom-tour.js",
-      "revision": "e0ba35630c45816b4de3895ceff0d89f3116d271",
-      "bytes": 27560
+      "revision": "dc58add86625da89c3f2e7bbbf124df310c6fc5c",
+      "bytes": 27572
     },
     {
       "url": "/tv/mount.js",
@@ -1376,5 +1376,5 @@
   "fontStyles": [
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap"
   ],
-  "version": "49e43dcdd94100105762"
+  "version": "a87a0ccf0a780038c501"
 }

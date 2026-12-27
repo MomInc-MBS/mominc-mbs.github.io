@@ -43,7 +43,7 @@ test('a coach reminder gets exactly ONE plain notice per occurrence, even if the
   for (const sec of [0, 5, 31, 90, 299, 301, 479, 481, 539, 541, 570, 600, 630, 3600, 7200]) await runCron(db, due + sec * 1000, deps);
   assert.equal(sent.length, 1, 'one send, ever');
   const p = sent[0].payload;
-  assert.deepEqual([p.appId, p.stage, p.face, p.kind, p.title, p.body, p.url], ['coach', 0, 0, 'main', "MOM's: Coach MYR5", 'Time for a water break.', '/apps/coach/?panel=reminders']);
+  assert.deepEqual([p.appId, p.stage, p.face, p.kind, p.title, p.body, p.url], ['coach', 0, 0, 'main', "MOM's: Space Troll MYR5", 'Time for a water break.', '/apps/coach/?panel=reminders']);
   assert.match(p.tag, /^coach-/); assert.equal(sent[0].opts.ttl, 120);
   assert.equal(db.raw.prepare('SELECT COUNT(*) n FROM attempts').get().n, 1);
   assert.equal(db.raw.prepare('SELECT COUNT(*) n FROM attempts WHERE stage>0').get().n, 0, 'no escalation stages are ever planned');

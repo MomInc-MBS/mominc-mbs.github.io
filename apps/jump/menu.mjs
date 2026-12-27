@@ -51,7 +51,7 @@ export function createMenu(parent, {onGo, onPick, onStep, onToggle}) {
   lab.innerHTML = `<div class="jl-scene" aria-hidden="true"><div class="jl-wall"></div><div class="jl-trim"></div>
 <div class="jl-poster">CARED FOR.<br>CORRECTED.<br>PROVIDED FOR.</div><div class="jl-chair"></div>
 <img class="jl-doctor" src="/tv/assets/drgf-paper-character.svg" alt="" decoding="async"><div class="jl-bench-back"></div><div class="jl-belt"></div><div class="jl-bench-front"></div></div>
-<div class="jm-pyr" role="group" aria-label="Coach Jump menu"></div>`;
+<div class="jm-pyr" role="group" aria-label="Space Troll Jump menu"></div>`;
   const pyr = lab.querySelector('.jm-pyr');
   const tiers = [];
   for (const [l, t, w, h, seed, fill] of TIERS) {
@@ -102,13 +102,13 @@ export function createMenu(parent, {onGo, onPick, onStep, onToggle}) {
       paint('coach', s.center === 'coach' ? preview(batch) : icon('coach'), s.center === 'coach' ? 'p' + bk : 'i');
       paint('music', icon('music', live ? '' : SLASH) + (s.center === 'music' ? `<span class="jm-title">${esc(info.hasTracks ? info.trackTitle : 'No music')}</span>` : ''),
         `${live}:${s.center === 'music' ? info.trackTitle : ''}`);
-      const what = a === 'color' ? 'color' : a === 'coach' ? 'Coach' : 'song';
+      const what = a === 'color' ? 'color' : a === 'coach' ? 'Space Troll' : 'song';
       const label = {
-        go: 'Go: start jumping with this Coach, these colors and this song',
+        go: 'Go: start jumping with this Space Troll, these colors and this song',
         prev: `Previous ${what}`,
         next: `Next ${what}`,
         color: s.center === 'color' ? `Colors: ${info.paletteName}. Use the arrows to change` : 'Choose colors',
-        coach: s.center === 'coach' ? `Coach: ${info.shapeLabel}. Use the arrows to change` : 'Choose Coach shape',
+        coach: s.center === 'coach' ? `Space Troll: ${info.shapeLabel}. Use the arrows to change` : 'Choose Space Troll shape',
         music: s.center === 'music' ? `Music: ${info.hasTracks ? info.trackTitle : 'unavailable'}. ${live ? 'Tap to turn music off' : 'Tap to turn music on'}` : 'Choose music',
       };
       for (const id of Object.keys(tiles)) tiles[id].el.setAttribute('aria-label', label[id]);

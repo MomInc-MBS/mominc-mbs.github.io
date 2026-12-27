@@ -6,18 +6,19 @@ The television lives at https://mominc.online/tv/ . A channel is a query on that
 
 ## Channels
 
-- [CH 1 · MBS NETWORK HOME](https://mominc.online/tv/?ch=mominc): The parent company's own channel and the network's front door. Welcome home. We have your file open. We know what you need.
-- [CH 2 · LIVING SMALL](https://mominc.online/tv/?ch=lilboyfriend): A MOM Inc residential therapy, now in a smaller size. The Residential Compression Program, and what living small costs.
-- [CH 3 · THE MUSIC DESK](https://mominc.online/tv/?ch=djscratch): The Music Desk. It DJs. It cleans. It obeys. Send an unsigned track and the hand will play it.
-- [CH 4 · BASSET'S ASSETS](https://mominc.online/tv/?ch=sag): Basset's Assets. Debts collected, accounts settled, nothing forgiven. Everything on these walls came in against a debt. Coming soon.
+- [HOME · MBS NETWORK HOME](https://mominc.online/tv/?ch=mominc): The parent company's own channel and the network's front door. Welcome home. We have your file open. We know what you need.
+- [CH 1 · LIVING SMALL](https://mominc.online/tv/?ch=lilboyfriend): A MOM Inc residential therapy, now in a smaller size. The Residential Compression Program, and what living small costs.
+- [CH 2 · THE MUSIC DESK](https://mominc.online/tv/?ch=djscratch): The Music Desk. It DJs. It cleans. It obeys. Send an unsigned track and the hand will play it.
+- [CH 3 · NAUSEOUS IN THE MORNING](https://mominc.online/tv/?ch=corgi): The bad news desk. They moved the morning again, the sun rose four minutes early, and the corgi knows. The corgi always knows.
+- [CH 4 · THE MANUFACTURING FLOOR](https://mominc.online/tv/?ch=girlfriend): Dr Girlfriend's research and production desk. Six test tubes. Follow the facts through the factory, mix twelve old Space Trolls, and bust their myths.
 - [CH 5 · COACH ARMIE](https://mominc.online/tv/?ch=armie): Coach Armie takes the Workout of the Day. He has counted your fingers. A broadcast character; nothing behind him is a real transmission. Playable now: a chase game down a spaceship corridor where you jump, slide and swipe past MOM Inc. traps while Coach Armie, a purple clay forearm, comes after you.
-- [CH 6 · NAUSEOUS IN THE MORNING](https://mominc.online/tv/?ch=corgi): The bad news desk. They moved the morning again, the sun rose four minutes early, and the corgi knows. The corgi always knows.
-- [CH 7 · BUILD YOUR STACK](https://mominc.online/tv/?ch=fuel): Build your own pre-workout stack, flavour and can included. Untested: this blend has never been brewed, and the page says so.
+- [EXTRA · GOON GALA](https://mominc.online/tv/?ch=goon): Slide and merge tiles. A goon is someone who gives. You are one too.
+- [EXTRA · BUILD YOUR STACK](https://mominc.online/tv/?ch=fuel): Build your own pre-workout stack, flavour and can included. Untested: this blend has never been brewed, and the page says so.
 
-## The real app: MYR5
+## The real app: Space Troll MYR5
 
-- [MYR5](https://myr5.mominc.online/): a free workout web app with a customizable 3D alien coach. It runs in the phone's browser and installs from there. The phone camera follows your body to count reps and estimate holds; the camera and pose processing stay on the phone. Counts are estimates, not a medical or professional assessment. MYR5 is for ages 13 and up.
-- [Get MYR5](https://mominc.online/download/): the end of the show's run, with the install link.
+- [MYR5](https://myr5.mominc.online/): a free workout web app with a customizable 3D Space Troll. It runs in the phone's browser and installs from there. The phone camera follows your body to count reps and estimate holds; the camera and pose processing stay on the phone. Counts are estimates, not a medical or professional assessment. MYR5 is for ages 13 and up.
+- [Get Space Troll MYR5](https://mominc.online/download/): the end of the show's run, with the install link.
 - MYR5 is independent. Contact: ianmyersrocks97@gmail.com
 
 ## Compare

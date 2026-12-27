@@ -179,8 +179,8 @@
     },
     {
       "url": "/apps/apps.json",
-      "revision": "76e3a910be96162f55c1bd7e6c9af235d3a9c403",
-      "bytes": 10249
+      "revision": "5a966018ffcb66062d0bd49b63e9701ce867983a",
+      "bytes": 10315
     },
     {
       "url": "/apps/corgi/app.css",
@@ -219,8 +219,8 @@
     },
     {
       "url": "/apps/jump/menu.mjs",
-      "revision": "7add22a0afe7dccbef12c6af1ae6593be604cac1",
-      "bytes": 7948
+      "revision": "d9301ce1a2b798d8b55943350e0524dbef7f15d6",
+      "bytes": 7978
     },
     {
       "url": "/apps/jump/music/manifest.json",
@@ -329,8 +329,8 @@
     },
     {
       "url": "/gala/armory.js",
-      "revision": "27fb6e0e0ec0b51ec36bb79cd97f9bfad6d840c1",
-      "bytes": 4763
+      "revision": "8b4daad54aa54459b1ed313d14dfd4c8539d925c",
+      "bytes": 4775
     },
     {
       "url": "/gala/audio/satie-gramophone.mp3",
@@ -359,8 +359,8 @@
     },
     {
       "url": "/gala/gala.js",
-      "revision": "b6221c2c121a092a391124b6563d4d606f504510",
-      "bytes": 12403
+      "revision": "a48297a374bd1cfb2605628950d7ee2c07626ed4",
+      "bytes": 12415
     },
     {
       "url": "/gala/gramophone.css",
@@ -759,8 +759,8 @@
     },
     {
       "url": "/tv/card.js",
-      "revision": "f5e500bebff2e9f933ed486eb432c49696d70077",
-      "bytes": 8536
+      "revision": "797a8ec186c5b5d6f60fad2a2ee93ce5b4602e78",
+      "bytes": 8542
     },
     {
       "url": "/tv/channel-runtime.js",
@@ -834,8 +834,8 @@
     },
     {
       "url": "/tv/game-loader.js",
-      "revision": "224b85ae4070ca3300d8ec119153a61ceaa7f29c",
-      "bytes": 18252
+      "revision": "19a9755206518976a5943f528284489ae5985190",
+      "bytes": 18258
     },
     {
       "url": "/tv/games/goon/assets/index-W2w8AfON.js",
@@ -864,8 +864,8 @@
     },
     {
       "url": "/tv/index.html",
-      "revision": "56872165d49357785ccdede2bd19a76d895c5433",
-      "bytes": 15340
+      "revision": "5a65cbbd82e34f66454556621568dffefbddb6dd",
+      "bytes": 15352
     },
     {
       "url": "/tv/landing.css",
@@ -894,8 +894,8 @@
     },
     {
       "url": "/tv/mom-tour.js",
-      "revision": "e0ba35630c45816b4de3895ceff0d89f3116d271",
-      "bytes": 27560
+      "revision": "dc58add86625da89c3f2e7bbbf124df310c6fc5c",
+      "bytes": 27572
     },
     {
       "url": "/tv/mount.js",
@@ -986,5 +986,5 @@
   "fontStyles": [
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap"
   ],
-  "version": "49ca5ab7f611cd6f99fe"
+  "version": "09ca3735286c7abe96c5"
 }

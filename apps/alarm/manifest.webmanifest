@@ -2,7 +2,7 @@
   "id": "/apps/alarm/",
   "name": "MOM's: 2048 Reminder",
   "short_name": "MOM's: 2048",
-  "description": "2048 on the Coach Reminders mini-computer, plus reminders: a horn alarm while the app is open, and push reminders once installed to your Home Screen. Locked-phone horns need the Android app.",
+  "description": "2048 on the Space Troll Reminders mini-computer, plus reminders: a horn alarm while the app is open, and push reminders once installed to your Home Screen. Locked-phone horns need the Android app.",
   "start_url": "/apps/alarm/",
   "scope": "/apps/alarm/",
   "display": "standalone",

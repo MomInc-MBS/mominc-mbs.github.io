@@ -14,7 +14,7 @@ export const SITE_QUESTIONS=[
     "title": "GOON",
     "questions": [
       "Who, if anyone, supports what you are trying to do?",
-      "Should the coach involve them, remind you about them, or keep the plan between you and the coach?",
+      "Should your Space Troll involve them, remind you about them, or keep the plan between you and your Space Troll?",
       "When do you reliably have help, company or accountability?"
     ]
   },
@@ -32,8 +32,8 @@ export const SITE_QUESTIONS=[
     "title": "DJ SCRATCH",
     "questions": [
       "What reliably gets you to start: a deadline, a person, music, a checklist, a joke, or something else?",
-      "How should your coach speak to you: direct, calm, warm, funny, quiet, or a mix?",
-      "What should your coach never say to you?"
+      "How should your Space Troll speak to you: direct, calm, warm, funny, quiet, or a mix?",
+      "What should your Space Troll never say to you?"
     ]
   },
   {
@@ -60,7 +60,7 @@ export const SITE_QUESTIONS=[
     "questions": [
       "What movement do you do in a normal week right now?",
       "What movement have you done before, even if you stopped?",
-      "Any injury, pain, disability or other limit the coach should work around? This is context, not a diagnosis."
+      "Any injury, pain, disability or other limit your Space Troll should work around? This is context, not a diagnosis."
     ]
   }
 ];

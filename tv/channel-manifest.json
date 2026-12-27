@@ -76,7 +76,7 @@
         "genre": "how a claim is made",
         "premise": "Six test tubes. Follow the facts through the factory.",
         "cta": "Enter the factory",
-        "does": "Mix twelve old coaches. Bust their myths.",
+        "does": "Mix twelve old Space Trolls. Bust their myths.",
         "duration": "About 4 minutes",
         "input": "tap, mouse or keyboard",
         "hero": "assets/marks/girlfriend.png",
@@ -165,8 +165,8 @@
         "profile_intro": "SET THE VOICE BEFORE MOM SETS IT FOR YOU.",
         "profile_questions": [
           "What gets you started? A deadline, a person, music, a list, a joke, or something else?",
-          "How should your coach talk to you? Direct, calm, warm, funny, quiet, or a mix?",
-          "What should your coach never say to you?"
+          "How should your Space Troll talk to you? Direct, calm, warm, funny, quiet, or a mix?",
+          "What should your Space Troll never say to you?"
         ],
         "share_image": "assets/marks/djscratch.png"
       },
@@ -226,7 +226,7 @@
         "cta2": "Walk In And Look Twice",
         "progress_key": "mbs-lilbf-museum-v2",
         "continue_cta": "Continue The Museum",
-        "profile_intro": "THE COACH CANNOT DESIGN FOR A ROOM IT HAS NOT SEEN.",
+        "profile_intro": "THE SPACE TROLL CANNOT DESIGN FOR A ROOM IT HAS NOT SEEN.",
         "profile_questions": [
           "Where would you usually train: home, gym, outdoors, somewhere else, or not sure yet?",
           "How much clear floor space do you actually have?",
@@ -287,10 +287,10 @@
         "cta2": "Make The First Merge",
         "progress_key": "",
         "continue_cta": "",
-        "profile_intro": "YOUR COACH SHOULD KNOW WHO IS IN THE ROOM.",
+        "profile_intro": "YOUR SPACE TROLL SHOULD KNOW WHO IS IN THE ROOM.",
         "profile_questions": [
           "Who helps you with your goals, if anyone?",
-          "Should the coach tell them, remind you, or keep it just between you two?",
+          "Should your Space Troll tell them, remind you, or keep it just between you two?",
           "When do you have help or company?"
         ],
         "share_image": "assets/mom-inc-mark.png"
@@ -423,7 +423,7 @@
         "profile_questions": [
           "What movement do you do in a normal week right now?",
           "What movement have you done before, even if you stopped?",
-          "Any injury, pain, disability or other limit the coach should work around? This is context, not a diagnosis."
+          "Any injury, pain, disability or other limit your Space Troll should work around? This is context, not a diagnosis."
         ],
         "share_image": "assets/marks/armie.png"
       },

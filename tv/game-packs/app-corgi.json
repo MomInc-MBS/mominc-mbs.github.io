@@ -134,8 +134,8 @@
     },
     {
       "url": "/tv/game-loader.js",
-      "revision": "224b85ae4070ca3300d8ec119153a61ceaa7f29c",
-      "bytes": 18252
+      "revision": "19a9755206518976a5943f528284489ae5985190",
+      "bytes": 18258
     },
     {
       "url": "/tv/tv.css",
@@ -144,5 +144,5 @@
     }
   ],
   "fontStyles": [],
-  "version": "1d8a58f88496e7adb96a"
+  "version": "0f47bbb541e7c4dbcf9d"
 }

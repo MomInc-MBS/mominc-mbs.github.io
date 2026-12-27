@@ -295,12 +295,12 @@ def identity_markup(identity_api):
     if not identity_api:
         return ""
         return (u'\n    <p class="profile-later">There is nowhere to send this, so nothing here asks for '
-                u'your email or number. If a live mission and a Coach AI are built, this is where the card '
+                u'your email or number. If a live mission and a Space Troll AI are built, this is where the card '
                 u'would say exactly what it keeps and for how long, and ask before anything is sent.</p>')
     return (u'\n    <form class="identity" id="identityForm" action="%s" method="post">\n'
-            u'      <h3>Save this coach profile</h3>\n'
+            u'      <h3>Save this Space Troll profile</h3>\n'
             u'      <p>Choose email or text. It is used only to save this profile, to enforce one prize '
-            u'entry per person, and to deliver the Coach AI if you win. This does not enter you: entry '
+            u'entry per person, and to deliver the Space Troll AI if you win. This does not enter you: entry '
             u'happens only after a live mission. No marketing, ever.</p>\n'
             u'      <p class="q"><label><input type="radio" name="channel" value="email" required> Email</label>\n'
             u'        <label><input type="radio" name="channel" value="sms" required> Text message</label></p>\n'

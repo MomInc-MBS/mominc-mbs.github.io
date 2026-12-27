@@ -269,8 +269,8 @@
     },
     {
       "url": "/play/misinformation/stories.js",
-      "revision": "24dfbb3a7323afe38b055dca45a4d366aec4667f",
-      "bytes": 8922
+      "revision": "936f02bf6b0c277cb48cb5bd37bbeb5cfc8c3be8",
+      "bytes": 8942
     },
     {
       "url": "/play/misinformation/style.css",
@@ -284,12 +284,12 @@
     },
     {
       "url": "/tv/game-loader.js",
-      "revision": "224b85ae4070ca3300d8ec119153a61ceaa7f29c",
-      "bytes": 18252
+      "revision": "19a9755206518976a5943f528284489ae5985190",
+      "bytes": 18258
     }
   ],
   "fontStyles": [
     "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap"
   ],
-  "version": "0b22654bab3113624848"
+  "version": "faed56655b9c1d4aa5d6"
 }

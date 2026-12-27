@@ -124,8 +124,8 @@ const HINTS = {
       "hint": "The right MYR5 is a recipe. Pour the tubes in the order shown.",
       "steps": [
         "Pour tubes 1 through 6, left to right: Sentience juice, Mother’s love, Dog loyalty, Small juice, Womanly wit, MBS Fuel.",
-        "Mould the coach. Close the build report. Pack the coach.",
-        "Take the goggles. If you poured in another order, press Mix another coach and try the right recipe."
+        "Mould the Space Troll. Close the build report. Pack the Space Troll.",
+        "Take the goggles. If you poured in another order, press Mix another Space Troll and try the right recipe."
       ],
       "source": "girlfriend.js: TUBES, makeLine.correct, mouldCoach, pack and goggles"
     },
@@ -148,7 +148,7 @@ const HINTS = {
         "Open the Helping Hand offer. Finish your hand. Then enter Coach Armie. Pick your style and skill.",
         "In the two-lane runs, dodge walls and jump cracks and stones. Follow the turn shown ahead. For TAP NOW, tap nine times. The first tap starts the timer if it is on.",
         "At the three marked turns, go left, right, then left. Answer each question with its clue. Mistakes are explained. Looking back pauses the tapping timer.",
-        "After the last hall, finish the lab scene. Then customize your MYR5. Use your coach when you are ready."
+        "After the last hall, finish the lab scene. Then customize your Space Troll MYR5. Use your Space Troll when you are ready."
       ],
       "source": "armie.html: routes, startRun, tap, rear view, feedback and startLab; maze-ui.mjs controls"
     },
@@ -256,9 +256,9 @@ function dressGoggles(dg) {
     (h.steps.length ? '<details><summary>Show the solution</summary>' + h.steps.map((step,i) => '<p>' + (i+1) + '. ' + escape(step) + '</p>').join('') + '</details>' : '') + '</details>').join('');
   body.innerHTML = '<h2>KNOWLEDGE IS POWER</h2><p class="sub">THE GOGGLES · HINTS &amp; SOLUTIONS</p>' +
     '<p>Your goggles work on every page. If you wait five seconds, an orange border shows your next move. Finish a page and the next one lights up.</p><p>Pick a page for a hint. Open its solution for the steps.</p>' + pages +
-    '<details><summary>Scan old coach beliefs</summary>' + CORRECTIONS.map(r => '<details><summary>' + r.belief + '</summary><p>FOUND: ' + r.belief + '</p><p>FIX: ' + r.correction + '</p></details>').join('') + '</details>' +
-    '<p style="margin:18px 0 6px;font-weight:800">UNLOCKED WITH YOUR GOGGLES: COACH JUMP</p><p>Every round a new paper Coach climbs the pyramid. Lean your phone or use the arrow keys.</p>' +
-    '<p><a href="/apps/jump/" style="display:inline-block;min-height:44px;line-height:44px;padding:0 20px;border:3px solid #1d1428;border-radius:999px;background:#c8ff4d;color:#1d1428;font-weight:800;text-decoration:none">DOWNLOAD COACH JUMP</a></p>' +
+    '<details><summary>Scan old Space Troll beliefs</summary>' + CORRECTIONS.map(r => '<details><summary>' + r.belief + '</summary><p>FOUND: ' + r.belief + '</p><p>FIX: ' + r.correction + '</p></details>').join('') + '</details>' +
+    '<p style="margin:18px 0 6px;font-weight:800">UNLOCKED WITH YOUR GOGGLES: SPACE TROLL JUMP</p><p>Every round a new paper Space Troll climbs the pyramid. Lean your phone or use the arrow keys.</p>' +
+    '<p><a href="/apps/jump/" style="display:inline-block;min-height:44px;line-height:44px;padding:0 20px;border:3px solid #1d1428;border-radius:999px;background:#c8ff4d;color:#1d1428;font-weight:800;text-decoration:none">DOWNLOAD SPACE TROLL JUMP</a></p>' +
     '<p class="foot">I can show you the way. You still have to walk it.</p>';
 }
 
@@ -336,7 +336,7 @@ export default {
       L.to('goggles');awardGoggles();render();returnFocus=goggles;vis.hidden=false;vis.classList.add('on');
       dock.inert=true;props.inert=true;get('dgVisX').focus();
     });
-    const another=action('Make another coach',()=>{
+    const another=action('Make another Space Troll',()=>{
       if(busy||!['grab','goggles'].includes(L.phase))return;
       closeGoggles();resetFactory();tubeButtons[0].focus();
     });
@@ -368,7 +368,7 @@ export default {
           if(jump!==mine)return;
           jump=null;game?.dispose();game=null;host.remove();free();
           busy=false;dock.inert=false;props.inert=false;
-          resetFactory();say.textContent='Make a new coach.';tubeButtons[0].focus();
+          resetFactory();say.textContent='Make a new Space Troll.';tubeButtons[0].focus();
         };
         mine.dispose=()=>{if(jump===mine)jump=null;game?.dispose();game=null;host.remove();free();};
         game=startGame(host,{paperImg:paper,startLevel:1,seed:Date.now(),subscribeMotion:subscribeTilt,onEnd:end,onExit:end}); // arrow keys + leaning only
@@ -419,8 +419,8 @@ export default {
       get('dgPaperMould').hidden=stage.dataset.motion!=='moulding';
       get('dgPaperMixer').hidden=!['pour','mould'].includes(L.phase);
       get('dgPaperGoggles').toggleAttribute('hidden',(busy&&!['lowering','walking'].includes(stage.dataset.motion))||!['grab','goggles'].includes(L.phase));
-      say.textContent=busy ? ({pouring:'Pouring the tubes.',moulding:'Pressing a paper coach onto the belt.',packing:'Folding the box around the coach.',shipping:'Sending the box out.',lowering:'Original pattern accepted. Dr Girlfriend lowers the goggles.',walking:'Dr Girlfriend walks away. The goggles are yours.'}[stage.dataset.motion]) :
-        ({pour:(6-L.poured)+' tubes left. Pick one.',mould:'The mix is ready. Mould it.',pack:batch?.special?'Original purple MYR5 made. Pack it.':batch?'MYR'+batch.version+' made. Pack this paper coach.':'One coach made. Pack it.',grab:'Box sent. Take the goggles.',goggles:'The goggles are yours.'}[L.phase]);
+      say.textContent=busy ? ({pouring:'Pouring the tubes.',moulding:'Pressing a paper Space Troll onto the belt.',packing:'Folding the box around the Space Troll.',shipping:'Sending the box out.',lowering:'Original pattern accepted. Dr Girlfriend lowers the goggles.',walking:'Dr Girlfriend walks away. The goggles are yours.'}[stage.dataset.motion]) :
+        ({pour:(6-L.poured)+' tubes left. Pick one.',mould:'The mix is ready. Mould it.',pack:batch?.special?'Original purple Space Troll MYR5 made. Pack it.':batch?'MYR'+batch.version+' made. Pack this paper Space Troll.':'One Space Troll made. Pack it.',grab:'Box sent. Take the goggles.',goggles:'The goggles are yours.'}[L.phase]);
       get('dgUnitDetails').hidden=!['pack','grab','goggles'].includes(L.phase);
       get('dgBatchRecord').hidden=!batch;
     }
