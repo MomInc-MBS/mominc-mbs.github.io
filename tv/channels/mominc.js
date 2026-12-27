@@ -92,7 +92,7 @@ export default {
       "She saved their worlds. She sent me to yours. You are in good hands.",
       "Food. Water. Warmth. She starts with what you need.",
       "Cinder had ash. Brine had salt. Frost had darkness. She fixed all three.",
-      "I am MYR5. Your coach. Your guide. Her next good idea.",
+      "I am MYR5. Your Space Troll. Your guide. Her next good idea.",
       "She listened. She helped. She stayed. She always stays.",
       "There was life before MOM. There is life after MOM. This part is easier.",
       "Your future was uncertain. She made a plan. You are in it.",

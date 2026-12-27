@@ -10,7 +10,7 @@ const MAX_TRIES = 4;
 // There is deliberately NO per-occurrence send cap: the schedule is 0/300/480/540 s then every 30 s. Provider limits (429 + Retry-After) back off, and
 // intended vs effective send times are logged per attempt (attempts.intended_at / sent_at).
 
-const COACH_NAME = "MOM's: Coach MYR5";
+const COACH_NAME = "MOM's: Space Troll MYR5";
 const coachBody = l => [...String(l ?? '').replace(/\s+/g, ' ').trim()].slice(0, 120).join('') || 'Time for your reminder.';
 const one = (db, sql, ...a) => db.prepare(sql).bind(...a).first();
 const many = async (db, sql, ...a) => (await db.prepare(sql).bind(...a).all()).results;

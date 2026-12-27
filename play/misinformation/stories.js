@@ -17,7 +17,7 @@ export const STORY_TEMPLATES=Object.freeze([
     'MOM Inc. confirms receipt of one {adjective} escape attempt. Your cargo manifest listed {subject}; the accounting department renamed it {noun}. You were instructed to {verb} {adverb} until the navigation screen displayed "{place}". A printer has been promoted for your bravery.',
     'adjective subject noun verb adverb place'),
   template('hr-warning','Final warning from Human Resources',
-    'A cardboard cutout of {person} has been appointed your {adjective} supervisor. Its mandatory training video is titled "{event}". You must {verb} {adverb}, return {noun} to the supply cupboard, and stop teaching the escape pod to unionize.',
+    'A cardboard cutout of {person} has been appointed your {adjective} supervisor. Its mandatory training video is titled "{event}". You must {verb} {adverb}, return {noun} to the supply cupboard, and stop teaching the Space Troll pod to unionize.',
     'person adjective event verb adverb noun'),
   template('station-cafeteria','The station lunch special',
     'Today at the MOM Inc. cafeteria: a {adjective} special named "{subject}". The menu cites a folder labeled "{theory}" as its recipe book. Please {verb} {adverb} when your order number is called. Your complimentary side dish is called {noun}. The chef is a fax machine.',
@@ -28,8 +28,8 @@ export const STORY_TEMPLATES=Object.freeze([
   template('board-meeting','Emergency board meeting',
     'The board held an emergency meeting about {subject}. A cardboard cutout of {person} chaired proceedings; a {adjective} stapler recorded the minutes. The unanimous resolution: {verb} {adverb}. The minutes were immediately filed under "{theory}" and launched into the sun.',
     'subject person adjective verb adverb theory'),
-  template('pod-inspection','Escape pod inspection',
-    'An inspector found {noun} in the escape pod and declared the entire vessel {adjective}. The dashboard was playing a documentary titled "{event}". You were told to {verb} {adverb} at the next checkpoint, then set the destination label to "{place}". The inspector confiscated gravity.',
+  template('pod-inspection','Space Troll pod inspection',
+    'An inspector found {noun} in the Space Troll pod and declared the entire vessel {adjective}. The dashboard was playing a documentary titled "{event}". You were told to {verb} {adverb} at the next checkpoint, then set the destination label to "{place}". The inspector confiscated gravity.',
     'noun adjective event verb adverb place'),
   template('intern-handbook','The intern survival handbook',
     'Welcome to MOM Inc., intern. Your {adjective} desk is beside a display labeled "{subject}". If the alarm sounds, {verb} {adverb} and hand the cardboard cutout of {person} a note reading "{noun}". Do not make eye contact with the quarterly forecast.',
@@ -47,7 +47,7 @@ export const STORY_TEMPLATES=Object.freeze([
     'A {adjective} mechanical pigeon delivered a folder labeled "{theory}". Its cover sheet mentioned {subject}, but the inside contained only a postcard titled "{event}". You decided to {verb} {adverb}. The pigeon invoiced MOM Inc. for {noun} and flew into a meeting.',
     'adjective theory subject event verb adverb noun'),
   template('arrival-party','The arrival party',
-    'At the station gate, a banner announced: "Welcome, {subject}!" A cardboard cutout of {person} greeted your {adjective} escape pod. The party playlist was named "{event}". You chose to {verb} {adverb}, and MOM Inc. accidentally approved your vacation request.',
+    'At the station gate, a banner announced: "Welcome, {subject}!" A cardboard cutout of {person} greeted your {adjective} Space Troll pod. The party playlist was named "{event}". You chose to {verb} {adverb}, and MOM Inc. accidentally approved your vacation request.',
     'subject person adjective event verb adverb')
 ]);
 

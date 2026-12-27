@@ -46,7 +46,7 @@ test('coach is a self-contained PWA at /apps/coach/: ready link, release entry, 
   const c = JSON.parse(rd('apps/apps.json')).apps.find(a => a.id === 'coach'), e = JSON.parse(rd('apps/releases.json')).apps.find(a => a.id === 'coach');
   assert.equal(c.status, 'ready'); assert.equal(c.href, '/apps/coach/');
   assert.equal(e.platform, 'pwa'); assert.equal(e.url, 'https://mominc.online/apps/coach/'); assert.match(e.version, /^[0-9a-f]+$/);
-  assert.equal(JSON.parse(rd('apps/coach/manifest.webmanifest')).name, "MOM's: Coach MYR5");
+  assert.equal(JSON.parse(rd('apps/coach/manifest.webmanifest')).name, "MOM's: Space Troll MYR5");
   assert.match(rd('apps/coach/sw.js'), /scope|\/apps\/coach\//);
   assert.equal(rd('game-assets-sw.js').includes('/apps/coach'), false);   // the root worker never claims it
   assert.equal(readdirSync(new URL('../tv/game-packs/', import.meta.url)).some(f => rd('tv/game-packs/' + f).includes('/apps/coach/')), false);

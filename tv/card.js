@@ -108,7 +108,7 @@
     // with no code edit. (The old hard-coded "of 6" was the same defect as games/index.html's "6 games".)
     let total = slugs.length;
     try { const f = window.MBS_CHANNELS && window.MBS_CHANNELS.forms; if (f && f.length) total = f.length; } catch {}
-    countEl.textContent = "Your coach file: " + slugs.length + " of " + total + " channels saved.";
+    countEl.textContent = "Your Space Troll file: " + slugs.length + " of " + total + " channels saved.";
     list.textContent = "";
     slugs.forEach(sl => {
       const li = document.createElement("li");

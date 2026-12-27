@@ -179,8 +179,8 @@
     },
     {
       "url": "/apps/apps.json",
-      "revision": "76e3a910be96162f55c1bd7e6c9af235d3a9c403",
-      "bytes": 10249
+      "revision": "5a966018ffcb66062d0bd49b63e9701ce867983a",
+      "bytes": 10315
     },
     {
       "url": "/apps/corgi/app.css",
@@ -219,8 +219,8 @@
     },
     {
       "url": "/apps/jump/menu.mjs",
-      "revision": "7add22a0afe7dccbef12c6af1ae6593be604cac1",
-      "bytes": 7948
+      "revision": "d9301ce1a2b798d8b55943350e0524dbef7f15d6",
+      "bytes": 7978
     },
     {
       "url": "/apps/jump/music/manifest.json",
@@ -319,8 +319,8 @@
     },
     {
       "url": "/games/girlfriend/index.html",
-      "revision": "3eae0017d7eb52dc78f15deeeaf79e5c1e47de40",
-      "bytes": 7464
+      "revision": "d9f9b13bab97b44a8d2bab0bdba8cf7dc4942244",
+      "bytes": 7474
     },
     {
       "url": "/handborne/assets/GLTFExporter-Bjf-hL3X.js",
@@ -609,13 +609,13 @@
     },
     {
       "url": "/tv/card.js",
-      "revision": "f5e500bebff2e9f933ed486eb432c49696d70077",
-      "bytes": 8536
+      "revision": "797a8ec186c5b5d6f60fad2a2ee93ce5b4602e78",
+      "bytes": 8542
     },
     {
       "url": "/tv/channel-manifest.json",
-      "revision": "7d04eac3064d7cca3ade44ba016519fb468957b0",
-      "bytes": 16467
+      "revision": "985f4d7051c6877a2d54e4b41c0544049b0bfd93",
+      "bytes": 16510
     },
     {
       "url": "/tv/channel-runtime.js",
@@ -669,8 +669,8 @@
     },
     {
       "url": "/tv/channels/girlfriend.js",
-      "revision": "16c99723cb7a45b0fd6194ae96e4b1c8bb3abafb",
-      "bytes": 29477
+      "revision": "6891471c1cd746d9db556b0e54a60f588604627d",
+      "bytes": 29585
     },
     {
       "url": "/tv/dj-booth.css",
@@ -694,8 +694,8 @@
     },
     {
       "url": "/tv/game-loader.js",
-      "revision": "224b85ae4070ca3300d8ec119153a61ceaa7f29c",
-      "bytes": 18252
+      "revision": "19a9755206518976a5943f528284489ae5985190",
+      "bytes": 18258
     },
     {
       "url": "/tv/identity.css",
@@ -709,8 +709,8 @@
     },
     {
       "url": "/tv/index.html",
-      "revision": "56872165d49357785ccdede2bd19a76d895c5433",
-      "bytes": 15340
+      "revision": "5a65cbbd82e34f66454556621568dffefbddb6dd",
+      "bytes": 15352
     },
     {
       "url": "/tv/landing.css",
@@ -739,8 +739,8 @@
     },
     {
       "url": "/tv/mom-tour.js",
-      "revision": "e0ba35630c45816b4de3895ceff0d89f3116d271",
-      "bytes": 27560
+      "revision": "dc58add86625da89c3f2e7bbbf124df310c6fc5c",
+      "bytes": 27572
     },
     {
       "url": "/tv/mount.js",
@@ -832,5 +832,5 @@
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Pacifico&family=Special+Elite&display=swap",
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap"
   ],
-  "version": "7665b3ff98100bba2ac3"
+  "version": "0b58d9ccf25952989ece"
 }

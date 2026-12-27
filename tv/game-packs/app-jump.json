@@ -24,8 +24,8 @@
     },
     {
       "url": "/apps/jump/index.html",
-      "revision": "38f2b4ceee8057d63ef9938cd394e8b3dc4b2e24",
-      "bytes": 2429
+      "revision": "1b74901126a064a779488480b78ae39939ba5ab1",
+      "bytes": 2471
     },
     {
       "url": "/apps/jump/lab.css",
@@ -34,13 +34,13 @@
     },
     {
       "url": "/apps/jump/manifest.webmanifest",
-      "revision": "576ff7d0627dab4e57d429f1852e6c428d806a62",
-      "bytes": 771
+      "revision": "f5602cb89f37aa72a85ecca29bf1a20efec85021",
+      "bytes": 789
     },
     {
       "url": "/apps/jump/menu.mjs",
-      "revision": "7add22a0afe7dccbef12c6af1ae6593be604cac1",
-      "bytes": 7948
+      "revision": "d9301ce1a2b798d8b55943350e0524dbef7f15d6",
+      "bytes": 7978
     },
     {
       "url": "/apps/jump/music/daemon-time.m4a",
@@ -169,10 +169,10 @@
     },
     {
       "url": "/tv/game-loader.js",
-      "revision": "224b85ae4070ca3300d8ec119153a61ceaa7f29c",
-      "bytes": 18252
+      "revision": "19a9755206518976a5943f528284489ae5985190",
+      "bytes": 18258
     }
   ],
   "fontStyles": [],
-  "version": "ba7cee83ab7bff9b6402"
+  "version": "d757dbfde3cc146db870"
 }
