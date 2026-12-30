@@ -67,3 +67,14 @@ test('the course description announces progress without legacy damage or time li
  assert.match(courseDescription(view),/Gate 19 of 20.*94,999 km.*19 of 44/);
  assert.equal(courseDescription({...view,distance:100000,phase:'escaped'}),'Course complete. Mothership Desk reached at 100,000 km.');
 });
+
+test('all 200 common-answer steps announce the same whole kilometres as the HUD',async()=>{
+ const {distanceOf}=await import('../../play/misinformation/education.js');
+ const {courseDescription}=await import('../../play/misinformation/scene.js');
+ for(let stage=0;stage<20;stage++)for(let step=1;step<=10;step++){
+  const distance=distanceOf({stage,stagePoints:step*10});
+  const label=courseDescription({kind:'education',distance,history:[]});
+  assert.ok(label.includes(Math.round(distance).toLocaleString('en-US')+' km.'),label);
+  assert.ok(distance<100000);
+ }
+});

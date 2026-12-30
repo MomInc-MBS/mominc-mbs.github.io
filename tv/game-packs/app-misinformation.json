@@ -254,7 +254,7 @@
     },
     {
       "url": "/play/misinformation/scene.js",
-      "revision": "d5ccf2d4eec11661f3ba24e6809dcdcd75a928a3",
+      "revision": "119d30852cefee034975a8625bec2701ee039235",
       "bytes": 9987
     },
     {
@@ -289,5 +289,5 @@
     }
   ],
   "fontStyles": [],
-  "version": "c5b080f34a2c136fad57"
+  "version": "b8aca275cfc6cd567ffb"
 }

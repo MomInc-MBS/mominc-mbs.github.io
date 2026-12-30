@@ -60,7 +60,7 @@ export function courseDescription(state){
  const gate=Math.min(20,1+Math.floor(state.distance/5000));
  const lead=chaseGap(state);
  return state.phase==='escaped'?'Course complete. Mothership Desk reached at 100,000 km.':
-  `Gate ${gate} of 20. ${Math.floor(state.distance).toLocaleString('en-US')} km. MOM is ${lead===44?'at maximum distance behind you':lead>18?'falling behind':'on your trail'}. Lead ${lead} of 44.`;
+  `Gate ${gate} of 20. ${Math.round(state.distance).toLocaleString('en-US')} km. MOM is ${lead===44?'at maximum distance behind you':lead>18?'falling behind':'on your trail'}. Lead ${lead} of 44.`;
 }
 export function sceneFrame(state) {
  const {distance,hits,phase,rounds,score,history=[]}=state;
