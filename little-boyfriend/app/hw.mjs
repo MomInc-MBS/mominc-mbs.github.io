@@ -49,17 +49,26 @@ export function cameraHelp(kind) {
 }
 
 /** Camera. facing 'environment' (rear, default) | 'user'. Returns {video, stream, stop(), facing, caps, onended}. Throws the getUserMedia error. */
-export async function openCamera({ facing = 'environment', host = document.body } = {}) {
+export async function openCamera({ facing = 'environment', host = document.body, signal } = {}) {
   const md = navigator.mediaDevices;
   if (!md?.getUserMedia) throw Object.assign(new Error('no mediaDevices'), { name: 'NotFoundError' });
   const stream = await md.getUserMedia({
     video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } },
     audio: false,
   });
+  const stopTracks = () => stream.getTracks().forEach(t => t.stop());
+  const stale = () => {
+    if (!signal?.aborted && !document.hidden) return;
+    stopTracks(); throw new DOMException('Camera cancelled', 'AbortError');
+  };
+  stale();
+  signal?.addEventListener('abort', stopTracks, {once:true});
   const track = stream.getVideoTracks()[0];
   const s = track.getSettings?.() || {};
   let cams = 1;
   try { cams = (await md.enumerateDevices()).filter(d => d.kind === 'videoinput').length || 1; } catch {}
+  signal?.removeEventListener('abort', stopTracks);
+  stale();
   const video = document.createElement('video');
   video.muted = true; video.playsInline = true; video.autoplay = true;
   video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
@@ -70,27 +79,35 @@ export async function openCamera({ facing = 'environment', host = document.body 
   const cam = {
     video, stream, facing: s.facingMode || facing, onended: null,
     caps: { flip: cams > 1, width: s.width || 0, height: s.height || 0, frameRate: s.frameRate || 0, cams },
-    stop() { track.removeEventListener('ended', ended); stream.getTracks().forEach(t => t.stop()); video.srcObject = null; video.remove(); },
+    stop() { signal?.removeEventListener('abort', abort); track.removeEventListener('ended', ended); stopTracks(); video.srcObject = null; video.remove(); },
   };
+  const abort = () => cam.stop();
+  signal?.addEventListener('abort', abort, {once:true});
   const ended = () => cam.onended?.();
   track.addEventListener('ended', ended);
   try { await video.play(); } catch { /* autoplay blocked: renderer will retry on first tap */ }
+  if (signal?.aborted || document.hidden || track.readyState === 'ended') {
+    cam.stop(); throw new DOMException('Camera cancelled', 'AbortError');
+  }
   return cam;
 }
 
 /** Raw mic (no AGC/NS/echo: the native app records the raw mic). null if denied/missing. */
-export async function openMic() {
+export async function openMic(signal) {
+  if (signal?.aborted || document.hidden) return null;
   try {
-    return await navigator.mediaDevices.getUserMedia({
+    const stream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 }, video: false,
     });
+    if (signal?.aborted || document.hidden) { stream.getTracks().forEach(t => t.stop()); return null; }
+    return stream;
   } catch { return null; }
 }
 
 /** Device pose. start() must be called from a user tap on iOS (requestPermission). Angles are radians relative to the first
  *  sample after start()/recenter(): yaw = alpha (about vertical), pitch = beta, roll = gamma. */
 export function motion() {
-  let on = false, base = null, cb = null;
+  let on = false, base = null, cb = null, generation = 0;
   const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
   const D = Math.PI / 180;
   const h = e => {
@@ -102,14 +119,16 @@ export function motion() {
   return {
     async start() {
       if (on) return true;
+      const mine = generation;
       if (!('DeviceOrientationEvent' in window)) return false;
       const req = DeviceOrientationEvent.requestPermission;
       if (typeof req === 'function') {
         try { if (await req.call(DeviceOrientationEvent) !== 'granted') return false; } catch { return false; }
       }
+      if (document.hidden || mine !== generation) return false;
       base = null; window.addEventListener('deviceorientation', h); on = true; return true;
     },
-    stop() { window.removeEventListener('deviceorientation', h); on = false; },
+    stop() { generation++; window.removeEventListener('deviceorientation', h); on = false; },
     recenter() { base = null; },
     onPose(fn) { cb = fn; },
     get active() { return on; },
@@ -121,6 +140,7 @@ export function motion() {
 export function recorder(canvas, audioStream = null, fps = 30) {
   const mime = pickMime();
   let rec = null, chunks = [], t0 = 0, vs = null;
+  const release = () => { vs?.getTracks().forEach(t => t.stop()); vs = null; };
   return {
     mime,
     start() {
@@ -128,22 +148,23 @@ export function recorder(canvas, audioStream = null, fps = 30) {
       vs = canvas.captureStream(fps);
       const tracks = [...vs.getVideoTracks(), ...(audioStream ? audioStream.getAudioTracks() : [])];
       const ms = new MediaStream(tracks);
-      rec = new MediaRecorder(ms, { mimeType: mime, videoBitsPerSecond: 6_000_000, audioBitsPerSecond: 128_000 });
-      chunks = [];
-      rec.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
-      rec.start(1000);
+      try {
+        rec = new MediaRecorder(ms, { mimeType: mime, videoBitsPerSecond: 6_000_000, audioBitsPerSecond: 128_000 });
+        chunks = [];
+        rec.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
+        rec.start(1000);
+      } catch (error) { release(); throw error; }
       t0 = performance.now();
     },
     stop() {
       return new Promise((resolve, reject) => {
         if (!rec || rec.state === 'inactive') return reject(new Error('not recording'));
         rec.onstop = () => {
-          vs?.getTracks().forEach(t => t.stop());
           resolve({ blob: new Blob(chunks, { type: mime.split(';')[0] }), mime, durMs: Math.round(performance.now() - t0) });
         };
         rec.onerror = e => reject(e.error || new Error('recorder error'));
         rec.stop();
-      });
+      }).finally(release);
     },
     get recording() { return !!rec && rec.state === 'recording'; },
   };

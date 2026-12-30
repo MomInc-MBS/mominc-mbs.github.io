@@ -119,27 +119,35 @@ const cycleFrame = () => { frameIdx = (frameIdx + 1) % METAL.length; setPref('fr
 const cycleStrip = () => { stripMode = STRIP_MODES[(STRIP_MODES.indexOf(stripMode) + 1) % 3]; setPref('stripMode', stripMode); applyFrameLook(); };
 
 // ------------------------------------------------------------------ camera lifecycle + permission recovery
-let camBusy = false;
+const lifetime = new AbortController();
+let captureScope = new AbortController(), openingCamera = null, openingMic = null, openingVoice = null;
+let suspended = document.hidden, finalizing = false, takingPhoto = false, preparing = false;
+const unavailable = () => suspended || document.hidden || lifetime.signal.aborted;
+const ownsCapture = scope => scope === captureScope && !scope.signal.aborted && !unavailable();
 async function startCamera() {
-  if (cam || camBusy || !renderer) return;
-  camBusy = true;
+  if (unavailable() || cam || openingCamera || !renderer) return;
+  const scope = openingCamera = captureScope;
   try {
-    cam = await hw.openCamera({ facing, host: app });
-    cam.onended = () => { const c = cam; cam = null; c?.stop(); renderer?.setSource(null); $('testcard').hidden = false; $('testcard').textContent = 'Camera stopped.'; showMsg(hw.cameraHelp('busy')); };
+    const opened = await hw.openCamera({ facing, host: app, signal: scope.signal });
+    if (!ownsCapture(scope)) { opened.stop(); return; }
+    cam = opened;
+    cam.onended = () => { if (cam !== opened) return; stopCamera(); $('testcard').hidden = false; $('testcard').textContent = 'Camera stopped.'; showMsg(hw.cameraHelp('busy')); };
     renderer.setMirror(cam.facing === 'user'); renderer.setSource(cam.video); $('testcard').hidden = true; hideMsg();
     cam.video.play?.().catch(() => {});
-    const c = cam; stableVideo(c.video).then(() => { if (cam === c) renderer.reveal(); });
+    const c = cam; stableVideo(c.video, scope.signal).then(() => { if (cam === c && ownsCapture(scope)) renderer.reveal(); });
   } catch (e) {
+    if (!ownsCapture(scope)) return;
     renderer.setSource(null);
     $('testcard').hidden = false; $('testcard').textContent = 'No camera: test card shown. The rest of the app still works.';
     showMsg(hw.cameraHelp(hw.cameraErrorKind(e)), hw.cameraErrorKind(e) !== 'notfound' && hw.cameraErrorKind(e) !== 'insecure');
-  } finally { camBusy = false; refreshPhotoReady(); }
+  } finally { if (openingCamera === scope) { openingCamera = null; refreshPhotoReady(); } }
 }
 /** Resolves when the video has decoded frames and its clock is advancing (camera live and stable); gives up after 4 s. */
-function stableVideo(v) {
+function stableVideo(v, signal) {
   return new Promise(res => {
     const t0 = performance.now(); let last = -1, n = 0;
     const poll = () => {
+      if (signal.aborted) return res();
       if (v.readyState >= 2 && v.videoWidth && v.currentTime !== last) { last = v.currentTime; if (++n >= 6) return res(); }
       if (performance.now() - t0 > 4000) return res();
       setTimeout(poll, 60);
@@ -147,23 +155,44 @@ function stableVideo(v) {
     poll();
   });
 }
-function stopCamera() { if (!cam) return; const c = cam; cam = null; c.onended = null; c.stop(); renderer?.setSource(null); }
+function stopCamera() {
+  if (cam) cam.onended = null;
+  captureScope.abort(); captureScope = new AbortController();
+  openingCamera = openingMic = openingVoice = null; preparing = false;
+  cam = null;
+  renderer?.setSource(null);
+}
 async function flipCamera() { facing = facing === 'environment' ? 'user' : 'environment'; setPref('facing', facing); stopCamera(); await startCamera(); }
 function refreshPhotoReady() { $('b-photo').classList.toggle('notready', !(cam && cam.video.readyState >= 2) && !!cam); }
 $('msg-retry').onclick = () => { stopCamera(); startCamera(); };
 
 async function ensureMic() {
+  if (unavailable()) return null;
   if (mic && mic.getAudioTracks().some(t => t.readyState === 'live')) return mic;
-  mic = await hw.openMic();
-  if (mic && voice) voice.attachStream(mic);
-  return mic;
+  if (openingMic) return openingMic;
+  const scope = captureScope;
+  openingMic = hw.openMic(scope.signal).then(stream => {
+    if (!ownsCapture(scope)) { stream?.getTracks().forEach(t => t.stop()); return null; }
+    mic = stream;
+    if (mic && voice) voice.attachStream(mic);
+    return mic;
+  }).finally(() => { if (scope === captureScope) openingMic = null; });
+  return openingMic;
 }
 async function ensureVoice() {
+  if (unavailable()) return null;
   if (voice) return voice;
-  voice = await createVoice();
-  voice.setParams({ speech: voiceSpeech, value: voiceVal }); voice.setEnabled(voiceOn);
-  if (TEST) window.__lbf.voice = voice;
-  return voice;
+  if (openingVoice) return openingVoice;
+  const scope = captureScope;
+  openingVoice = createVoice().then(next => {
+    if (!ownsCapture(scope)) { next.dispose(); return null; }
+    voice = next;
+    if (mic) voice.attachStream(mic);
+    voice.setParams({ speech: voiceSpeech, value: voiceVal }); voice.setEnabled(voiceOn);
+    if (TEST) window.__lbf.voice = voice;
+    return voice;
+  }).finally(() => { if (scope === captureScope) openingVoice = null; });
+  return openingVoice;
 }
 
 // ------------------------------------------------------------------ photo / record / gallery
@@ -173,13 +202,15 @@ const saveItem = async m => {
   return id;
 };
 async function takePhoto() {
-  if (!renderer) return;
+  if (!renderer || takingPhoto || unavailable()) return;
+  takingPhoto = true;
   try {
     const blob = await renderer.photo(), c = renderer.outputCanvas;
     await saveItem({ blob, kind: 'photo', w: c.width, h: c.height, durMs: 0 });
     $('flash').classList.remove('go'); void $('flash').offsetWidth; $('flash').classList.add('go');
     toast('Photo saved to gallery');
   } catch (e) { toast('Photo failed: ' + (e.message || e)); }
+  finally { takingPhoto = false; resumeUpdate(); }
 }
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 function setRecUI(on) {
@@ -190,8 +221,18 @@ function setRecUI(on) {
 }
 async function startRec() {
   if (!hw.capabilities.recorder) return toast('Recording is not supported in this browser');
-  const m = await ensureMic();
-  if (voice) await voice.resume();
+  if (preparing || finalizing || rec || unavailable()) return;
+  const scope = captureScope; preparing = true;
+  let m;
+  try {
+    m = await ensureMic();
+    if (!ownsCapture(scope)) return;
+    if (voiceOn && !voice) await ensureVoice();
+    if (!ownsCapture(scope)) return;
+    if (voice) await voice.resume();
+    if (!ownsCapture(scope)) return;
+  } catch (error) { toast('Audio failed: ' + error.message); return; }
+  finally { if (scope === captureScope) preparing = false; }
   let audio = voice ? voice.stream : m;
   if (!audio) toast('No microphone: video will be silent');
   try { rec = hw.recorder(renderer.outputCanvas, audio); rec.start(); } catch (e) { rec = null; renderer.setAdaptive(true); return toast('Cannot record: ' + (e.message || e)); }
@@ -199,14 +240,20 @@ async function startRec() {
   recTimer = setInterval(() => { $('b-rec').querySelector('.lb').textContent = 'REC ' + fmt(Math.floor((performance.now() - recT0) / 1000)); }, 250);
 }
 async function stopRec() {
-  clearInterval(recTimer); const r = rec; rec = null; setRecUI(false); renderer?.setAdaptive(true);
-  if (!r) return;
+  if (!rec || finalizing) return;
+  finalizing = true;
+  clearInterval(recTimer); const r = rec; rec = null; setRecUI(false);
   try {
     const { blob, mime, durMs } = await r.stop(), c = renderer.outputCanvas;
     if (TEST) window.__lbf.lastRec = { mime, durMs, size: blob.size };
     await saveItem({ blob, kind: 'video', w: c.width, h: c.height, durMs });
     toast(`Video saved (${fmt(Math.round(durMs / 1000))})`);
   } catch (e) { toast('Recording failed: ' + (e.message || e)); }
+  finally {
+    finalizing = false;
+    if (!lifetime.signal.aborted) renderer?.setAdaptive(true);
+    resumeUpdate();
+  }
 }
 const toggleRec = () => (rec ? stopRec() : startRec());
 
@@ -257,7 +304,12 @@ const TAB = {
   Voice(p, redo) {
     p.append(btn(voiceOn ? '✓ Miniature Voice ON (tap = bypass)' : 'Miniature Voice OFF (tap to enable)', async () => {
       voiceOn = !voiceOn; setPref('voiceOn', voiceOn);
-      if (voiceOn || voice) { await ensureMic(); await ensureVoice(); voice.setEnabled(voiceOn); voice.resume(); }
+      if (voiceOn || voice) {
+        const scope = captureScope;
+        await ensureMic(); if (!ownsCapture(scope)) return;
+        const dsp = await ensureVoice(); if (!dsp || !ownsCapture(scope)) return;
+        dsp.setEnabled(voiceOn); dsp.resume();
+      }
       redo();
     }));
     p.append(row(btn((!voiceSpeech ? '✓ ' : '') + 'Miniature (octaves)', () => setVoiceMode(false, redo)), btn((voiceSpeech ? '✓ ' : '') + 'Speech-friendly (semitones)', () => setVoiceMode(true, redo))));
@@ -336,38 +388,64 @@ $('install-go').onclick = async () => { const d = deferredInstall; deferredInsta
 $('install-x').onclick = () => { $('install').hidden = true; };
 
 // ------------------------------------------------------------------ service worker + update prompt
-let swVersion = '', reloading = false;
+let swVersion = '', reloading = false, waiting = null, updateDue = false, reloadDue = false;
+let updateTimer = 0, updateCheck = 0;
+const busy = () => unavailable() || !!(rec || preparing || finalizing || takingPhoto || overlayOpen) ||
+  !$('sheet').hidden || document.activeElement?.isContentEditable ||
+  /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+function resumeUpdate() {
+  clearTimeout(updateTimer);
+  if (reloading || (!updateDue && !reloadDue) || unavailable()) return;
+  if (busy()) { updateTimer = setTimeout(resumeUpdate, 1000); return; }
+  if (reloadDue) {
+    reloading = true;
+    let recent = false;
+    try {
+      recent = Date.now() - Number(sessionStorage.getItem('lbf-reloaded') || 0) < 60000;
+      sessionStorage.setItem('lbf-reloaded', String(Date.now()));
+    } catch {}
+    if (!window.__lbfNoReload && !recent) location.reload();
+    return;
+  }
+  if (!waiting) return;
+  const worker = waiting;
+  waiting = null; updateDue = false;
+  worker.postMessage('SKIP_WAITING');
+}
 function showUpdate(worker) {
   $('update').hidden = false;
-  const apply = () => worker.postMessage('SKIP_WAITING');
-  $('update-btn').onclick = apply;
-  // Auto-update: the new version is already installed in the background; switch (one reload) at the first safe moment:
-  // not while recording, not while a field has focus. The banner button stays as the manual path.
-  const timer = setInterval(() => {
-    if (rec || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;
-    clearInterval(timer); apply();
-  }, 2000);
+  waiting = worker;
+  const request = () => {
+    updateDue = true;
+    if (busy()) toast('Update queued until capture and editing finish');
+    resumeUpdate();
+  };
+  $('update-btn').onclick = request;
+  clearTimeout(updateTimer);
+  updateTimer = setTimeout(() => { updateDue = true; resumeUpdate(); }, 2000);
 }
 async function initSW() {
-  if (!('serviceWorker' in navigator) || Q.has('nosw')) return;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloading) return; reloading = true;
-    let recent = false; try { recent = Date.now() - Number(sessionStorage.getItem('lbf-reloaded') || 0) < 60000; sessionStorage.setItem('lbf-reloaded', String(Date.now())); } catch {}
-    if (!window.__lbfNoReload && !recent) location.reload();   // recent = loop guard
-  });
-  navigator.serviceWorker.addEventListener('message', e => { if (e.data?.version) swVersion = e.data.version; });
+  if (lifetime.signal.aborted || !('serviceWorker' in navigator) || Q.has('nosw')) return;
+  const options = {signal: lifetime.signal};
+  navigator.serviceWorker.addEventListener('controllerchange', () => { reloadDue = true; resumeUpdate(); }, options);
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data?.version) swVersion = e.data.version; }, options);
   try {
     const reg = await navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' });
+    if (lifetime.signal.aborted) return;
     const ask = () => (reg.active || navigator.serviceWorker.controller)?.postMessage('GET_VERSION');
-    const watch = w => w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) showUpdate(w); });
+    const watch = w => w.addEventListener('statechange', () => {
+      if (w.state === 'installed' && navigator.serviceWorker.controller) showUpdate(w);
+    }, options);
     if (reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
-    reg.addEventListener('updatefound', () => reg.installing && watch(reg.installing));
-    navigator.serviceWorker.ready.then(ask);
-    if (TEST) Object.assign(window.__lbf, { checkUpdate: () => reg.update(), swVersion: () => { ask(); return swVersion; } });
-    const upd = () => reg.update().catch(() => {});   // launch (register), visible, online, and at most every 30 min while visible
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) upd(); });
-    addEventListener('online', upd);
-    setInterval(() => { if (!document.hidden) upd(); }, 30 * 60000);
+    reg.addEventListener('updatefound', () => reg.installing && watch(reg.installing), options);
+    navigator.serviceWorker.ready.then(() => { if (!lifetime.signal.aborted) ask(); });
+    if (TEST) Object.assign(window.__lbf, {
+      checkUpdate: () => reg.update(), swVersion: () => { ask(); return swVersion; }, showUpdate, busy
+    });
+    const upd = () => { if (!unavailable()) reg.update().catch(() => {}); };
+    document.addEventListener('visibilitychange', upd, options);
+    addEventListener('online', upd, options);
+    updateCheck = setInterval(upd, 30 * 60000);
   } catch (e) { console.warn('sw', e); }
 }
 
@@ -375,7 +453,9 @@ async function initSW() {
 async function boot() {
   if (TEST) window.__lbf = { hw, mot, get cam() { return cam; }, get rec() { return rec; }, get renderer() { return renderer; } };
   applyFrameLook(); layout();
-  new ResizeObserver(layout).observe(app); addEventListener('resize', layout); addEventListener('orientationchange', layout);
+  const observer = new ResizeObserver(layout);
+  observer.observe(app);
+  for (const event of ['resize', 'orientationchange']) addEventListener(event, layout, {signal:lifetime.signal});
   if (!STUBS && !hw.capabilities.webgl2) {
     showMsg('This browser has no WebGL2, which the miniature look needs. Try a newer Chrome/Safari, or on Android install the APK.', false);
     initSW(); return;
@@ -397,8 +477,14 @@ async function boot() {
   if (!hw.capabilities.recorder) { $('b-rec').hidden = true; toast('Recording is not supported in this browser'); }
 
   // rAF drives the renderer; idle when the page is hidden or the gallery covers it (except while recording)
-  const tick = now => { requestAnimationFrame(tick); if (document.hidden || (overlayOpen && !rec)) return; try { renderer.frame(now); } catch (e) { console.error(e); } if (cam) refreshPhotoReady(); };
-  requestAnimationFrame(tick);
+  let animation = 0;
+  const tick = now => {
+    if (unavailable()) return;
+    animation = requestAnimationFrame(tick);
+    if (overlayOpen && !rec) return;
+    try { renderer.frame(now); } catch (e) { console.error(e); }
+    if (cam) refreshPhotoReady();
+  };
 
   // rail
   $('b-frame').onclick = e => { if ($('b-frame').dataset.long) { delete $('b-frame').dataset.long; return; } cycleFrame(); };
@@ -413,15 +499,39 @@ async function boot() {
 
   // first tap: resume audio, iOS motion permission (must come from a gesture)
   const firstTap = () => { voice?.resume(); if (mot.needsGesture && !mot.active) mot.start(); };
-  addEventListener('pointerup', firstTap);
-  if (hw.capabilities.motion && !mot.needsGesture) mot.start();
+  addEventListener('pointerup', firstTap, {signal:lifetime.signal});
 
-  document.addEventListener('visibilitychange', async () => {
-    if (document.hidden) { if (rec) await stopRec(); stopCamera(); mic?.getTracks().forEach(t => t.stop()); mic = null; }
-    else startCamera();
-  });
-  if (voiceOn) { ensureVoice().catch(() => {}); }
-  startCamera();
+  function suspend() {
+    suspended = true;
+    cancelAnimationFrame(animation); animation = 0;
+    clearTimeout(lp); clearTimeout(updateTimer);
+    if (rec) stopRec(); // keep the busy guard through asynchronous finalization
+    stopCamera();
+    mot.stop();
+    mic?.getTracks().forEach(t => t.stop()); mic = null;
+    voice?.dispose(); voice = null;
+    renderer?.resetTiming?.();
+  }
+  function restore() {
+    if (document.hidden || lifetime.signal.aborted) return;
+    suspended = false;
+    if (!animation) animation = requestAnimationFrame(tick);
+    if (hw.capabilities.motion && !mot.needsGesture) mot.start();
+    if (voiceOn) ensureVoice().catch(() => {});
+    startCamera();
+    resumeUpdate();
+  }
+  const listeners = {signal:lifetime.signal};
+  document.addEventListener('visibilitychange', () => document.hidden ? suspend() : restore(), listeners);
+  addEventListener('pagehide', event => {
+    suspend();
+    if (event.persisted) return;
+    lifetime.abort(); observer.disconnect();
+    clearInterval(updateCheck); clearTimeout(toastT);
+    renderer.dispose?.();
+  }, listeners);
+  addEventListener('pageshow', event => { if (event.persisted) restore(); }, listeners);
+  restore();
   initSW();
 }
 boot();

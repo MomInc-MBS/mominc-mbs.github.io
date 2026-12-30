@@ -60,12 +60,16 @@ function compile(gl, type, src, label) {
 }
 function makeProgram(gl, vs, fs, name) {
   const p = gl.createProgram();
-  const v = compile(gl, gl.VERTEX_SHADER, vs, name + ' vert'), f = compile(gl, gl.FRAGMENT_SHADER, fs, name + ' frag');
-  gl.attachShader(p, v); gl.attachShader(p, f);
-  gl.bindAttribLocation(p, 0, 'aPosition'); gl.bindAttribLocation(p, 1, 'aTextureCoord'); gl.bindAttribLocation(p, 0, 'aPos');
-  gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(`program ${name} failed to link: ${gl.getProgramInfoLog(p)}`);
-  gl.deleteShader(v); gl.deleteShader(f);
+  let v, f;
+  try {
+    v = compile(gl, gl.VERTEX_SHADER, vs, name + ' vert');
+    f = compile(gl, gl.FRAGMENT_SHADER, fs, name + ' frag');
+    gl.attachShader(p, v); gl.attachShader(p, f);
+    gl.bindAttribLocation(p, 0, 'aPosition'); gl.bindAttribLocation(p, 1, 'aTextureCoord'); gl.bindAttribLocation(p, 0, 'aPos');
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(`program ${name} failed to link: ${gl.getProgramInfoLog(p)}`);
+  } catch (error) { gl.deleteProgram(p); throw error; }
+  finally { if (v) gl.deleteShader(v); if (f) gl.deleteShader(f); }
   const cache = new Map();
   return {id: p, name, u(n) { if (!cache.has(n)) cache.set(n, gl.getUniformLocation(p, n)); return cache.get(n); }};
 }
@@ -108,6 +112,42 @@ export async function createRenderer(canvas, {effects, base} = {}) {
   const gl = canvas.getContext('webgl2', {alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true, powerPreference: 'high-performance'});
   if (!gl) throw new Error('WebGL2 is not available');
   return new Renderer(canvas, gl, effects, base).ready();
+}
+
+// A timer query may arrive many frames later. Poll availability only. An
+// unsupported driver or a stalled query uses the delivered frame interval.
+export class FrameTimer {
+  constructor(gl) {
+    this.gl = gl;
+    this.ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
+    this.query = null;
+  }
+  clear() {
+    if (this.query) this.gl.deleteQuery(this.query);
+    this.query = null;
+  }
+  begin(now) {
+    if (this.query || !this.ext) return false;
+    const {gl, ext} = this;
+    this.query = gl.createQuery();
+    if (!this.query) { this.ext = null; return false; }
+    this.start = now;
+    gl.beginQuery(ext.TIME_ELAPSED_EXT, this.query);
+    return true;
+  }
+  end() { this.gl.endQuery(this.ext.TIME_ELAPSED_EXT); }
+  poll(now) {
+    const {gl, ext, query} = this;
+    if (!query) return null;
+    if (gl.getParameter(ext.GPU_DISJOINT_EXT)) { this.clear(); return null; }
+    if (!gl.getQueryParameter(query, gl.QUERY_RESULT_AVAILABLE)) {
+      if (now - this.start > 3000) { this.clear(); this.ext = null; }
+      return null;
+    }
+    const ns = gl.getQueryParameter(query, gl.QUERY_RESULT);
+    this.clear();
+    return Number.isFinite(ns) && ns > 0 ? ns / 1e6 : null;
+  }
 }
 
 class Renderer {
@@ -159,7 +199,7 @@ class Renderer {
 
   // ============================================================ GL resources
   #installContextEvents() {
-    this.onLost = e => { e.preventDefault(); this.lost = true; this.lostCount = (this.lostCount || 0) + 1; console.warn('LBF: webgl context lost'); };
+    this.onLost = e => { e.preventDefault(); this.lost = true; this.matSeq++; this.loadSeq++; this.timer?.clear(); this.lostCount = (this.lostCount || 0) + 1; console.warn('LBF: webgl context lost'); };
     this.onRestored = () => { console.warn('LBF: webgl context restored'); this.lost = false; this.#build(); if (this.frameWanted) this.#loadFrame(this.frameWanted); };
     this.canvas.addEventListener('webglcontextlost', this.onLost);
     this.canvas.addEventListener('webglcontextrestored', this.onRestored);
@@ -189,7 +229,13 @@ class Renderer {
     this.srcTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.srcTex); texParams(gl);
     this.srcSize = [0, 0]; this.haveCam = false; this.staticDone = false; this.nextVirtual = 0; this.pending = 0;
     this.fsGpu = null;
-    this.matCache = new Map(); this.matActive = null;   // programs belong to the old context
+    this.matCache = new Map(); this.matPending = new Map(); this.matActive = null;   // programs belong to the old context
+    // Context restoration invalidates every old handle. #resize must never
+    // delete a stale framebuffer, texture or ring slot in the new context.
+    this.cam = this.held = this.cf = this.glassOut = this.lumaT = null;
+    this.mT = []; this.mO = []; this.gT = []; this.gO = [];
+    this.ring = this.model = null;
+    this.timer = new FrameTimer(gl); this.resetTiming();
     this.#resize();
     if (this.matWanted !== 'original') this.setMaterial(this.matWanted);
   }
@@ -236,7 +282,10 @@ class Renderer {
     this.staticDone = false;
     if (this.source && typeof HTMLVideoElement !== 'undefined' && this.source instanceof HTMLVideoElement && this.source.requestVideoFrameCallback) {
       const v = this.source;
-      const cb = () => { this.pending++; this.vfcId = v.requestVideoFrameCallback(cb); };
+      const cb = () => {
+        if (this.disposed || this.source !== v) return;
+        this.pending++; this.vfcId = v.requestVideoFrameCallback(cb);
+      };
       this.vfcId = v.requestVideoFrameCallback(cb);
     }
   }
@@ -254,7 +303,22 @@ class Renderer {
     this.needsRender = true; // stage 1 re-renders the held pose with the new look
   }
   /** Freeze the quality tier (e.g. while recording: a canvas resize mid-recording breaks MediaRecorder). Self-stepping resumes with true. */
-  setAdaptive(on) { this.adaptive = !!on; this.lowSince = 0; this.headCount = 0; }
+  setAdaptive(on) {
+    this.adaptive = !!on;
+    this.resetTiming();
+    if (this.adaptive && this.deferredQuality) {
+      const requested = this.deferredQuality;
+      this.deferredQuality = null;
+      this.setQuality(requested);
+    }
+  }
+  resetTiming() {
+    this.timer?.clear();
+    this.sampleN = this.lowSince = this.headCount = this.gpuMs = this.stat.ms = 0;
+    this.dtEma = 16.7;
+    this.lastTierChange = this.lastNow || 0;
+    this.timingWarmup = true;
+  }
   setBypass(on) { this.bypass = !!on; this.needsRender = true; }
   setFrameTune(o) { this.tune = frameTune({...this.tune, ...o}); }
   setDepth(o) { this.dp = depthParams({...this.dp, ...o}); }
@@ -309,20 +373,65 @@ class Renderer {
   /** [{id, name, status, disabled}] — 'original' first; candidate/rejected are listed with their status so the shell can hide them. */
   listMaterials() { return (this.matReg?.materials ?? [{id: 'original', name: 'Original', status: 'ship'}]).map(m => ({id: m.id, name: m.name, status: m.status, disabled: !!this.matCache.get(m.id)?.failed})); }
   /** Unknown id -> original. A failed compile disables that material and leaves original. Re-renders the held pose without advancing motion. */
-  async setMaterial(id) {
-    this.matWanted = id || 'original'; const my = ++this.matSeq;
-    const reg = await this.#loadRegistry();
-    if (my !== this.matSeq) return this.matWanted;
-    const def = reg.materials.find(m => m.id === this.matWanted);
-    if (!def || !def.passes?.length) { this.matActive = null; this.matStatus = def || this.matWanted === 'original' ? '' : 'unknown material, using Original'; this.matSwitches++; this.needsRender = true; return 'original'; }
-    let m = this.matCache.get(def.id);
-    if (!m) { m = await this.#compileMaterial(def); this.matCache.set(def.id, m); }
-    if (my !== this.matSeq) return this.matWanted;
-    this.matSwitches++; this.needsRender = true;
-    if (m.failed) { this.matActive = null; this.matStatus = `${def.name} disabled: ${m.failed}`; return 'original'; }
-    this.matActive = m; this.matStatus = ''; return def.id;
+  #dropPassTargets(material, recipient) {
+    for (const ps of material?.passes ?? []) {
+      const reusable = recipient?.passes.find(next => !next.target && next.scale === ps.scale);
+      if (reusable) reusable.target = ps.target;
+      else freeTarget(this.gl, ps.target);
+      ps.target = null;
+    }
   }
-  async #compileMaterial(def) {
+  #deleteMaterial(material) {
+    this.#dropPassTargets(material);
+    for (const ps of material.passes) this.gl.deleteProgram(ps.prog.id);
+    for (const tex of material.texs) this.gl.deleteTexture(tex);
+    material.passes.length = 0;
+    material.texs.length = 0;
+  }
+  async setMaterial(id) {
+    this.matWanted = id || 'original';
+    const my = ++this.matSeq, cache = this.matCache, pending = this.matPending;
+    const reg = await this.#loadRegistry();
+    if (this.lost || this.disposed || my !== this.matSeq) return this.matWanted;
+    const def = reg.materials.find(m => m.id === this.matWanted);
+    let material = cache.get(this.matWanted);
+    if (def?.passes?.length && !material) {
+      let request = pending.get(def.id);
+      if (!request) {
+        request = this.#compileMaterial(def, cache).then(compiled => {
+          pending.delete(def.id);
+          // A lost context owns its own resources. Never delete its handles
+          // from a newly restored context. A superseded compile has no owner.
+          if (this.lost || cache !== this.matCache) return null;
+          if (this.disposed || def.id !== this.matWanted || compiled.failed) {
+            this.#deleteMaterial(compiled);
+            return compiled.failed ? compiled : null;
+          }
+          cache.set(def.id, compiled);
+          return compiled;
+        });
+        pending.set(def.id, request);
+      }
+      material = await request;
+      if (this.lost || this.disposed || my !== this.matSeq || cache !== this.matCache) return this.matWanted;
+    }
+    if (material !== this.matActive) this.#dropPassTargets(this.matActive, material);
+    this.matSwitches++; this.needsRender = true;
+    this.matActive = material?.passes.length ? material : null;
+    this.matStatus = material?.failed ? `${def.name} disabled: ${material.failed}` :
+      def || this.matWanted === 'original' ? '' : 'unknown material, using Original';
+    if (!this.matActive) return 'original';
+    // Three most recent programs/texture sets. Inactive passes never keep
+    // framebuffers. Live inputs within one graph must stay distinct.
+    cache.delete(def.id); cache.set(def.id, material);
+    while (cache.size > 3) {
+      const [key, old] = cache.entries().next().value;
+      this.#deleteMaterial(old); cache.delete(key);
+    }
+    return def.id;
+  }
+  async #compileMaterial(def, cache) {
+    const cancelled = () => this.disposed || this.lost || cache !== this.matCache;
     const gl = this.gl, dir = new URL('materials/', this.base).href, txt = async n => { const r = await fetch(dir + n); if (!r.ok) throw new Error(n + ' ' + r.status); return r.text(); };
     const m = {id: def.id, name: def.name, passes: [], texs: [], failed: ''};
     try {
@@ -330,16 +439,17 @@ class Renderer {
       const head = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n';
       for (const ps of def.passes) {
         const frag = head + common + '\n' + await txt(ps.frag);
+        if (cancelled()) return m;
         m.passes.push({scale: ps.scale ?? 1, prog: makeProgram(gl, MAT_VERT, frag, 'material.' + ps.frag), target: null});
       }
       for (const t of (def.textures ?? []).slice(0, 4)) {
         const img = new Image(); img.src = dir + (t.startsWith?.('textures/') ? t : 'textures/' + t); await img.decode();
-        const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+        if (cancelled()) return m;
+        const tex = gl.createTexture(); m.texs.push(tex); gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);   // POT, REPEAT + mipmaps (contract)
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
-        m.texs.push(tex);
       }
     } catch (e) { m.failed = String(e.message || e).split('\n')[0].slice(0, 160); console.warn('material', def.id, e); }
     return m;
@@ -368,6 +478,7 @@ class Renderer {
 
   setQuality(q) {
     if (!this.tiers.some(t => t.name === q)) throw new Error('unknown quality ' + q);
+    if (!this.adaptive) { this.deferredQuality = q; return; }
     this.ceiling = q; if (this.tier !== q) this.#setTier(q, 'user');
   }
   #setTier(q, why) {
@@ -375,7 +486,7 @@ class Renderer {
     this.log.states.push({t: this.lastNow, tier: q, why});
     if (why === 'misses' && this.lastWhy === 'headroom' && this.lastNow - this.lastTierChange < 20000) this.upBlockedUntil = this.lastNow + 60000;   // stepped up, fell straight back: stop flapping
     this.lastWhy = why;
-    this.tier = q; this.lastTierChange = this.lastNow; this.lowSince = 0; this.headCount = 0; this.#resize();
+    this.tier = q; this.resetTiming(); this.#resize();
   }
 
   stats() { return {fps: this.stat.fps, uniqueFps: this.stat.uniqueFps, ms: this.stat.ms, quality: this.tier, w: this.w, h: this.h, held: this.stat.held, misses: this.stat.misses, reveal: this.vstate, tempo: this.model ? this.model.state : null, material: this.matActive ? this.matActive.id : 'original', material_executions: this.matExec, material_switches: this.matSwitches, unique_poses: this.frameId, presented: this.presented, material_status: this.matStatus}; }
@@ -390,6 +501,9 @@ class Renderer {
     this.setSource(null);
     this.canvas.removeEventListener('webglcontextlost', this.onLost); this.canvas.removeEventListener('webglcontextrestored', this.onRestored);
     const gl = this.gl;
+    this.matSeq++; this.timer?.clear();
+    for (const material of this.matCache.values()) this.#deleteMaterial(material);
+    this.matCache.clear(); this.matPending.clear();
     this.#freeTargets(); this.#freeRing(); this.#dropFrame();
     for (const p of Object.values(this.prog)) gl.deleteProgram(p.id);
     gl.deleteTexture(this.dummy); gl.deleteTexture(this.srcTex); gl.deleteBuffer(this.vbo); gl.deleteVertexArray(this.vao);
@@ -746,17 +860,22 @@ class Renderer {
     const tier = this.tierInfo(), minDt = 1000 / tier.fpsCap;
     const dt = nowMs - this.lastNow;
     if (!force && this.lastDraw && nowMs - this.lastDraw < minDt - 2) { this.#trackDt(nowMs, dt); this.lastNow = nowMs; return false; }
-    const timed = !force && (++this.sampleN % this.W.quality.sampleEvery === 0);
-    const gl = this.gl;
-    if (timed) gl.finish();
-    const t0 = performance.now();
+    if (this.timingWarmup) { this.lastTierChange = nowMs; this.timingWarmup = false; }
+    const measure = !force && this.adaptive && nowMs - this.lastTierChange >= this.W.quality.settleMs;
+    const due = measure && (++this.sampleN % this.W.quality.sampleEvery === 0);
+    const gpu = measure ? this.timer.poll(nowMs) : null;
+    const timed = gpu !== null || (due && !this.timer.ext);
+    const begun = due && this.timer.begin(nowMs);
     this.lastNow = nowMs; this.lastDraw = nowMs;
-    const fresh = this.#pollSource(nowMs);
-    this.#miniature(nowMs, fresh);
-    this.#glass(nowMs);
-    this.#finish(nowMs);
+    try {
+      const fresh = this.#pollSource(nowMs);
+      this.#miniature(nowMs, fresh);
+      this.#glass(nowMs);
+      this.#finish(nowMs);
+    } finally { if (begun) this.timer.end(); }
     this.win.frames++; this.presented++;
-    if (timed) { gl.finish(); this.gpuMs = this.gpuMs ? this.gpuMs * 0.7 + (performance.now() - t0) * 0.3 : performance.now() - t0; this.stat.ms = this.gpuMs; }
+    if (gpu !== null) this.gpuMs = gpu;
+    if (timed) this.stat.ms = this.timer.ext ? this.gpuMs : this.dtEma;
     this.#publish(nowMs, isLive(this));
     if (!force) { this.#trackDt(nowMs, dt); this.#adapt(nowMs, timed); }
     return true;
@@ -777,21 +896,24 @@ class Renderer {
   /** Adaptive quality: step down on sustained misses (<~45 fps while uncapped, or slow GPU samples), step up on measured headroom. */
   #adapt(now, timed) {
     const Q = this.W.quality;
-    if (!this.adaptive || now - this.lastTierChange < Q.settleMs) return;
+    // Do not reset a slow streak between samples or on a disjoint query.
+    if (!this.adaptive || !timed || now - this.lastTierChange < Q.settleMs) return;
     const i = this.tiers.findIndex(t => t.name === this.tier), tier = this.tiers[i];
     const capped = tier.fpsCap < 60;
     const slow = capped ? false : this.dtEma > Q.slowDtMs;
-    const gpuSlow = timed && this.gpuMs > Q.slowGpuMs;
+    const gpuSlow = this.timer.ext && this.gpuMs > Q.slowGpuMs;
     if ((slow || gpuSlow) && i < this.tiers.length - 1) {
+      this.headCount = 0;
       if (!this.lowSince) this.lowSince = now;
       if (now - this.lowSince > Q.downAfterMs) this.#setTier(this.tiers[i + 1].name, 'misses');
       return;
     }
     this.lowSince = 0;
     // step up only when rAF itself runs near 60 Hz (a 30 Hz rAF, e.g. iOS Low Power Mode, is not headroom) and the GPU samples are cheap
-    if (timed && i > 0 && this.dtEma <= Q.slowDtMs && now >= (this.upBlockedUntil || 0) && this.tiers.findIndex(t => t.name === this.ceiling) < i) {
+    if (i > 0 && this.dtEma <= Q.slowDtMs && now >= (this.upBlockedUntil || 0) && this.tiers.findIndex(t => t.name === this.ceiling) < i) {
       const up = this.tiers[i - 1], ratio = (up.w * up.h) / (tier.w * tier.h);
-      if (this.gpuMs * ratio < Q.upGpuMs) { if (++this.headCount >= Q.upSamples && now - this.lastTierChange > Q.upAfterMs) this.#setTier(up.name, 'headroom'); } else this.headCount = 0;
+      const headroom = this.timer.ext ? this.gpuMs * ratio < Q.upGpuMs : this.dtEma < Math.min(18, Q.slowDtMs);
+      if (headroom) { if (++this.headCount >= Q.upSamples && now - this.lastTierChange > Q.upAfterMs) this.#setTier(up.name, 'headroom'); } else this.headCount = 0;
     }
   }
 }
