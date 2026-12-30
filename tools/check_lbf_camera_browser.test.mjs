@@ -214,6 +214,39 @@ test('real scoped worker asks permission before fetching, infers locally and res
   assert.equal(await page.evaluate(()=>readyCount),1,second);
   assert.equal(approvals,2);
   assert.equal(requested.length,4);
+  // Keep the real worker and verified offline pack above. Here only the
+  // detector is replaced. Valid late landmarks must never drive the pose
+  // or be described as a missing face.
+  if(await page.evaluate(()=>__lbf.renderer.faceLook.automatic))await page.click('#face-auto');
+  await page.evaluate(()=>{
+   window.late={frames:0,stopped:0,statuses:[]};
+   window.Worker=class{
+    postMessage({type,id},[bitmap]){
+     bitmap.close();
+     const frame=type==='frame';
+     const data=frame?{type:'result',id,eyes:[.44,.43,.56,.43]}:
+      {type:type==='probe'?'capable':'ready'};
+     if(frame){
+      late.frames++;
+      late.statuses.push(document.querySelector('#face-status').textContent);
+     }
+     setTimeout(()=>this.onmessage?.({data}),frame?330:0);
+    }
+    terminate(){late.stopped++}
+   };
+  });
+  await page.click('#face-auto');
+  await page.waitForFunction(()=>late.stopped===1,{}, {timeout:30000});
+  const slow=await page.evaluate(()=>({...late,automatic:__lbf.renderer.faceLook.automatic,
+   samples:__lbf.renderer.faceSamples.length,message:document.querySelector('#face-status').textContent}));
+  t.diagnostic(JSON.stringify(slow));
+  assert.equal(slow.frames,3);assert.equal(slow.samples,0);assert.equal(slow.automatic,false);
+  assert.match(slow.statuses[1],/Tracking is slow/);
+  assert.doesNotMatch(slow.statuses.join(' '),/No face/);
+  assert.match(slow.message,/took too long.*Manual placement/);
+  assert.ok(await page.getByRole('button',{name:'Check automatic tracking'}).isVisible());
+  assert.ok(await page.locator('#face-color').isVisible());
+  assert.equal(requested.length,4);assert.equal(approvals,2);
   await page.getByRole('button',{name:'Remove download'}).click();
   await page.waitForFunction(()=>/removed/.test(document.querySelector('#face-status').textContent));
   assert.equal(await page.evaluate(async()=>(await caches.keys()).some(k=>k.startsWith('mbs-lbf-face-v1-'))),false);
@@ -297,6 +330,8 @@ test('held manual accessories survive JPEG and decoded video, tracking ages out 
   const clock=performance.now(),capture={serial:r.faceSerial,time:clock,epoch:r.faceEpoch,sw:480,sh:360};
   const eyes=[.44,.43,.56,.43];
   if(!r.acceptFace(capture,eyes,clock))throw Error('missing pose');
+  if(r.faceExpired(clock,clock+249)||!r.faceExpired(clock,clock+250))throw Error('bad sample lifetime');
+  if(r.acceptFace(capture,eyes,clock+250))throw Error('accepted late pose');
   r.frame(clock,true);
   if(!r.poseOnPicture)throw Error('missing pose on camera');
   const holdFrame=r.frameId;

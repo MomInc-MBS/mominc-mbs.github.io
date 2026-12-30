@@ -350,7 +350,7 @@ async function automaticFace() {
       faceStatus('Camera or tracking support is missing. Use manual placement. Reopen online to retry.'); return;
     }
     const worker = new Worker(new URL('face-worker.js', import.meta.url), {type:'classic', name:'Local face effects'});
-    session = tracking = {worker, last:-Infinity, inFlight:false, ready:false};
+    session = tracking = {worker, last:-Infinity, inFlight:false, ready:false, slow:0};
     faceStatus('Checking this browser with a blank frame…'); facePanel();
     await workerProbe(session,'probe');
     let status = await facePort('status');
@@ -393,7 +393,16 @@ async function offerFaceFrame(source, ticket) {
     if (tracking !== session || unavailable() || ticket.epoch !== renderer.faceEpoch) { bitmap.close(); return; }
     const result = await faceMessage(session,{type:'frame',id:ticket.serial,time:ticket.time},bitmap,'result',2500);
     if (result.id !== ticket.serial || ticket.epoch !== renderer.faceEpoch || renderer.faceFreeze) return;
-    const seen = renderer.acceptFace(ticket,result.eyes,performance.now());
+    const now = performance.now();
+    if (renderer.faceExpired(ticket.time,now)) {
+      // A delayed answer says nothing about the current picture. A single
+      // stall can recover. Sustained delay wastes power and cannot track.
+      if (++session.slow >= 3) endTracking('Tracking took too long. Manual placement is on. You can try again.');
+      else faceStatus('Tracking is slow. Waiting for a fresh frame…');
+      return;
+    }
+    session.slow = 0;
+    const seen = renderer.acceptFace(ticket,result.eyes,now);
     faceStatus(seen?'Following your face locally.':'No face in view. Center both eyes or use manual placement.');
   } catch { manualFallback(session); }
   finally { session.inFlight = false; }
@@ -651,7 +660,10 @@ async function boot() {
   catch (e) { showMsg('Renderer failed to start: ' + (e.message || e), false); console.error(e); initSW(); return; }
   if (TEST) window.__lbf.store = store;
   renderer.onFaceSource = offerFaceFrame;
-  renderer.onFaceReset = () => { const hold=$('face-hold'); if (hold) hold.textContent = 'Hold pose'; };
+  renderer.onFaceReset = () => {
+    if (tracking) tracking.slow = 0;
+    const hold=$('face-hold'); if (hold) hold.textContent = 'Hold pose';
+  };
   renderer.onFaceError = () => { face.effect = 0; endTracking('Face effects are unavailable in this browser.'); };
   const resetFace = () => renderer.resetFace?.();
   addEventListener('resize', resetFace, {signal:lifetime.signal});

@@ -845,14 +845,15 @@ class Renderer {
     this.faceFreeze = this.poseOnPicture.pose;
     return true;
   }
+  faceExpired(time, now) { return now - time >= 250; }
   acceptFace(ticket, eyes, now) {
     if (!this.faceLook?.automatic || this.faceFreeze || this.lost || this.disposed ||
-        ticket.epoch !== this.faceEpoch || now - ticket.time >= 250) return false;
+        ticket.epoch !== this.faceEpoch || this.faceExpired(ticket.time,now)) return false;
     const next = eyes && mapFace(eyes, ticket.sw, ticket.sh, this.w, this.h, this.mirror);
     const previous = this.faceSamples.at(-1);
     const pose = smoothFace(previous?.pose, next, ticket.time - (previous?.time ?? 0));
     this.faceSamples.push({pose, time:ticket.time, serial:ticket.serial});
-    this.faceSamples = this.faceSamples.filter(sample => now - sample.time < 250);
+    this.faceSamples = this.faceSamples.filter(sample => !this.faceExpired(sample.time,now));
     return !!pose;
   }
   #facePicture(now) {
@@ -860,7 +861,7 @@ class Renderer {
     if (!look?.effect || !this.haveCam) return this.held.tex;
     let pose = this.faceFreeze;
     if (!pose && look.automatic) {
-      this.faceSamples = this.faceSamples.filter(sample => now - sample.time < 250);
+      this.faceSamples = this.faceSamples.filter(sample => !this.faceExpired(sample.time,now));
       for (let i = this.faceSamples.length - 1; i >= 0; i--) {
         const sample = this.faceSamples[i];
         if (sample.serial <= this.heldSerial) { pose = sample.pose; break; }
