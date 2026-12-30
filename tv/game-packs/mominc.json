@@ -4,8 +4,8 @@
   "assets": [
     {
       "url": "/apps/alarm/app.css",
-      "revision": "f6945a7a563c1fca5288979c87be2b336bd69c73",
-      "bytes": 10849
+      "revision": "0fdf4e7087e2fdcb46755239583771b8b38ccc32",
+      "bytes": 11023
     },
     {
       "url": "/apps/alarm/app.mjs",
@@ -29,8 +29,8 @@
     },
     {
       "url": "/apps/alarm/computer.js",
-      "revision": "1a6ff30e05ad539e31eee963c493ae5be12515ce",
-      "bytes": 17116
+      "revision": "f02f277f916c8d273f8e00a0262d488bc5d455c0",
+      "bytes": 19549
     },
     {
       "url": "/apps/alarm/games/choice.js",
@@ -1106,5 +1106,5 @@
   "fontStyles": [
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap"
   ],
-  "version": "5349487289ea60157fb8"
+  "version": "8310e65d0ea836260bb9"
 }

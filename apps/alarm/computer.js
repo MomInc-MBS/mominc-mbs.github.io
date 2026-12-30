@@ -87,32 +87,42 @@ export const KEYS = {
  up:cap(-.044,.280,.140154,.062), down:cap(-.044,.235,.186850,.062),
  prev:cap(.126,.275,.132104,.143), next:cap(.126,.225,.186982,.143),
 };
-const FOV = 31, GAP = 12.5, MIN_HIT = 44;
-const tangent = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+const WIDE = 31, LONG = 15, GAP = 3, MIN_HIT = 44;
 
 // Summarize the transformed mesh ONCE, excluding the loose cables. Each slice
 // uses its nearest z: this slightly overestimates the silhouette (safe on resize).
-export function cabinetProfile(bounds, visit) {
+// Keep a compact xyz copy for toolbar clearance, tested only when size changes.
+export function cabinetProfile(bounds, visit, count) {
  const bins = [], depth = Math.max(1e-6,bounds.max.z - bounds.min.z);
+ const points = count ? new Float32Array(3*count) : [];
+ let cursor = 0;
  visit(p => {
   const i = Math.floor((p.z - bounds.min.z) * 256 / depth);
   (bins[i] ??= new THREE.Box3()).expandByPoint(p);
+  points[cursor++] = p.x; points[cursor++] = p.y; points[cursor++] = p.z;
  });
- return {...bounds, slices:bins.filter(Boolean)};
+ return {...bounds, slices:bins.filter(Boolean), points};
 }
 function profile(model) {
  const bounds = new THREE.Box3().setFromObject(model,true), p = new THREE.Vector3();
- return cabinetProfile(bounds, add => model.traverse(node => {
+ const meshes = [];
+ let total = 0;
+ model.traverse(node => {
   if (!node.isMesh) return;
   const attr = node.geometry.getAttribute('position');
-  for (let i = 0; i < attr.count; i++) add(p.fromBufferAttribute(attr,i).applyMatrix4(node.matrixWorld));
- }));
+  meshes.push({attr,matrix:node.matrixWorld}); total += attr.count;
+ });
+ return cabinetProfile(bounds, add => {
+  for (const {attr,matrix} of meshes) for (let i = 0; i < attr.count; i++) {
+   add(p.fromBufferAttribute(attr,i).applyMatrix4(matrix));
+  }
+ }, total);
 }
-export function framePlan(width, height, bounds) {
- if (width <= 2 * GAP || height <= 2 * GAP) return null;
- const f = height / (2 * tangent);
+
+function solve(width,height,bounds,gap,fov) {
+ const f = height / (2 * Math.tan(THREE.MathUtils.degToRad(fov/2)));
  function fit(axis, extent) {
-  const slope = (extent / 2 - GAP) / f;
+  const slope = (extent / 2 - gap) / f;
   // Intersect the two frustum inequalities over the measured silhouette.
   let lo = Infinity, hi = -Infinity;
   for (const {min,max} of bounds.slices || [bounds]) {
@@ -123,18 +133,52 @@ export function framePlan(width, height, bounds) {
  }
  const x = fit('x',width), y = fit('y',height);
  const z = Math.max(x.z,y.z,bounds.max.z+.1);
- // The upper antenna occupies x >= -.213, y <= .981, z <= -.025.
- // Clear that corner with a top-center pair when Back would hide its tip.
- const reach = f/(z+.025);
- const paired = width/2-(.213+x.center)*reach < 57 && height/2-(.981-y.center)*reach < 55;
- return {x:x.center, y:y.center, z, paired, near:.05, far:Math.max(12,z-bounds.min.z+1),
+ return {x:x.center, y:y.center, z, fov, f, gap, widthLimited:x.z>=y.z,
+  near:.05, far:Math.max(12,z-bounds.min.z+1),
   glassScale:f/(z-GLASS.z), keyScale:f/(z-KEYS.up.z)};
+}
+function widestFit(width,height,bounds,gap) {
+ const fit = fov => solve(width,height,bounds,gap,fov);
+ const wide = fit(WIDE);
+ if (!wide.widthLimited) return wide;
+ const long = fit(LONG);
+ if (long.widthLimited) return long;
+ // Narrowest vertical FOV that still spans the full available width.
+ let lo = LONG, hi = WIDE;
+ for (let i=0; i<16; i++) {
+  const mid = (lo+hi)/2;
+  if (fit(mid).widthLimited) hi = mid; else lo = mid;
+ }
+ return fit(hi);
+}
+function toolbar(width,height,points,c) {
+ let corner = Infinity, center = Infinity;
+ for (let i=0; i<points.length; i+=3) {
+  const scale = c.f/(c.z-points[i+2]);
+  const y = height/2-(points[i+1]-c.y)*scale;
+  if (y-48 >= corner && y-44 >= center) continue;
+  const dx = Math.abs((points[i]-c.x)*scale);
+  corner = Math.min(corner,Math.max(width/2-dx-53,y-48));
+  center = Math.min(center,Math.max(dx-48,y-44));
+ }
+ return {paired:center>corner, clearance:Math.max(corner,center)};
+}
+export function framePlan(width,height,bounds) {
+ if (!(width>2*GAP && height>2*GAP)) return null;
+ const limit = Math.min(30,Math.min(width,height)/2-.5);
+ for (let gap=GAP; gap<=limit; gap+=.5) {
+  const c = widestFit(width,height,bounds,gap);
+  if (width<320 || height<262 || !bounds.points) return c;
+  const buttons = toolbar(width,height,bounds.points,c);
+  if (buttons.clearance>=2) return {...c,...buttons};
+ }
+ return null; // Keep the expanded interface if no position clears the shell.
 }
 
 // Share an edge between the two rows, not a hit area. Each printed arrow is
 // inside its own target even when two visible key centers are <44 px apart.
 export function keyRects(width,height,plan) {
- const f = height/(2*tangent);
+ const f = plan.f;
  const centers = Object.fromEntries(Object.entries(KEYS).map(([k,p]) => {
   const scale = f/(plan.z-p.z);
   return [k,{x:width/2+(p.x-plan.x)*scale, y:height/2-(p.y-plan.y)*scale, width:p.w*scale}];
@@ -167,6 +211,7 @@ export async function mountComputer(stage, els, onLayout, signal) {
  const viewport = window.visualViewport;
  let scene, camera, renderer, bounds, lost = false, disposed = false, raf = 0;
  let prevOk = true, nextOk = true, expanded = null, lastSize = '', mode = 'list';
+ let fitted = null, measured = '';
  function layout() {
   raf = 0;
   if (disposed) return;
@@ -177,12 +222,14 @@ export async function mountComputer(stage, els, onLayout, signal) {
   const W = panel.clientWidth, H = panel.clientHeight;
   if (!W || !H) return;
   const flat = !bounds || lost;
-  const plan = !flat && framePlan(W,H,bounds);
+  const size = W + 'x' + H;
+  if (!flat && size !== measured) { fitted = framePlan(W,H,bounds); measured = size; }
+  const plan = !flat && fitted;
   const glassW = plan ? plan.glassScale*(GLASS.x1-GLASS.x0) : 0;
   const glassH = plan ? plan.glassScale*(GLASS.y1-GLASS.y0) : 0;
   const tiny = glassW < 176 || glassH < 158;
-  const forced = !plan || W < 244 || H < 262 || (mode === 'alarm' && glassW < 238) || (tiny && mode !== 'list');
-  const auto = mode !== 'list' && (glassW < 300 || glassH < 255);
+  const forced = !plan || W < 320 || H < 262 || (mode === 'alarm' && glassW < 238) || (tiny && mode !== 'list');
+  const auto = mode !== 'list' && (glassW < 320 || glassH < 275);
   const focus = !flat && (forced || (expanded ?? auto));
   const joined = flat || focus;
   panel.classList.toggle('flat', flat);
@@ -190,9 +237,10 @@ export async function mountComputer(stage, els, onLayout, signal) {
   panel.classList.toggle('low',joined && H < 332);
   panel.classList.toggle('expanded', focus);
   panel.classList.toggle('in-glass', !joined);
+  screen?.classList.toggle('al-direct', !joined);
   screen?.classList.toggle('al-paired', !joined && plan.paired);
   if (!joined && plan.paired) screen?.style.setProperty('--al-center',panel.getBoundingClientRect().left - screen.getBoundingClientRect().left + W/2+'px');
-  panel.classList.toggle('compact', !joined && glassH < 270);
+  panel.classList.toggle('compact', !joined && glassH < 290);
   panel.classList.toggle('tiny', !joined && tiny);
   panel.classList.toggle('short', !joined && !tiny && glassH < 180);
   els.expand.hidden = flat || forced;
@@ -201,12 +249,25 @@ export async function mountComputer(stage, els, onLayout, signal) {
   els.clock.hidden = joined || mode !== 'list';
   if (joined) {
    panel.classList.remove('micro');
-   const bar = screen?.classList.contains('al-two-rows') ? 106 : 54;
-   rect(els.crt, 0, bar, W, Math.max(1,H-bar));
+   // Keep the old editor/flat gutters inside the stable safe stage, not around it.
+   const insets = screen && getComputedStyle(screen);
+   const top = Math.max(0,6-(parseFloat(insets?.paddingTop)||0));
+   const bottom = Math.max(0,8-(parseFloat(insets?.paddingBottom)||0));
+   const bar = top + (screen?.classList.contains('al-two-rows') ? 106 : 54);
+   panel.style.setProperty('--toolbar-gap',top+'px');
+   rect(els.crt, 0, bar, W, Math.max(1,H-bar-bottom));
   } else {
    rect(stage, 0, 0, W, H);
-   const size = W + 'x' + H;
-   if (size !== lastSize) { renderer.setSize(W, H, false); lastSize = size; }
+   const dpr = Math.min(devicePixelRatio || 1,1.5);
+   if (size !== lastSize || renderer.getPixelRatio() !== dpr) {
+    if (renderer.getPixelRatio() !== dpr) renderer.setPixelRatio(dpr);
+    renderer.setSize(W,H,false);
+    // setSize floors fractional drawing-buffer dimensions while Three rounds
+    // its viewport. Match the actual backing pixels on both axes.
+    renderer.setViewport(0,0,canvas.width/dpr,canvas.height/dpr);
+    lastSize = size;
+   }
+   camera.fov = plan.fov;
    camera.aspect = W / H; camera.near = plan.near; camera.far = plan.far;
    camera.position.set(plan.x, plan.y, plan.z);
    camera.updateProjectionMatrix(); camera.updateMatrixWorld();
@@ -249,7 +310,7 @@ export async function mountComputer(stage, els, onLayout, signal) {
   if (disposed) return;
   disposed = true;
   resize.disconnect(); cancelAnimationFrame(raf);
-  screen?.classList.remove('al-paired');
+  screen?.classList.remove('al-paired','al-direct');
   screen?.style.removeProperty('--al-center');
   canvas.removeEventListener('webglcontextlost', onLost);
   canvas.removeEventListener('webglcontextrestored', onRestore);
@@ -282,7 +343,7 @@ export async function mountComputer(stage, els, onLayout, signal) {
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); renderer.setClearColor(0, 0);
   scene.add(new THREE.HemisphereLight(0xe8f8ff, 0x241532, 2.1));
   const key = new THREE.DirectionalLight(0xffedcf, 2.5); key.position.set(-1.5, 2, 2.5); scene.add(key);
-  camera = new THREE.PerspectiveCamera(FOV, 1, .05, 12);
+  camera = new THREE.PerspectiveCamera(WIDE, 1, .05, 12);
   layout();
  } catch (error) {
   if (!disposed) { console.warn('3D computer unavailable', error); release(); layout(); }

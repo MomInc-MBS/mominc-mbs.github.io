@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {framePlan,cabinetProfile,keyRects,KEYS} from '../apps/alarm/computer.js';
 import {Box3, Matrix4, Vector3, Quaternion} from '../apps/alarm/vendor/three.module.min.js';
 
-test('all transformed GLB vertices fit behind a 12 CSS pixel inset, with centered projected key targets',()=>{
+test('all transformed GLB vertices fit with thin 3 CSS pixel framing, with centered projected key targets',()=>{
  const b=readFileSync(new URL('../apps/alarm/model/console.glb',import.meta.url));
  assert.equal(b.readUInt32LE(0),0x46546c67);
  const size=b.readUInt32LE(12), glb=JSON.parse(b.subarray(20,20+size));
@@ -28,9 +28,14 @@ test('all transformed GLB vertices fit behind a 12 CSS pixel inset, with centere
  }
  glb.scenes[glb.scene||0].nodes.forEach(i=>visit(i,new Matrix4()));
  assert.equal(positions.length,181946);
- const profile=cabinetProfile(box,visit=>positions.forEach(visit));
- for (const [w,h] of [[390,830],[390,763],[320,466],[320,554],[360,626],[568,306],[320,518],[375,653],[412,867],[430,839],[474,293],[474,262],[750,369],[420,839],[402,867],[980,1010],[310,140],[310,225],[350,260],[380,357],[380,324],[420,366],[402,370],[244,252],[338,309],[444,700],[980,956],[310,412],[720,320]]){
-  const c=framePlan(w,h,profile),f=h/(2*Math.tan(15.5*Math.PI/180));
+ const profile=cabinetProfile(box,visit=>positions.forEach(visit),positions.length);
+ for (const [w,h] of [[390,844],[390,763],[320,475],[320,490],[320,480],[320,568],[360,640],[375,667],[390,830],[390,763],[320,466],[320,554],[360,626],[568,306],[320,518],[375,653],[412,867],[430,839],[474,293],[474,262],[750,369],[420,839],[402,867],[980,1010],[310,140],[310,225],[350,260],[380,357],[380,324],[420,366],[402,370],[244,252],[338,309],[444,700],[980,956],[310,412],[720,320]]){
+  const c=framePlan(w,h,profile),f=h/(2*Math.tan(c.fov*Math.PI/360));
+  assert.ok(c.fov>=15 && c.fov<=31);
+  assert.ok(Math.abs(f-c.f)<1e-7);
+  if(w===390 && h===844) assert.equal(c.fov,15);
+  if(w===320 && h===490) assert.ok(c.gap>3 && c.gap<16);
+  if(w===320 && h===568) assert.ok(c.fov>15 && c.fov<31);
   let gap=Infinity, near=Infinity, far=0, buttonGap=Infinity;
   for (const p of positions){
    const d=c.z-p.z;
@@ -41,9 +46,9 @@ test('all transformed GLB vertices fit behind a 12 CSS pixel inset, with centere
    buttonGap=Math.min(buttonGap,controlDistance);
    gap=Math.min(gap,w/2-Math.abs(p.x-c.x)*f/d,h/2-Math.abs(p.y-c.y)*f/d);
   }
-  assert.ok(gap>=12 && gap<14 && near>c.near && far<c.far, w+'x'+h+' gap '+gap);
-  if(h<262) continue; // keyboard overlay uses the full editor
-  assert.ok(buttonGap>0,w+'x'+h+' covered by toolbar '+buttonGap);
+  assert.ok(gap>=3 && gap<c.gap+1 && near>c.near && far<c.far, w+'x'+h+' gap '+gap);
+  if(h<262||w<320) continue; // keyboard overlay uses the full editor
+  assert.ok(buttonGap>=1,w+'x'+h+' covered by toolbar '+buttonGap);
   const keys=keyRects(w,h,c);
   for(const [name,r] of Object.entries(keys)) {
    const cap=KEYS[name];
@@ -55,4 +60,15 @@ test('all transformed GLB vertices fit behind a 12 CSS pixel inset, with centere
   }
  }
  assert.equal(framePlan(0,0,box),null);
+ assert.equal(framePlan(6,320,box),null);
+ assert.equal(framePlan(320,6,box),null);
+ let count=0,smallest=Infinity;
+ for(let w=320; w<=450; w+=10)for(let h=265;h<=960;h+=15){
+  const c=framePlan(w,h,profile);
+  assert.ok(c && c.clearance>=1,[w,h,c?.clearance].join('/'));
+  smallest=Math.min(smallest,c.clearance);
+  count++;
+ }
+ assert.equal(count,658);
+ assert.ok(smallest>=1);
 });

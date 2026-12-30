@@ -74,22 +74,22 @@
 /* The glass uses the whole safe box. Back and expand sit in the clear top corners. */
 html[data-game="app-alarm"] #stage {
   --edge-l:env(safe-area-inset-left,0px);
-  --edge-t:max(6px,env(safe-area-inset-top));
+  --edge-t:env(safe-area-inset-top,0px);
   inset:0 auto auto 0;width:100%;height:100dvh;overflow:hidden;
-  padding:var(--edge-t) env(safe-area-inset-right,0px) max(8px,env(safe-area-inset-bottom)) var(--edge-l);
+  padding:var(--edge-t) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) var(--edge-l);
   grid-template:minmax(0,1fr)/minmax(0,1fr);
   background:radial-gradient(ellipse at 50% 32%,#45266c 0%,#22103b 57%,#10071f 92%);
 }
 html[data-game="app-alarm"] #stage #back {
-  position:absolute;top:var(--edge-t);left:max(5px,var(--edge-l));width:48px;height:48px;z-index:6;
+  position:absolute;top:max(6px,var(--edge-t));left:max(5px,var(--edge-l));width:48px;height:48px;z-index:6;
   background:#281841;color:#ffe8ae;border:1px solid #785692;box-shadow:inset 0 2px #ffffff1c,0 2px #080411;
 }
 html[data-game="app-alarm"] #host{min-height:0;height:100%}
 .al-keys{display:contents}
 .al:not(.joined) .al-k svg{display:none}
 .al.joined .al-keys{position:absolute;display:flex;align-items:center;justify-content:flex-end;
-  top:0;right:0;width:calc(100% - 54px);height:48px;gap:4px}
-.al-two-rows .al.joined .al-keys{top:52px;width:100%;justify-content:center}
+  top:var(--toolbar-gap,0px);right:0;width:calc(100% - 54px);height:48px;gap:4px}
+.al-two-rows .al.joined .al-keys{top:calc(52px + var(--toolbar-gap,0px));width:100%;justify-content:center}
 .al.joined .al-keys button {
   position:static;flex:0 1 58px;min-width:44px;width:auto!important;height:46px!important;min-height:44px;
   display:grid;place-items:center;border-radius:12px;box-shadow:inset 0 2px #fff2,0 2px #0b0415;
@@ -125,7 +125,8 @@ html[data-game="app-alarm"] #host{min-height:0;height:100%}
 .al .al-bar button.al-stop{color:#ffdcda;background:#6c1538;border-color:#ff786f;padding:0}
 .al .al-swl{display:grid;grid-template-columns:repeat(4,44px);z-index:10}
 .al .al-swl button{padding:3px}
-/* Leave the antenna unobstructed on narrow phones. */
+/* The camera selects the clearer of the corners and the top-center pair. */
+html[data-game="app-alarm"] #stage.al-direct #back{top:var(--edge-t);left:calc(var(--edge-l) + 5px)}
 html[data-game="app-alarm"] #stage.al-paired #back,
 html[data-game="app-alarm"] #stage.al-paired .al-expand{
   width:44px;height:44px;min-width:44px;min-height:44px}
