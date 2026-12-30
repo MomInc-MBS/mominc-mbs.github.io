@@ -123,3 +123,223 @@ test('twenty lifecycle changes and one deferred update after the recording is sa
  t.diagnostic(JSON.stringify({cycles:20,result}));
  assert.deepEqual(errors,[]);
 });
+
+// The package tests run against both the live-site candidate and the owner's
+// stamped dist/site. Set LBF_SITE_ROOT and LBF_MISSING_PACK=1 to exercise the
+// latter before adding its optional sibling.
+test('real scoped worker asks permission before fetching, infers locally and restarts offline',
+ {...browserOptions,timeout:600000},async t=>{
+ const expectedMissing=process.env.LBF_MISSING_PACK==='1';
+ const requested=[],outside=[],errors=[];
+ const {browser,url}=await openSite(t,{root:process.env.LBF_SITE_ROOT || process.cwd(),intercept:path=>{
+  if(path.startsWith('/little-boyfriend/face-packs/'))requested.push(path.split('/').at(-1));
+  return false;
+ }});
+ const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ await context.route('**/*',route=>{
+  if(route.request().url().startsWith(url))return route.continue();
+  outside.push('external');return route.abort();
+ });
+ const page=await context.newPage();
+ page.setDefaultTimeout(150000);
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>{
+  window.__lbfNoReload=true;
+  localStorage.setItem('lbf.prefs',JSON.stringify({quality:'low',anticipate:false,sceneFrame:null}));
+  const input=document.createElement('canvas');input.width=480;input.height=360;
+  const paint=()=>{const x=input.getContext('2d');x.fillStyle='#16354b';x.fillRect(0,0,input.width,input.height)};
+  paint();setInterval(paint,70);
+  Object.defineProperty(navigator,'mediaDevices',{value:{
+   getUserMedia:async()=>input.captureStream(15),enumerateDevices:async()=>[{kind:'videoinput'},{kind:'videoinput'}]
+  }});
+  window.probes=window.results=window.readyCount=window.busyFrames=window.peakBusy=0;
+  window.Worker=class extends Worker{
+   constructor(script,options){
+    super(script,options);
+    if(options?.type!=='classic')throw Error('expected classic worker');
+    this.addEventListener('message',({data})=>{
+     if(data.type==='capable')window.probes++;
+     if(data.type==='ready')window.readyCount++;
+     if(data.type==='result'){window.results++;window.busyFrames--;}
+    });
+   }
+   postMessage(data,ports){
+    if(data.type==='frame'){window.busyFrames++;window.peakBusy=Math.max(peakBusy,busyFrames);}
+    return super.postMessage(data,ports);
+   }
+  };
+ });
+ let approvals=0;
+ page.on('dialog',d=>{
+  assert.match(d.message(),/13,399,448 bytes/);
+  if(++approvals===1)return d.dismiss();
+  return d.accept();
+ });
+ const controls=async()=>{
+  await page.waitForFunction(()=>window.__lbf?.renderer?.haveCam && navigator.serviceWorker.controller);
+  await page.click('#b-gear');
+  await page.locator('#tabs button').filter({hasText:'Face'}).click();
+  await page.click('[data-effect="1"]');
+ };
+ const track=async()=>{
+  await page.click('#face-auto');
+  await page.waitForFunction(()=>window.results>0||/unavailable|missing/.test(document.querySelector('#face-status')?.textContent));
+  return page.textContent('#face-status');
+ };
+ await page.goto(url+base+'?test=1');
+ await controls();
+ if(process.env.LBF_SHOTS)await page.screenshot({path:process.env.LBF_SHOTS+'/face-controls.png'});
+ assert.deepEqual(requested,[]);
+ await page.click('#face-auto');
+ await page.waitForFunction(()=>/cancelled|unavailable|missing/.test(document.querySelector('#face-status').textContent));
+ assert.equal(approvals,1);assert.deepEqual(requested,[]);
+ const first=await track();
+ t.diagnostic(JSON.stringify({first,approvals,requested}));
+ if(expectedMissing){
+  assert.match(first,/unavailable/);
+  assert.ok((await page.locator('#face-color').isVisible()));
+  assert.equal(await page.evaluate(()=>__lbf.renderer.faceLook.automatic),false);
+ }else{
+  assert.equal(await page.evaluate(()=>readyCount),1);
+  assert.equal(await page.evaluate(()=>peakBusy),1);
+  assert.equal(requested.length,4);
+  await page.click('#face-auto'); // manual
+  const count=await page.evaluate(()=>results);
+  await page.evaluate(()=>new Promise(resolve=>setTimeout(resolve,300)));
+  assert.equal(await page.evaluate(()=>results),count);
+  await context.setOffline(true);
+  await page.reload();
+  await controls();
+  const second=await track();
+  assert.equal(await page.evaluate(()=>readyCount),1,second);
+  assert.equal(approvals,2);
+  assert.equal(requested.length,4);
+  await page.getByRole('button',{name:'Remove download'}).click();
+  await page.waitForFunction(()=>/removed/.test(document.querySelector('#face-status').textContent));
+  assert.equal(await page.evaluate(async()=>(await caches.keys()).some(k=>k.startsWith('mbs-lbf-face-v1-'))),false);
+  await page.click('[data-effect="0"]');
+  assert.equal(await page.evaluate(()=>__lbf.renderer.faceLook.effect),0);
+ }
+ assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);
+ await context.close();
+});
+
+test('held manual accessories survive JPEG and decoded video, tracking ages out and stale flips cannot reattach',
+ {...browserOptions,timeout:480000},async t=>{
+ const {page,errors}=await fixture(t);
+ const report=await page.evaluate(async()=>{
+  const r=__lbf.renderer;
+  const raf=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+  const wait=async fn=>{
+   const limit=performance.now()+20000;
+   while(!fn()){if(performance.now()>limit)throw Error('media wait '+fn);await raf()}
+  };
+  r.debug.setSize(180,320);
+  r.setLook({intensity:0});
+  await r.setMaterial('original');r.setFrame(null);
+  const sample=image=>{
+   const canvas=document.createElement('canvas');canvas.width=180;canvas.height=320;
+   const x=canvas.getContext('2d',{willReadFrequently:true});
+   x.drawImage(image,0,0,180,320);
+   return x.getImageData(0,0,180,320).data;
+  };
+  const preview=()=>{r.frame(performance.now(),true);return sample(r.outputCanvas)};
+  const frameRate=async()=>{
+   const start=performance.now(),count=r.presented;
+   while(performance.now()-start<1200)await raf();
+   return Math.round(1000*(r.presented-count)/(performance.now()-start));
+  };
+  const baselineFps=await frameRate(),control=preview();
+  const pixelError=(a,b,i)=>Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]));
+  const results=[];
+  const next=async(kind)=>{
+   const index=saved.length;
+   if(kind==='video'){
+    document.querySelector('#b-rec').click();
+    await wait(()=>__lbf.rec?.recording);
+    const start=performance.now();
+    while(performance.now()-start<500)await raf();
+    document.querySelector('#b-rec').click();
+   }else document.querySelector('#b-photo').click();
+   await wait(()=>saved.length>index);
+   const item=saved[index];finishSave();
+   await wait(()=>!__lbf.busy());
+   if(item.kind!==kind)throw Error('wrong media kind');
+   if(kind==='photo'){
+    const bitmap=await createImageBitmap(item.blob);
+    try{return sample(bitmap)}finally{bitmap.close()}
+   }
+   const video=document.createElement('video'),url=URL.createObjectURL(item.blob);
+   video.muted=true;video.src=url;
+   try{await video.play();return sample(video)}finally{video.pause();URL.revokeObjectURL(url)}
+  };
+  for(let effect=1;effect<=3;effect++){
+   document.querySelector('#b-gear').click();
+   [...document.querySelectorAll('#tabs button')].find(b=>b.textContent==='Face').click();
+   document.querySelector('[data-effect="'+effect+'"]').click();
+   await raf();preview();
+   document.querySelector('#face-hold').click();
+   if(!r.faceFreeze)throw Error('could not hold '+effect);
+   document.querySelector('#sheet-close').click();
+   const picture=preview(),photo=await next('photo'),video=await next('video');
+   let changed=0,jpeg=0,recording=0;
+   for(let i=0;i<control.length;i+=4){
+    if(pixelError(control,picture,i)<45)continue;
+    changed++;
+    jpeg+=pixelError(photo,picture,i);
+    recording+=pixelError(video,picture,i);
+   }
+   results.push({effect,changed,jpeg:jpeg/changed,video:recording/changed});
+   r.setFaceHold(false);
+  }
+  const manualFps=await frameRate();
+  r.setFaceLook({...r.faceLook,automatic:true});
+  const clock=performance.now(),capture={serial:r.faceSerial,time:clock,epoch:r.faceEpoch,sw:480,sh:360};
+  const eyes=[.44,.43,.56,.43];
+  if(!r.acceptFace(capture,eyes,clock))throw Error('missing pose');
+  r.frame(clock,true);
+  if(!r.poseOnPicture)throw Error('missing pose on camera');
+  const holdFrame=r.frameId;
+  r.setFaceHold(true);r.frame(clock+500,true);
+  if(!r.faceFreeze||r.frameId!==holdFrame)throw Error('pose escaped during hold');
+  r.setFaceHold(false);
+  const live={...capture,epoch:r.faceEpoch,serial:r.faceSerial};
+  r.acceptFace(live,eyes,clock);r.frame(clock+251,true);
+  const expired=!r.poseOnPicture;
+  r.setMirror(!r.mirror);
+  const stale=r.acceptFace(live,eyes,clock+10);
+  return {results,stale,expired,gl:r.gl.getError(),baselineFps,manualFps};
+ });
+ t.diagnostic(JSON.stringify(report));
+ assert.equal(report.expired,true);assert.equal(report.stale,false);assert.equal(report.gl,0);
+ for(const item of report.results){
+  assert.ok(item.changed>100,JSON.stringify(item));
+  assert.ok(item.jpeg<37&&item.video<45,JSON.stringify(item));
+ }
+ assert.deepEqual(errors,[]);
+});
+
+test('unavailable or silent workers and a revoked camera leave manual controls accessible',
+ {...browserOptions,timeout:240000},async t=>{
+ const {page,errors}=await fixture(t);
+ await page.click('#b-gear');
+ await page.locator('#tabs button').filter({hasText:'Face'}).click();
+ await page.click('[data-effect="2"]');
+ await page.evaluate(()=>{window.Worker=undefined});
+ await page.click('#face-auto');
+ assert.match(await page.textContent('#face-status'),/manual placement/i);
+ await page.evaluate(()=>{window.Worker=class{postMessage(_m,[bitmap]){bitmap.close()}terminate(){window.closedWorker=true}}});
+ await page.click('#face-auto');
+ await page.waitForFunction(()=>window.closedWorker===true,{},{timeout:12000});
+ assert.match(await page.textContent('#face-status'),/Adjust placement manually/i);
+ assert.equal(await page.evaluate(()=>__lbf.renderer.faceLook.automatic),false);
+ await page.evaluate(()=>__lbf.cam.stream.getVideoTracks()[0].dispatchEvent(new Event('ended')));
+ assert.equal(await page.evaluate(()=>openTracks()),0);
+ assert.equal(await page.isVisible('#face-color'),true);
+ await page.click('[data-effect="0"]');
+ await page.getByRole('button',{name:'Credits & licence'}).click();
+ assert.ok(await page.locator('#face-credits').isVisible());
+ assert.match(await page.textContent('#face-credits'),/Apache License/);
+ await page.getByRole('button',{name:'Close credits'}).click();
+ assert.deepEqual(errors,[]);
+});

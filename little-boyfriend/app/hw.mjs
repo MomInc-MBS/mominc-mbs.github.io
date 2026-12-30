@@ -169,3 +169,14 @@ export function recorder(canvas, audioStream = null, fps = 30) {
     get recording() { return !!rec && rec.state === 'recording'; },
   };
 }
+
+// Copy the complete, unmirrored camera into a bounded transferable. Cropping
+// and the one mirror are applied later, using the source's actual dimensions.
+export function faceBitmap(source, width, height) {
+  const ratio=Math.min(1,480/Math.max(width,height));
+  return createImageBitmap(source,{
+    resizeWidth:Math.max(1, Math.round(width * ratio)),
+    resizeHeight:Math.max(1, Math.round(height * ratio)),
+    resizeQuality:'low'
+  });
+}

@@ -156,6 +156,7 @@ function stableVideo(v, signal) {
   });
 }
 function stopCamera() {
+  endTracking(tracking?'Tracking paused. Choose automatic tracking to resume.':null);
   if (cam) cam.onended = null;
   captureScope.abort(); captureScope = new AbortController();
   openingCamera = openingMic = openingVoice = null; preparing = false;
@@ -264,7 +265,186 @@ async function openGallery() {
 }
 
 // ------------------------------------------------------------------ settings sheet
-const TABS = ['Look', 'Motion', 'Voice', 'Scene', 'Camera', 'Presets', 'Output', 'Diag'];
+// Face accessories are session-only. A new launch is always Off. The
+// scoped service worker owns all model metadata and optional bytes.
+const faceDefaults = () => ({effect:0, x:.5, y:.42, size:1, strength:.92, tint:'#69f4e6'});
+let face = faceDefaults(), tracking = null, faceNote = 'Choose an accessory for manual placement.';
+function faceStatus(message) {
+  if (message === faceNote) return;
+  faceNote = message;
+  const label = $('face-status');
+  if (label) label.textContent = message;
+}
+function applyFace() {
+  const color = face.tint.slice(1).match(/../g).map(byte => parseInt(byte,16)/255);
+  renderer?.setFaceLook?.({...face, color, automatic:!!tracking?.ready});
+}
+function facePanel() {
+  if (tab === 'Face' && !$('sheet').hidden) showTab('Face');
+}
+function endTracking(message) {
+  const old = tracking;
+  tracking = null;
+  old?.cancel?.();
+  old?.worker.terminate();
+  applyFace();
+  if (message) faceStatus(message);
+  if (old) facePanel();
+}
+function manualFallback(session) {
+  if (tracking !== session) return;
+  endTracking('Automatic tracking unavailable. Adjust placement manually or try again.');
+}
+function facePort(command, status) {
+  return new Promise((resolve,reject)=>{
+    const controller = navigator.serviceWorker?.controller;
+    if (!controller || new URL(controller.scriptURL).pathname !== new URL('./sw.js', import.meta.url).pathname) return reject(Error());
+    const {port1,port2} = new MessageChannel();
+    const stop = () => { clearTimeout(timeout); port1.close(); };
+    const timeout = setTimeout(() => { stop(); reject(Error()); }, command === 'install' ? 90000 : 12000);
+    port1.onmessage = ({data}) => {
+      stop();
+      if (controller !== navigator.serviceWorker.controller || !data?.ok || !/^[a-f0-9]{64}$/.test(data.set) ||
+          (status && data.set !== status.set)) reject(Error());
+      else resolve(data);
+    };
+    try {
+      controller.postMessage({type:'LBF_FACE', command, set:status?.set,
+        acceptBytes:command === 'install' ? status.bytes : undefined}, [port2]);
+    } catch (error) { stop(); port2.close(); reject(error); }
+  });
+}
+function faceMessage(session, message, bitmap, expected, timeout) {
+  return new Promise((resolve,reject)=>{
+    const worker = session.worker;
+    const clear = () => {
+      clearTimeout(timer);
+      worker.onmessage = null; worker.onerror = null; worker.onmessageerror = null; session.cancel = null;
+    };
+    const cancel = () => { clear(); reject(Error()); };
+    const timer = setTimeout(cancel,timeout);
+    session.cancel = cancel;
+    worker.onerror = worker.onmessageerror = cancel;
+    worker.onmessage = ({data}) => {
+      clear();
+      if (data.type !== expected || tracking !== session || unavailable()) reject(Error());
+      else resolve(data);
+    };
+    try { worker.postMessage({...message,bitmap},[bitmap]); }
+    catch { bitmap.close(); cancel(); }
+  });
+}
+async function workerProbe(session, type, set) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 32;
+  const bitmap = await createImageBitmap(canvas);
+  if (tracking !== session || unavailable()) { bitmap.close(); throw Error(); }
+  return faceMessage(session,{type,set},bitmap,type === 'probe' ? 'capable' : 'ready',type === 'probe' ? 5000 : 45000);
+}
+async function automaticFace() {
+  if (!face.effect || tracking || unavailable()) return;
+  let session;
+  try {
+    if (!cam || !window.isSecureContext || !window.caches || !navigator.serviceWorker?.controller ||
+        !window.Worker || !window.createImageBitmap || !window.WebAssembly) {
+      faceStatus('Camera or tracking support is missing. Use manual placement. Reopen online to retry.'); return;
+    }
+    const worker = new Worker(new URL('face-worker.js', import.meta.url), {type:'classic', name:'Local face effects'});
+    session = tracking = {worker, last:-Infinity, inFlight:false, ready:false};
+    faceStatus('Checking this browser with a blank frame…'); facePanel();
+    await workerProbe(session,'probe');
+    let status = await facePort('status');
+    if (tracking !== session || unavailable()) return;
+    if (!status.ready) {
+      const size = status.bytes.toLocaleString('en-US');
+      if (!confirm('Download optional face tracking? '+size+' bytes (12.78 MiB). Camera frames stay on this device. You can remove the download in Face.')) {
+        endTracking('Download cancelled. Manual placement is on.'); return;
+      }
+      faceStatus('Downloading and checking four files…');
+      status = await facePort('install',status);
+    }
+    if (tracking !== session || unavailable()) return;
+    if (!status.ready) throw Error();
+    faceStatus('Testing the downloaded model on a blank frame…');
+    await workerProbe(session,'init',status.set);
+    if (tracking !== session || unavailable()) return;
+    session.ready = true;
+    applyFace();
+    faceStatus('Tracking ready. Look toward the camera.'); facePanel();
+  } catch {
+    if (session) manualFallback(session);
+    else faceStatus('This browser cannot start tracking. Manual placement is available.');
+  }
+}
+async function removeTracking() {
+  endTracking('Checking the local download…');
+  try {
+    const status = await facePort('status');
+    await facePort('remove',status);
+    faceStatus('Download removed. Manual placement is available.');
+  } catch { faceStatus('Could not remove the download. Reopen this app and retry.'); }
+}
+async function offerFaceFrame(source, ticket) {
+  const session = tracking;
+  if (!session?.ready || session.inFlight || unavailable() || ticket.time - session.last < 1000/15 || !face.effect) return;
+  session.last = ticket.time; session.inFlight = true;
+  try {
+    const bitmap = await hw.faceBitmap(source,ticket.sw,ticket.sh);
+    if (tracking !== session || unavailable() || ticket.epoch !== renderer.faceEpoch) { bitmap.close(); return; }
+    const result = await faceMessage(session,{type:'frame',id:ticket.serial,time:ticket.time},bitmap,'result',2500);
+    if (result.id !== ticket.serial || ticket.epoch !== renderer.faceEpoch || renderer.faceFreeze) return;
+    const seen = renderer.acceptFace(ticket,result.eyes,performance.now());
+    faceStatus(seen?'Following your face locally.':'No face in view. Center both eyes or use manual placement.');
+  } catch { manualFallback(session); }
+  finally { session.inFlight = false; }
+}
+function faceControls(panel, redo) {
+  const styles = ['Off','Eye visor','Cheek marks','Headpiece'];
+  const choices = styles.map((name, effect) => {
+    const b = btn(name, () => {
+      face.effect = effect;
+      if (!effect) endTracking('Face effects off.');
+      else { if (!tracking) faceStatus('Manual placement. Adjust the position below.'); applyFace(); }
+      redo();
+    },effect === face.effect);
+    b.dataset.effect = String(effect);
+    b.setAttribute('aria-pressed',String(effect === face.effect));
+    return b;
+  });
+  const label = note(faceNote); label.id = 'face-status'; label.setAttribute('role','status');
+  const list = row(...choices); list.classList.add('face-choices');
+  panel.append(list,label);
+  if (face.effect) {
+    const mode = btn(tracking ? 'Use manual placement' : 'Check automatic tracking', () => {
+      if (tracking) endTracking('Manual placement is on.');
+      else automaticFace();
+    });
+    mode.id = 'face-auto';
+    const freeze = btn(renderer.faceFreeze ? 'Release pose' : 'Hold pose', () => {
+      const release = !!renderer.faceFreeze;
+      const held = renderer.setFaceHold(!release);
+      faceStatus(held?'Pose held until you release it.':release?'Live placement resumed.':'Wait for the accessory to appear.');
+      redo();
+    });
+    freeze.id = 'face-hold';
+    const tint = el('input'); tint.type = 'color'; tint.value = face.tint;
+    tint.id = 'face-color'; tint.setAttribute('aria-label','Accessory color');
+    tint.oninput = () => { face.tint = tint.value; applyFace(); };
+    const fields = el('div','face-fields');
+    for (const [key,name,min,max] of [['x','Across',.08,.92],['y','Down',.08,.92],['size','Size',.45,2],['strength','Strength',0,1]]) {
+      const item = slider(name,min,max,face[key],value => {face[key]=value;applyFace();},value=>Math.round(value*100)+'%');
+      item.querySelector('input').setAttribute('aria-label',name);
+      fields.append(item);
+    }
+    panel.append(row(mode,freeze),fields,row(tint,btn('Reset placement',()=>{
+      face = {...faceDefaults(),effect:face.effect}; renderer.setFaceHold(false); applyFace(); redo();
+    })));
+  }
+  const credits = btn('Credits & licence',()=>$('face-credits').showModal());
+  panel.append(row(btn('Remove download',removeTracking), credits));
+}
+
+const TABS = ['Look', 'Face', 'Motion', 'Voice', 'Scene', 'Camera', 'Presets', 'Output', 'Diag'];
 let tab = pref('tab', 'Look');
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 function btn(txt, fn, on) { const b = el('button', 'btn' + (on ? ' on' : ''), txt); b.onclick = fn; return b; }
@@ -284,6 +464,7 @@ function showTab(t) {
   TAB[t](p, () => showTab(t)); p.scrollTop = keep;
 }
 const TAB = {
+  Face: faceControls,
   Look(p) {
     p.append(slider('Intensity (0 = bypass)', 0, 1, intensity, v => { intensity = v; setPref('intensity', v); pushLook(); }));
     PARAMS.forEach((q, i) => {
@@ -469,6 +650,13 @@ async function boot() {
   try { renderer = await R.createRenderer($('out'), { effects: FX, base: new URL('./', location.href).href }); }
   catch (e) { showMsg('Renderer failed to start: ' + (e.message || e), false); console.error(e); initSW(); return; }
   if (TEST) window.__lbf.store = store;
+  renderer.onFaceSource = offerFaceFrame;
+  renderer.onFaceReset = () => { const hold=$('face-hold'); if (hold) hold.textContent = 'Hold pose'; };
+  renderer.onFaceError = () => { face.effect = 0; endTracking('Face effects are unavailable in this browser.'); };
+  const resetFace = () => renderer.resetFace?.();
+  addEventListener('resize', resetFace, {signal:lifetime.signal});
+  addEventListener('orientationchange', resetFace, {signal:lifetime.signal});
+  $('out').addEventListener('webglcontextlost', () => endTracking('Camera display interrupted. Manual controls are available after recovery.'), {signal:lifetime.signal});
   applyScene(); renderer.setQuality(quality); pushLook();
   if (!shownMaterials().some(m => m.id === material)) material = 'original';
   if (material !== 'original') renderer.setMaterial(material);

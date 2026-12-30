@@ -11,6 +11,90 @@ const smoothstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); retu
 const f32 = Math.fround;
 const RAD = Math.PI / 180;
 
+// Source landmarks and UI anchors are top-left normalized. The only switch to
+// bottom-left texture coordinates is in FACE_FRAGMENT. The camera's cover and
+// mirror are already applied to the retained picture by #cover.
+export function mapFace(eyes, sw, sh, w, h, mirror = false) {
+  if (eyes?.length !== 4 || !eyes.every(Number.isFinite) ||
+      ![sw, sh, w, h].every(n => Number.isFinite(n) && n > 0)) return null;
+  const scale = Math.max(w / sw, h / sh);
+  const point = (u, v) => [w * .5 + (mirror ? .5 - u : u - .5) * sw * scale, h * .5 + (v - .5) * sh * scale];
+  let a = point(eyes[0], eyes[1]), b = point(eyes[2], eyes[3]);
+  if ([a, b].some(([x, y]) => x < 0 || x > w || y < 0 || y > h)) return null;
+  if (b[0] < a[0]) [a, b] = [b, a];
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const size = Math.hypot(dx, dy);
+  if (size < 2) return null;
+  return {x: (a[0] + b[0]) / (2 * w), y: (a[1] + b[1]) / (2 * h), size, roll: Math.atan2(dy, dx)};
+}
+export function smoothFace(previous, next, elapsed) {
+  if (!previous || !next || elapsed >= 250 || elapsed <= 0) return next;
+  const a = 1 - Math.exp(-elapsed / 58);
+  const lerp = key => previous[key] + a * (next[key] - previous[key]);
+  const delta = next.roll - previous.roll;
+  return {x:lerp('x'), y:lerp('y'), size:lerp('size'),
+    roll:previous.roll + a * Math.atan2(Math.sin(delta), Math.cos(delta))};
+}
+
+// Tiny original accessories, expressed in inter-eye distances. The incoming
+// color and alpha are unmodified outside the selected accessory.
+const FACE_FRAGMENT = `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uTex;
+uniform vec2 uSize, uCenter;
+uniform vec3 uColor;
+uniform float uRoll, uWidth, uStrength, uStyle;
+float cover(float d) { return 1.0 - smoothstep(-1.0 / uWidth, 1.0 / uWidth, d); }
+float jewel(vec2 p, vec2 radius) { return (dot(abs(p)/radius,vec2(1.0))-1.0)*min(radius.x,radius.y); }
+float bar(vec2 p, vec2 a, vec2 b, float r) {
+  vec2 d=b-a;
+  return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.0,1.0))-r;
+}
+void main() {
+  vec4 base=texture2D(uTex,vUv);
+  vec2 d=(vec2(vUv.x,1.0-vUv.y)-uCenter)*uSize/uWidth;
+  float c=cos(uRoll),s=sin(uRoll);
+  vec2 p=mat2(c,-s,s,c)*d,q=vec2(abs(p.x),p.y);
+  vec3 ink=vec3(.055,.038,.135), light=mix(uColor,vec3(1.0),.86);
+  vec3 outColor=base.rgb;
+  if (uStyle<1.5) {
+    vec2 z=vec2(q.x,q.y+max(0.0,q.x-.5)*.24);
+    float visor=max(abs(z.y)-.28,max(z.x-.96,z.x+abs(z.y)*.65-1.04));
+    visor=max(visor,z.y-.10-z.x*.67);
+    float stripe=abs(fract((z.x+.42*z.y)*3.6)-.5);
+    vec3 glass=mix(ink,uColor,.30+.30*clamp(.48-z.y*2.0,0.0,1.0));
+    glass=mix(glass,light,.48*cover(stripe-.058));
+    outColor=mix(outColor,ink,cover(visor-.055));
+    outColor=mix(outColor,uColor,cover(visor-.022));
+    outColor=mix(outColor,mix(base.rgb,glass,.71),cover(visor+.028));
+    outColor=mix(outColor,light,cover(bar(z,vec2(.17,-.18),vec2(.84,-.18),.014)));
+    outColor=mix(outColor,light,cover(length(z-vec2(.93,0.0))-.042));
+  } else if (uStyle<2.5) {
+    vec2 z=q-vec2(.56,.43);
+    float mark=min(jewel(z,vec2(.155,.22)),jewel(z-vec2(.245,-.085),vec2(.087,.115)));
+    mark=min(mark,jewel(z-vec2(-.22,.01),vec2(.05,.078)));
+    outColor=mix(outColor,ink,cover(mark-.026));
+    outColor=mix(outColor,uColor,cover(mark));
+    outColor=mix(outColor,light,cover(jewel(z+vec2(.025,.043),vec2(.066,.125))));
+    outColor=mix(outColor,uColor,cover(bar(z,vec2(.025,.315),vec2(.32,.10),.018)));
+  } else {
+    vec2 z=q+vec2(0.0,.74);
+    float rim=abs(length((p+vec2(0.0,1.05))*vec2(.85,4.5))-1.0)*.23;
+    float band=abs(z.y-.07+z.x*z.x*.14)-.069;
+    float crown=max(z.x-.79,band);
+    crown=min(crown,bar(z,vec2(.59,0.0),vec2(.95,-.45),.05));
+    crown=min(crown,jewel(z-vec2(0.0,-.115),vec2(.265,.34)));
+    crown=min(crown,jewel(z-vec2(.98,-.52),vec2(.13,.16)));
+    crown=min(crown,rim-.018);
+    outColor=mix(outColor,ink,cover(crown-.033));
+    outColor=mix(outColor,uColor,cover(crown));
+    outColor=mix(outColor,light,cover(jewel(z-vec2(0.0,-.15),vec2(.13,.18))));
+    outColor=mix(outColor,light,cover(length(z-vec2(.98,-.54))-.054));
+  }
+  gl_FragColor=vec4(mix(base.rgb,outColor,uStrength),base.a);
+}`;
+
 // ------------------------------------------------------------------ Look (Look.kt)
 export function makeLook(L) {
   const PARAMS = L.params, N = PARAMS.length;
@@ -199,7 +283,7 @@ class Renderer {
 
   // ============================================================ GL resources
   #installContextEvents() {
-    this.onLost = e => { e.preventDefault(); this.lost = true; this.matSeq++; this.loadSeq++; this.timer?.clear(); this.lostCount = (this.lostCount || 0) + 1; console.warn('LBF: webgl context lost'); };
+    this.onLost = e => { e.preventDefault(); this.lost = true; this.resetFace(); this.matSeq++; this.loadSeq++; this.timer?.clear(); this.lostCount = (this.lostCount || 0) + 1; console.warn('LBF: webgl context lost'); };
     this.onRestored = () => { console.warn('LBF: webgl context restored'); this.lost = false; this.#build(); if (this.frameWanted) this.#loadFrame(this.frameWanted); };
     this.canvas.addEventListener('webglcontextlost', this.onLost);
     this.canvas.addEventListener('webglcontextrestored', this.onRestored);
@@ -232,7 +316,7 @@ class Renderer {
     this.matCache = new Map(); this.matPending = new Map(); this.matActive = null;   // programs belong to the old context
     // Context restoration invalidates every old handle. #resize must never
     // delete a stale framebuffer, texture or ring slot in the new context.
-    this.cam = this.held = this.cf = this.glassOut = this.lumaT = null;
+    this.cam = this.held = this.cf = this.glassOut = this.lumaT = this.faceLayer = null;
     this.mT = []; this.mO = []; this.gT = []; this.gO = [];
     this.ring = this.model = null;
     this.timer = new FrameTimer(gl); this.resetTiming();
@@ -264,7 +348,9 @@ class Renderer {
   }
 
   #freeTargets() {
+    this.resetFace();
     const gl = this.gl;
+    freeTarget(gl, this.faceLayer); this.faceLayer = null;
     for (const m of this.matCache.values()) for (const ps of m.passes) { freeTarget(gl, ps.target); ps.target = null; }
     for (const t of [this.cam, this.held, this.cf, this.glassOut, this.lumaT, ...(this.mT || []), ...(this.mO || []), ...(this.gT || []), ...(this.gO || [])]) freeTarget(gl, t);
     this.cam = this.held = this.cf = this.glassOut = this.lumaT = null;
@@ -277,6 +363,7 @@ class Renderer {
 
   // ============================================================ contract setters
   setSource(src) {
+    this.resetFace();
     if (this.source && this.vfcId != null && this.source.cancelVideoFrameCallback) this.source.cancelVideoFrameCallback(this.vfcId);
     this.source = src || null; this.vfcId = null; this.pending = 0; this.lastVideoTime = -1; this.haveCam = false; this.srcDirty = true; this.srcSize = [0, 0];
     this.staticDone = false;
@@ -289,7 +376,7 @@ class Renderer {
       this.vfcId = v.requestVideoFrameCallback(cb);
     }
   }
-  setMirror(on) { this.mirror = !!on; this.needsRender = true; }
+  setMirror(on) { if (this.mirror !== !!on) this.resetFace(); this.mirror = !!on; this.needsRender = true; }
 
   /** lookObj: {preset?, intensity?, bw?, ...paramKey: value}. Raw preset values; the intensity master is applied here. */
   setLook(o = {}) {
@@ -573,12 +660,16 @@ class Renderer {
   #pollSource(now) {
     const gl = this.gl, s = this.source;
     const up = (src, w, h) => {
+      if (this.srcSize[0] !== w || this.srcSize[1] !== h) this.resetFace();
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.srcTex);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
       if (this.srcSize[0] === w && this.srcSize[1] === h) gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, src);
       else { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); texParams(gl); this.srcSize = [w, h]; }
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       this.haveCam = true;
+      if (this.faceLook?.automatic && !this.faceFreeze) {
+        this.onFaceSource?.(src, {epoch:this.faceEpoch, serial:++this.faceSerial, time:now, sw:w, sh:h});
+      }
     };
     if (s && typeof HTMLVideoElement !== 'undefined' && s instanceof HTMLVideoElement) {
       if (s.readyState < 2 || !s.videoWidth) return false;
@@ -648,6 +739,7 @@ class Renderer {
 
   // ============================================================ stage 1: MiniatureFilter
   #miniature(now, newFrame) {
+    if (this.faceFreeze) return;
     const gl = this.gl, P = this.prog, p = this.eff, I = this.Look.idx, tempoMode = this.tempoMode;
     const tempoOn = tempoMode === TC.cadence.LIVE;
     const live = tempoOn && this.anticipate;
@@ -665,6 +757,7 @@ class Renderer {
     this.needsRender = false;
     this.frameId++;
     if (!coverDone) this.#cover(P.cover, this.cam, this.srcTex);
+    this.heldSerial = coverDone ? (this.ring[this.shownId % this.model.capacity].serial ?? 0) : this.faceSerial;
     src = this.#material(src);   // held camera pose -> material (only when a new pose is accepted) -> tilt-shift
     const out = this.held, w = this.w, h = this.h;
     if (this.bypass || this.Look.isBlurNeutral(p)) {
@@ -710,6 +803,7 @@ class Renderer {
     if (id <= before) { this.shownId = -1; this.lumaPrev = null; this.onsetDet.reset(); }
     m.advance(t);
     const slot = this.ring[id % m.capacity];
+    slot.serial = this.faceSerial;
     this.#cover(P.cover, slot, this.srcTex);
     this.#pass(P.down, this.lumaT, this.lumaW, this.lumaH, () => { this.#bind(P.down, 'uTex', 0, slot.tex); gl.uniform2f(P.down.u('uCell'), 1 / this.lumaW, 1 / this.lumaH); });
     gl.readPixels(0, 0, this.lumaW, this.lumaH, gl.RGBA, gl.UNSIGNED_BYTE, this.lumaBuf);
@@ -727,11 +821,80 @@ class Renderer {
   // ============================================================ stage 1.5: GlassFilter
   depthMode() { return !!this.fsGpu && !!this.fsGpu.tex[3] && this.dpOn !== false; }
 
+  // Transient in-memory state only. Source IDs travel with the tempo ring,
+  // so newer landmarks cannot jump ahead of the displayed camera picture.
+  resetFace() {
+    this.faceEpoch = (this.faceEpoch || 0) + 1;
+    this.faceSerial = this.heldSerial = 0;
+    this.faceSamples = [];
+    this.poseOnPicture = this.faceFreeze = this.faceTile = null;
+    this.onFaceReset?.();
+  }
+  setFaceLook(look) {
+    if (this.faceLook?.automatic !== look?.automatic || !look?.effect) this.resetFace();
+    this.faceLook = look ? {...look} : null;
+    if (!look?.effect && this.faceLayer) { freeTarget(this.gl, this.faceLayer); this.faceLayer = null; }
+    this.faceTile = null;
+  }
+  setFaceHold(on) {
+    if (!on) {
+      this.resetFace(); this.needsRender = true;
+      return false;
+    }
+    if (!this.poseOnPicture || this.poseOnPicture.frame !== this.frameId) return false;
+    this.faceFreeze = this.poseOnPicture.pose;
+    return true;
+  }
+  acceptFace(ticket, eyes, now) {
+    if (!this.faceLook?.automatic || this.faceFreeze || this.lost || this.disposed ||
+        ticket.epoch !== this.faceEpoch || now - ticket.time >= 250) return false;
+    const next = eyes && mapFace(eyes, ticket.sw, ticket.sh, this.w, this.h, this.mirror);
+    const previous = this.faceSamples.at(-1);
+    const pose = smoothFace(previous?.pose, next, ticket.time - (previous?.time ?? 0));
+    this.faceSamples.push({pose, time:ticket.time, serial:ticket.serial});
+    this.faceSamples = this.faceSamples.filter(sample => now - sample.time < 250);
+    return !!pose;
+  }
+  #facePicture(now) {
+    const look = this.faceLook;
+    if (!look?.effect || !this.haveCam) return this.held.tex;
+    let pose = this.faceFreeze;
+    if (!pose && look.automatic) {
+      this.faceSamples = this.faceSamples.filter(sample => now - sample.time < 250);
+      for (let i = this.faceSamples.length - 1; i >= 0; i--) {
+        const sample = this.faceSamples[i];
+        if (sample.serial <= this.heldSerial) { pose = sample.pose; break; }
+      }
+    } else if (!pose) {
+      pose = this.manualFace ||= {x:.5, y:.42, roll:0};
+    }
+    if (!pose) { this.poseOnPicture = null; this.faceTile = null; return this.held.tex; }
+    if (this.faceTile?.frame === this.frameId && this.faceTile.pose === pose) return this.faceLayer.tex;
+    const gl = this.gl;
+    let program;
+    try { program = this.prog.face ||= makeProgram(gl, MAT_VERT, FACE_FRAGMENT, 'face'); }
+    catch { this.setFaceLook(null); this.onFaceError?.(); return this.held.tex; }
+    const target = this.faceLayer ||= makeTarget(gl, this.w, this.h);
+    this.#pass(program, target, this.w, this.h, () => {
+      this.#bind(program, 'uTex', 0, this.held.tex);
+      gl.uniform2f(program.u('uSize'), this.w, this.h);
+      gl.uniform2f(program.u('uCenter'), pose.x + look.x - .5, pose.y + look.y - .42);
+      gl.uniform1f(program.u('uRoll'), pose.roll);
+      gl.uniform1f(program.u('uWidth'), (pose.size || this.w * .24) * look.size);
+      gl.uniform1f(program.u('uStrength'), look.strength);
+      gl.uniform1f(program.u('uStyle'), look.effect);
+      gl.uniform3f(program.u('uColor'), ...look.color);
+    });
+    this.faceTile = this.poseOnPicture = {frame:this.frameId, pose};
+    return target.tex;
+  }
+
   #glass(now) {
+    const picture = this.#facePicture(now);
     const gl = this.gl, P = this.prog, K = this.K.glass, W = this.w, H = this.h;
     const fsg = this.fsGpu, frameMode = this.frameWanted != null && !!fsg && fsg.id === this.frameWanted;
     if (!frameMode) {   // normal-camera bypass: pass-through, no zoom/glass/blur
-      this.#pass(P.copy, this.glassOut, W, H, () => this.#bind(P.copy, 'uTex', 0, this.held.tex));
+      this.#pass(P.copy, this.glassOut, W, H, () => this.#bind(P.copy, 'uTex', 0, picture));
       return;
     }
     // --- reveal bookkeeping (the Kotlin coordinator's SCANNING -> REVEALING -> FOCUSED, minus the readiness checks the shell owns)
@@ -786,7 +949,7 @@ class Renderer {
     const aspect = W / H, s = 0.60;
     this.#pass(P.compose, this.cf, W, H, () => {
       const p = P.compose;
-      this.#bind(p, 'uLive', 0, this.held.tex); this.#bind(p, 'uScene', 1, this.dummy);
+      this.#bind(p, 'uLive', 0, picture); this.#bind(p, 'uScene', 1, this.dummy);
       gl.uniform1f(p.u('uFrame'), 1);
       gl.uniform2f(p.u('uC'), 0.5, 0.5 - 0.10 * (1 - s));
       gl.uniform2f(p.u('uCz'), camCx, camCy);

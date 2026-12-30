@@ -138,3 +138,22 @@ button { font: inherit; color: inherit; }
 #install .card { background: #1a1320; border: 1px solid var(--cell-edge); border-radius: 14px; padding: 14px; width: 100%; }
 #overlay { background: transparent; padding: var(--it) var(--ir) var(--ib) var(--il); z-index: 35; overflow: hidden; }
 #overlay > * { height: 100%; }
+
+/* Face accessories: native sliders, generous targets and a compact two-column palette. */
+#panel .face-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.face-choices .btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:8px 4px; }
+.face-choices .btn.on { border-color:#79f1e3; background:#193134; box-shadow:inset 0 0 0 1px #79f1e3; }
+.face-choices .btn::before { content:""; flex:none; width:22px; height:17px; background:#79f1e3; }
+.face-choices [data-effect="0"]::before { background:none; width:13px; height:13px; border-radius:50%; border:2px solid currentColor; }
+.face-choices [data-effect="1"]::before { clip-path:polygon(0 12%,100% 12%,94% 78%,61% 78%,50% 58%,39% 78%,6% 78%); }
+.face-choices [data-effect="2"]::before { clip-path:polygon(22% 0,44% 50%,22% 100%,0 50%,22% 0,78% 0,100% 50%,78% 100%,56% 50%,78% 0); }
+.face-choices [data-effect="3"]::before { clip-path:polygon(0 15%,30% 48%,50% 0,70% 48%,100% 15%,85% 92%,15% 92%); }
+#panel #face-status { font-size:14px; line-height:1.35; color:#e8dfe4; }
+.face-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px; }
+#panel .face-fields .sl { margin:4px 0; font-size:14px; }
+#panel .face-fields input[type=range],#face-color { height:44px; }
+#face-color { min-width:54px; border-radius:8px; border:2px solid var(--cell-edge); background:#180f1b; }
+#face-credits { width:min(92vw,34rem); max-height:76dvh; border:1px solid var(--cell-edge); border-radius:16px; background:#1e1525; color:white; padding:16px; overflow:auto; }
+#face-credits::backdrop { background:#000a; }
+#face-credits pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; user-select:text; }
+#face-credits form { position:sticky; top:0; text-align:right; }
