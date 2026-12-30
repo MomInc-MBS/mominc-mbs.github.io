@@ -102,3 +102,28 @@ test('unknown answers and pass: zero points, example offered, no penalty, no end
  assert.equal(s.phase,'prompt');assert.equal(s.stagePoints,0);
  assert.ok(promptOf(s,content));
 });
+
+test('seed 7 never loses distance, restores every phase and arrives only once',()=>{
+ let state=freshCourse(content,{seed:7,now:1}),km=0,wins=0;
+ const boundary=[];
+ const next=s=>{
+  state=restoreCourse(JSON.stringify(s),content);
+  assert.deepEqual(state,s);
+  assert.ok(distanceOf(s)>=km);
+  km=distanceOf(s);
+  if(km>=94999 && (km===94999||km===95000||km===99999||km===100000)&&boundary.at(-1)!==km)boundary.push(km);
+  if(s.phase!=='victory')assert.ok(km<100000);
+ };
+ for(let gate=0;gate<GATES;gate++){
+  for(let count=0;count<10;count++)next(submitAnswer(state,common(state).name,content).state);
+  assert.equal(state.phase,'quiz');
+  next(pickChoice(state,gateOf(state,content).choices.find(c=>c.id!==right(state)).id,content).state);
+  const answer=right(state),pick=pickChoice(state,answer,content);
+  if(pick.result.victory)wins++;
+  next(pick.state);
+  assert.equal(pickChoice(state,answer,content).state,state);
+  next(toCommentary(state));next(continueCourse(state,content));
+ }
+ assert.equal(wins,1);assert.equal(state.total,2000);
+ assert.deepEqual(boundary,[94999,95000,99999,100000]);
+});

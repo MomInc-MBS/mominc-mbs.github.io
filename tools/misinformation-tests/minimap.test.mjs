@@ -80,3 +80,12 @@ test('the final desk stays unreached for every short flight, including four top 
  const frame=minimapFrame({...freshRun(),distance:100000,phase:'escaped',rounds:5});
  assert.equal(frame.level,19);assert.equal(frame.title,"MOM's Mothership Desk");assert.equal(frame.escaped,true);
 });
+
+test('course minimap and both chase scenes agree on the real lead',async()=>{
+ const {sceneFrame,courseDescription}=await import('../../play/misinformation/scene.js');
+ const run={kind:'education',history:[{tier:0},{tier:5}],rounds:35,distance:95000};
+ const frame=minimapFrame(run);
+ assert.ok(Math.abs((frame.player.progress-frame.pursuer.progress)*400-sceneFrame(run).gap)<1e-6);
+ assert.match(courseDescription(run),/Gate 20 of 20.*Lead 27 of 44/);
+ assert.doesNotMatch(courseDescription(run),/hull/i);
+});

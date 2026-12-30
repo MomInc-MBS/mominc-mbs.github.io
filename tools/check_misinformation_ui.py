@@ -6,12 +6,13 @@ Do not run this standalone driver concurrently with collaborative browser QA.
 Fallback run: python tools/check_misinformation_ui.py http://127.0.0.1:5190
 """
 import json
+import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:5190"
-OUT = Path(__file__).resolve().parents[1] / ".qa/misinformation"
+OUT = Path(os.environ.get("COURSE_QA_OUT",Path(__file__).resolve().parents[1] / ".qa/misinformation"))
 OUT.mkdir(parents=True, exist_ok=True)
 RUN = "mom-misinformation-flight-v1"
 SCORES = "mom-misinformation-scores-v1"
@@ -20,6 +21,129 @@ results = []
 def record(name, **details):
     results.append(dict(check=name, passed=True, **details))
     print("PASS", name, flush=True)
+
+def check_course():
+    """Use --course after the base URL to exercise the live educational game."""
+    from urllib.parse import urlsplit
+    base = urlsplit(BASE)
+    assert base.hostname in ("127.0.0.1", "localhost"), "use an isolated local candidate"
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+        for shell in (False, True):
+            errors, external = [], []
+            context = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True,
+                                          has_touch=True, reduced_motion="reduce")
+            def guard(route):
+                if urlsplit(route.request.url).netloc == base.netloc:
+                    return route.continue_()
+                external.append(urlsplit(route.request.url).hostname)
+                route.abort()
+            context.route("**/*", guard)
+            context.add_init_script("""
+                window.courseWrites=0;
+                const original=Storage.prototype.setItem;
+                Storage.prototype.setItem=function(key,value){
+                  if(key==='mom-misinformation-education-v1')courseWrites++;
+                  return original.call(this,key,value);
+                };
+            """)
+            page = context.new_page()
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.set_default_timeout(90000)
+            page.goto(BASE + ("/apps/misinformation/" if shell else "/play/misinformation/"))
+            def enter(offline=False):
+                if shell:
+                    for width, height in [(390,844),(320,568),(568,320),(390,844)]:
+                        page.set_viewport_size({"width":width,"height":height})
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.wait_for_function("typeof document.querySelector('#start').onclick==='function'")
+                    page.click("#start")
+                    print("Open iframe",offline, page.evaluate("document.body.innerText.slice(0,125)"), flush=True)
+                    page.wait_for_selector("#host iframe")
+                    frame = page.query_selector("#host iframe").content_frame()
+                else:
+                    frame = page.main_frame
+                frame.wait_for_selector('body[data-flight="victory"]' if offline else '[data-action="launch"]')
+                return frame
+            f = enter()
+            print("Loaded",shell,flush=True)
+            f.evaluate("window.originalRandom=Math.random;Math.random=()=>7e-9;true")
+            f.click('[data-action="launch"]')
+            f.evaluate("Math.random=originalRandom;true")
+            f.fill("#answer", "unmatched test draft")
+            f.press("#answer", "Enter")
+            assert f.input_value("#answer") == "unmatched test draft"
+            assert f.evaluate("document.activeElement.id==='answer'")
+            for width,height in [(320,568),(568,320),(390,844),(390,520),(390,844)]:
+                page.set_viewport_size({"width":width,"height":height})
+                f.evaluate("document.querySelector('#answer').focus()")
+                f.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                assert f.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                for key in ("#answer",'[data-action=skip]','[type=submit]'):
+                    assert f.locator(key).first.is_visible()
+                    assert f.locator(key).first.evaluate("el=>{const r=el.getBoundingClientRect();return r.height>=44&&r.width>=44&&r.left>=0&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1}"), (width,height,key)
+            f.click('#cockpit-controls [data-action=menu]')
+            f.click('[data-action=scoreboard]')
+            f.click('[data-action=scoreboard-back]')
+            assert f.input_value("#answer") == "unmatched test draft"
+            assert f.evaluate("courseWrites") == 1
+            f.click("#archive-toggle")
+            f.wait_for_selector("#archive-list details")
+            f.click("#archive-close")
+            # Drive real buttons and form submissions with the bundled, local answer key.
+            stats = f.evaluate(r"""async () => {
+              const data=await import('./education-content.js'), edu=await import('./education.js');
+              const state=()=>JSON.parse(localStorage.getItem('mom-misinformation-education-v1'));
+              const hit=sel=>document.querySelector(sel).click();
+              let distance=0,lead=18,wins=0,retries=0;const boundary=[];
+              function check(){
+                const km=Number(document.querySelector('.progress-track').getAttribute('aria-valuenow'));
+                const label=document.querySelector('#mobile-chase').getAttribute('aria-label');
+                const gap=Number(label.match(/Lead (\d+)/)?.[1]??44);
+                if(label!==document.querySelector('#space-scene').getAttribute('aria-label')||
+                  /hull/i.test(label)||km<distance||gap<lead||km>100000)throw Error(label);
+                if(km===100000)wins++;
+                if([94999,95000,99999,100000].includes(km)&&boundary.at(-1)!==km)boundary.push(km);
+                distance=km;lead=gap;
+              }
+              for(let gate=0;gate<20;gate++){
+                for(let i=0;i<10;i++){
+                  const before=state();
+                  const accepted=edu.promptOf(before,data).answers.find(a=>a.tier===0&&edu.submitAnswer(before,a.name,data).result.ok);
+                  document.querySelector('#answer').value=accepted.name;
+                  hit('[type=submit]');check();
+                }
+                const g=edu.gateOf(state(),data);
+                const choose=right=>document.querySelector('[data-choice="'+g.choices.find(c=>g.acceptedAnswerIds.includes(c.id)===right).id+'"]').click();
+                choose(false);check();
+                if(state().phase!=='quiz'||document.body.innerText.includes('HULL HIT!'))throw Error('retry');
+                retries++;
+                choose(true);check();
+                if(state().phase!=='lesson')throw Error('lesson');
+                hit('[data-action=commentary]');check();
+                hit('[data-action=continue]');check();
+                await new Promise(requestAnimationFrame);
+              }
+              const {seed,total,phase}=state();return {seed,total,phase,wins,retries,boundary,distance,courseWrites};
+            }""")
+            assert stats == dict(seed=7,total=2000,phase="victory",wins=1,retries=20,
+                                 boundary=[94999,95000,99999,100000],distance=100000,courseWrites=281), stats
+            context.set_offline(True)
+            page.reload()
+            f = enter(True)
+            assert f.get_attribute("body","data-flight") == "victory"
+            f.click("#archive-toggle")
+            f.wait_for_selector("#archive-list details")
+            assert not errors and not external, (errors,external)
+            record("offline course " + ("app" if shell else "web"), **stats)
+            context.close()
+        browser.close()
+
+
+if "--course" in sys.argv:
+    check_course()
+    (OUT / "course-report.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    raise SystemExit(0)
 
 def state(page):
     return page.evaluate("k=>JSON.parse(localStorage.getItem(k))", RUN)

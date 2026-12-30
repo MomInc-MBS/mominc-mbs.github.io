@@ -60,3 +60,10 @@ test('clearer categories do not accept unrelated names or a theory as a natural 
   ['space-01','Flat Earth'],['history-01','Moon landing hoax']
  ])assert.equal(lookup(answer,question(qid),subjects),undefined,`${qid}: ${answer}`);
 });
+
+test('the course description announces progress without legacy damage or time limits',async()=>{
+ const {courseDescription}=await import('../../play/misinformation/scene.js');
+ const view={kind:'education',distance:94999,history:[{tier:0}]};
+ assert.match(courseDescription(view),/Gate 19 of 20.*94,999 km.*19 of 44/);
+ assert.equal(courseDescription({...view,distance:100000,phase:'escaped'}),'Course complete. Mothership Desk reached at 100,000 km.');
+});

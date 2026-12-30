@@ -22,3 +22,8 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}button:active{transform:none}}
 #host iframe{display:block;width:100%;height:calc(100dvh - 76px - env(safe-area-inset-top));border:0;background:#101b22}
 .tag.note{font-size:14px;opacity:.85}
+/* Leave the long course name intact on narrow app launchers. */
+html[data-game="app-misinformation"] #menu{grid-template-columns:minmax(0,1fr)}
+html[data-game="app-misinformation"] #menu h1{font-size:clamp(25px,8.8vw,42px);overflow-wrap:anywhere}
+html[data-game="app-misinformation"] #menu .mark{height:auto}
+html[data-game="app-misinformation"] #stage{grid-template-columns:minmax(0,1fr)}

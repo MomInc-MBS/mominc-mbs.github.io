@@ -179,7 +179,11 @@ def build(refresh=False):
             # it before scanning references (and never rescan a megabyte token).
             source = re.sub(r'data:[^,\s\"\']+,[^\s\"\'<>]+', '', read(path))
             source = re.sub(r'/\*.*?\*/|^\s*//[^\n]*', '', source, flags=re.S | re.M)
-            fonts.update(google_font_styles(source))
+            # The course opens directly, even inside its app iframe. Keep the
+            # shared TV page in the pack, but its display fonts are not part
+            # of this game and must not block an offline course download.
+            if not (slug == 'misinformation' and path == 'tv/index.html'):
+                fonts.update(google_font_styles(source))
             refs = set(re.findall(r'(?<![\w./@-])[\w./@-]{1,240}\.(?:js|mjs|css|json|png|jpg|jpeg|webp|svg|gif|mp4|webm|mp3|wav|glb|obj|mtl|ttf|woff2?)\b', source))
             for ref in refs:
                 if Path(path).suffix in {'.js', '.mjs', '.json'} and Path(ref).suffix in {'.js', '.mjs'} and '/' not in ref:
@@ -205,6 +209,13 @@ def build(refresh=False):
         if slug in APPS:
             selected.discard('tv/assets/helping-hand-badge.png')  # only Helping Hand's loader uses it
         selected -= set(APPS.get(slug, {}).get('packSkip', []))  # story-only art an app never shows
+        if slug in {'misinformation', 'app-misinformation'}:
+            # Archive is dynamically imported on demand. Keep it usable offline
+            # even if the future literal-reference scan ignores import().
+            archive = 'play/misinformation/catalog.js'
+            if archive not in files:
+                raise FileNotFoundError(archive)
+            selected.add(archive)
         selected.discard('apps/releases.json')  # always fetched live; its PWA versions are hashes of these packs (circular otherwise)
         write(slug, selected, fonts)
 

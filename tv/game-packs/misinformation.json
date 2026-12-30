@@ -379,8 +379,8 @@
     },
     {
       "url": "/play/misinformation/app.js",
-      "revision": "4a3cb4ab04d1df94afef0deb89ca07bd74bf253c",
-      "bytes": 17361
+      "revision": "385a0f3c244ab901178e93c67232bd0c75a66b34",
+      "bytes": 20329
     },
     {
       "url": "/play/misinformation/assets/journey/01-office.svg",
@@ -524,8 +524,8 @@
     },
     {
       "url": "/play/misinformation/education.js",
-      "revision": "6b541e9e1fe0278e1fe28f469db7361efc03f0dc",
-      "bytes": 6152
+      "revision": "9ba4f4d692028c0c75cb0f03e9bca5fa50ee8ae7",
+      "bytes": 6157
     },
     {
       "url": "/play/misinformation/engine.js",
@@ -574,8 +574,8 @@
     },
     {
       "url": "/play/misinformation/minimap.js",
-      "revision": "f0bc13cc2c628c0c282762f4bad0f9f4eb592fca",
-      "bytes": 7053
+      "revision": "d6aad784659b4b98c38db09eecf0d24aa2674a88",
+      "bytes": 7119
     },
     {
       "url": "/play/misinformation/question-flow.js",
@@ -584,8 +584,8 @@
     },
     {
       "url": "/play/misinformation/scene.js",
-      "revision": "2e5437dfd4cb2c717672847a316677458ae08134",
-      "bytes": 8784
+      "revision": "d5ccf2d4eec11661f3ba24e6809dcdcd75a928a3",
+      "bytes": 9987
     },
     {
       "url": "/play/misinformation/scores.js",
@@ -604,8 +604,8 @@
     },
     {
       "url": "/play/misinformation/style.css",
-      "revision": "42dcc21b73bd33b5d63011cf28ea1ae8af482e7f",
-      "bytes": 12841
+      "revision": "3ac94138b01b4b2f1fa1092c26e00e730a20bfd8",
+      "bytes": 14427
     },
     {
       "url": "/shader-aurora.mjs",
@@ -1003,9 +1003,6 @@
       "bytes": 2579959
     }
   ],
-  "fontStyles": [
-    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap"
-  ],
-  "version": "7ebfd9472e8525317708"
+  "fontStyles": [],
+  "version": "a9a293e968816d3185ca"
 }

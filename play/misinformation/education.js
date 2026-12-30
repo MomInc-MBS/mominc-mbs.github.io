@@ -36,7 +36,7 @@ export const gateOf=(s,content)=>content.gates[s.stage];
 export function distanceOf(s){
  if(s.victory&&s.phase==='victory')return STATION;
  const within=Math.min(1,s.stagePoints/STAGE_POINTS)*4999;
- return Math.min(STATION-1,Math.min(s.stage,18)*5000+within);
+ return Math.min(STATION-1,Math.min(s.stage,GATES-1)*5000+within);
 }
 export function submitAnswer(s,text,content){
  if(s.phase!=='prompt')return {state:s,result:{ok:false,reason:'closed'}};

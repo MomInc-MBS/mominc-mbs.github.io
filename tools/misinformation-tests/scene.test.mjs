@@ -156,3 +156,22 @@ test('only a full-distance flight displays the final desk artwork',()=>{
  }
  assert.match(sceneFrame({...freshRun(),distance:100000,phase:'escaped',rounds:5}).art,/20-mothership\.svg$/);
 });
+
+test('education lead uses accepted tiers only, including low scores and after restore',()=>{
+ for(const tiers of [Array(200).fill(0),Array(20).fill(5),[0,3,2,1,5,4]]){
+  const view={kind:'education',distance:25000,phase:'answer',rounds:100,hits:0,history:[]};
+  let previous=sceneFrame(view).gap;
+  assert.equal(previous,18);
+  for(const tier of tiers){
+   view.history.push({tier});view.rounds++;
+   const f=sceneFrame(view);
+   assert.ok(f.gap<=44&&f.gap>=previous);
+   if(previous<44)assert.ok(f.gap>previous);
+   assert.equal(sceneFrame(JSON.parse(JSON.stringify(view))).gap,f.gap);
+   if(view.history.length===7&&tier===0)assert.equal(f.gap,25);
+   previous=f.gap;
+  }
+ }
+ assert.equal(sceneFrame({kind:'education',distance:99999}).level,18);
+ assert.equal(sceneFrame({kind:'education',distance:100000,phase:'escaped'}).level,19);
+});

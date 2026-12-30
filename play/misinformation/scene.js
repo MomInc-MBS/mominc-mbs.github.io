@@ -44,7 +44,26 @@ function paintJourney(scene,mini,level){
  const title=document.querySelector('#location-title');if(title)title.textContent=LEVELS[level].name;
  const description=document.querySelector('.location-caption p');if(description)description.textContent=DESCRIPTIONS[level];
 }
-export function sceneFrame({distance,hits,phase,rounds,score,history=[]}) {
+// A course stores the accepted tier of every answer (at most 20 × 10).
+// Prompt count includes the current question, so it cannot measure passes.
+// Pressure after a pass or a wrong choice is temporary and never costs distance.
+export function chaseGap(state) {
+ if(state.kind!=='education')return gapForRun(state);
+ let lead=18;
+ for(const event of state.history??[]){
+  if(Number.isInteger(event?.tier))lead+=WIN_GAP[event.tier]??0;
+  if(lead>=44)return 44;
+ }
+ return lead;
+}
+export function courseDescription(state){
+ const gate=Math.min(20,1+Math.floor(state.distance/5000));
+ const lead=chaseGap(state);
+ return state.phase==='escaped'?'Course complete. Mothership Desk reached at 100,000 km.':
+  `Gate ${gate} of 20. ${Math.floor(state.distance).toLocaleString('en-US')} km. MOM is ${lead===44?'at maximum distance behind you':lead>18?'falling behind':'on your trail'}. Lead ${lead} of 44.`;
+}
+export function sceneFrame(state) {
+ const {distance,hits,phase,rounds,score,history=[]}=state;
  const layer=bandIndex(distance);
  const clamp=value=>Math.max(0,Math.min(1,value));
  // Awarded score is monotonic even when practice distance reaches its cap.
@@ -54,12 +73,12 @@ export function sceneFrame({distance,hits,phase,rounds,score,history=[]}) {
  const roundAdvance=.18*(1-Math.exp(-motion/18));
  const journey=progress+(1-progress)*roundAdvance;
  const player=phase==='escaped'?80:40+32*journey;
- const gap=phase==='dead'?2:gapForRun({score,hits,rounds,history});
+ const gap=phase==='dead'?2:chaseGap(state);
  const last=history.at(-1);
  const level=levelIndex(distance);
  return {layer,level,art:JOURNEY_ART[level],effect:LEVELS[level].effect,x:(layer%2)*100,y:Math.floor(layer/2)/3*100,player,pursuer:player-gap,gap,motion,
-  outcome:last?.skipped?'pass':last?.correct===false?'hit':last?.correct?'verified':'idle',
-  status:phase==='dead'?'MOM CAUGHT YOUR SIGNAL':phase==='escaped'?'MOTHERSHIP DESK REACHED':hits===2?'MOM IS RIGHT BEHIND YOU':hits===1?'MOM IS CLOSING IN':'MOM IS ON YOUR TRAIL'};
+  outcome:state.kind==='education'?(last?'verified':'idle'):last?.skipped?'pass':last?.correct===false?'hit':last?.correct?'verified':'idle',
+  status:state.kind==='education'&&phase!=='escaped'&&gap>18?(gap===44?'MAXIMUM LEAD':'MOM IS FALLING BEHIND'):phase==='dead'?'MOM CAUGHT YOUR SIGNAL':phase==='escaped'?'MOTHERSHIP DESK REACHED':hits===2?'MOM IS RIGHT BEHIND YOU':hits===1?'MOM IS CLOSING IN':'MOM IS ON YOUR TRAIL'};
 }
 export function mobileSceneFrame({player,pursuer}) {
  // Rotate the full scene's upward route into a compact horizontal flight lane.
@@ -103,6 +122,8 @@ export function renderScene(state) {
   marker.classList.toggle('nearby',Math.abs(n-f.level)<=2);
   if(n===f.level)marker.setAttribute('aria-current','step');else marker.removeAttribute('aria-current');
  }
+ const description=state.kind==='education'?courseDescription(state):null;
+ if(description)scene.setAttribute('aria-label',description);
  const mini=document.querySelector('#mobile-chase');
  if(mini){
   const lane=mobileSceneFrame(f);paintMotion(mini,f,state);
@@ -113,7 +134,7 @@ export function renderScene(state) {
   mini.style.setProperty('--mini-mom-x',`${lane.pursuer}%`);
   mini.style.setProperty('--mini-station-x',`${lane.station}%`);
   mini.querySelector('.mobile-chase-label').textContent=`${String(f.level+1).padStart(2,'0')} / 20 · ${LEVELS[f.level].name.toUpperCase()}`;
-  mini.setAttribute('aria-label',`Live saucer chase: level ${f.level+1}, ${LEVELS[f.level].name}. ${f.status}. ${3-state.hits} hull hits remaining.`);
+  mini.setAttribute('aria-label',description??`Live saucer chase: level ${f.level+1}, ${LEVELS[f.level].name}. ${f.status}. ${3-state.hits} hull hits remaining.`);
  }
  for(const timer of crossingTimers)clearTimeout(timer);crossingTimers=[];
  paintJourney(scene,mini,f.level);

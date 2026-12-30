@@ -536,3 +536,14 @@ test('Coach Armie keeps its TV tile and the hand offer arrives on a powered set'
   const offer = flow.slice(flow.indexOf('function showAd'), flow.indexOf("location.assign('/tv/?ch=djscratch&ad=hand')"));
   assert.match(offer, /sessionStorage\.setItem\('mbs-on','1'\)/);
 });
+
+test('the lazy evidence archive is in both offline courses and needs no external font',()=>{
+  const app=readFileSync(new URL('play/misinformation/app.js',root),'utf8');
+  assert.match(app,/import\('\.\/catalog\.js'\)/);
+  assert.doesNotMatch(app,/^import .*from ['"]\.\/catalog\.js/m);
+  for(const slug of ['misinformation','app-misinformation']){
+    const manifest=JSON.parse(readFileSync(new URL('tv/game-packs/'+slug+'.json',root)));
+    assert.equal(manifest.assets.filter(a=>a.url==='/play/misinformation/catalog.js').length,1);
+    assert.deepEqual(manifest.fontStyles,[]);
+  }
+});

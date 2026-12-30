@@ -1,5 +1,5 @@
 import {LEVELS,STATION,levelIndex} from './engine.js';
-import {gapForRun} from './scene.js';
+import {chaseGap,courseDescription} from './scene.js';
 
 // Three wavy lanes connected by wide U-turns. The same cubic geometry drives
 // the SVG, the stop locations, and arc-length interpolation of both craft.
@@ -45,7 +45,7 @@ export function minimapFrame(state){
  const rounds=Number.isFinite(state.rounds)?Math.max(0,state.rounds):(state.history?.length??0);
  const hits=Math.max(0,Math.min(3,Number.isFinite(state.hits)?state.hits:0));
  const caught=state.phase==='dead';
- const gap=caught?0:gapForRun(state)/400;
+ const gap=caught?0:chaseGap(state)/400;
  return {progress,level,title:LEVELS[level].name,percent:Math.floor(progress*100),
   player:pointAtProgress(progress),pursuer:pointAtProgress(Math.max(0,progress-gap)),
   caught,escaped:state.phase==='escaped'&&progress===1};
@@ -87,7 +87,7 @@ export function renderMinimaps(state){
   entry.pursuer.setAttribute('transform',`translate(${frame.pursuer.x} ${frame.pursuer.y})`);
   entry.level.textContent=`${String(frame.level+1).padStart(2,'0')} / 20`;
   entry.name.textContent=frame.title;entry.percent.textContent=`${frame.percent}%`;
-  entry.description.textContent=`Winding route: Office to MOM's Mothership Desk. Level ${frame.level+1} of 20: ${frame.title}. ${frame.percent}% travelled. ${frame.caught?'MOM caught this flight.':frame.escaped?'You escaped.':'Orange is you; purple is MOM.'}`;
+  entry.description.textContent=state.kind==='education'?courseDescription(state):`Winding route: Office to MOM's Mothership Desk. Level ${frame.level+1} of 20: ${frame.title}. ${frame.percent}% travelled. ${frame.caught?'MOM caught this flight.':frame.escaped?'You escaped.':'Orange is you; purple is MOM.'}`;
   for(let i=0;i<entry.stops.length;i++){
    const stop=entry.stops[i],current=i===frame.level;
    stop.classList.toggle('is-current',current);stop.classList.toggle('is-reached',ROUTE_STOPS[i].progress<=frame.progress);

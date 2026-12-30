@@ -34,8 +34,8 @@
     },
     {
       "url": "/apps/shell.css",
-      "revision": "c3cfb0d58fe1d885ff3ac3f9a48dcd6b3917cb27",
-      "bytes": 2294
+      "revision": "7ec077c44514bd3eea85a96f6aae52acc2ab0249",
+      "bytes": 2685
     },
     {
       "url": "/apps/shell.mjs",
@@ -49,8 +49,8 @@
     },
     {
       "url": "/play/misinformation/app.js",
-      "revision": "4a3cb4ab04d1df94afef0deb89ca07bd74bf253c",
-      "bytes": 17361
+      "revision": "385a0f3c244ab901178e93c67232bd0c75a66b34",
+      "bytes": 20329
     },
     {
       "url": "/play/misinformation/assets/journey/01-office.svg",
@@ -194,8 +194,8 @@
     },
     {
       "url": "/play/misinformation/education.js",
-      "revision": "6b541e9e1fe0278e1fe28f469db7361efc03f0dc",
-      "bytes": 6152
+      "revision": "9ba4f4d692028c0c75cb0f03e9bca5fa50ee8ae7",
+      "bytes": 6157
     },
     {
       "url": "/play/misinformation/engine.js",
@@ -244,8 +244,8 @@
     },
     {
       "url": "/play/misinformation/minimap.js",
-      "revision": "f0bc13cc2c628c0c282762f4bad0f9f4eb592fca",
-      "bytes": 7053
+      "revision": "d6aad784659b4b98c38db09eecf0d24aa2674a88",
+      "bytes": 7119
     },
     {
       "url": "/play/misinformation/question-flow.js",
@@ -254,8 +254,8 @@
     },
     {
       "url": "/play/misinformation/scene.js",
-      "revision": "2e5437dfd4cb2c717672847a316677458ae08134",
-      "bytes": 8784
+      "revision": "d5ccf2d4eec11661f3ba24e6809dcdcd75a928a3",
+      "bytes": 9987
     },
     {
       "url": "/play/misinformation/scores.js",
@@ -274,8 +274,8 @@
     },
     {
       "url": "/play/misinformation/style.css",
-      "revision": "42dcc21b73bd33b5d63011cf28ea1ae8af482e7f",
-      "bytes": 12841
+      "revision": "3ac94138b01b4b2f1fa1092c26e00e730a20bfd8",
+      "bytes": 14427
     },
     {
       "url": "/tv/assets/mom-inc-mark.png",
@@ -288,8 +288,6 @@
       "bytes": 18258
     }
   ],
-  "fontStyles": [
-    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap"
-  ],
-  "version": "8d3b0cf0ad5d368f7d46"
+  "fontStyles": [],
+  "version": "c5b080f34a2c136fad57"
 }

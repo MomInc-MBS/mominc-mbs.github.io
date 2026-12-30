@@ -44,8 +44,8 @@
     },
     {
       "url": "/apps/shell.css",
-      "revision": "c3cfb0d58fe1d885ff3ac3f9a48dcd6b3917cb27",
-      "bytes": 2294
+      "revision": "7ec077c44514bd3eea85a96f6aae52acc2ab0249",
+      "bytes": 2685
     },
     {
       "url": "/apps/shell.mjs",
@@ -144,5 +144,5 @@
     }
   ],
   "fontStyles": [],
-  "version": "7bb3523fae1e2f46950d"
+  "version": "b7b6a9373cfa53e094d2"
 }
