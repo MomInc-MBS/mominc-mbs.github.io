@@ -222,12 +222,19 @@ test('Gala and War Room keep separate game bundles and retain the clearance chec
 function page(path, scripts = [], search = '') {
   const callbacks = {}, attrs = new Set(), nodes = new Map(), ports = [], executed = [];
   function element(tag) {
+    const classes = new Set();
     const node = {tag, dataset: {}, hidden: false, children: [], isConnected: false, textContent: '',
+      classList: {add: k => classes.add(k), remove: k => classes.delete(k), contains: k => classes.has(k),
+        toggle: (k, on) => on ? classes.add(k) : classes.delete(k)},
+      style: {setProperty(k, v) {this[k] = v;}},
       setAttribute(key, value) {this[key] = value;}, removeAttribute(key) {delete this[key];},
       contains(target) {return target === this || this.children.includes(target);},
       append(child) {child.isConnected = true;this.children.push(child); if(child.id) nodes.set(child.id, child);},
       remove() {this.isConnected = false;}, querySelector(selector) {return this.parts?.[selector];}};
-    Object.defineProperty(node, 'innerHTML', {set() {this.parts = Object.fromEntries(['h1', 'progress', 'p', 'button', 'img'].map(key => [key, element(key)]));this.children = Object.values(this.parts);}});
+    Object.defineProperty(node, 'innerHTML', {set() {this.parts = Object.fromEntries(['h1', 'progress', 'p', 'button', 'img'].map(key => [key, element(key)]));
+      const battery = this.parts['.mbs-batt'] = element('div');
+      battery.parts = {b: element('b')};
+      this.children = Object.values(this.parts);}});
     return node;
   }
   const document = {readyState: 'loading', body: element('body'), head: element('head'), images: [],
@@ -294,6 +301,11 @@ test('a failed page download keeps character selection covered until Retry succe
   await turn();await turn();
   p.domReady();
   const finishing = p.window.MBS_LOAD.finish();
+  p.ports[0].postMessage({type:'progress',loaded:1,total:4});
+  await turn();await turn();
+  const battery = p.nodes.get('mbs-game-loading').querySelector('.mbs-batt');
+  assert.equal(battery.querySelector('b').textContent,'25%');
+  assert.equal(battery.style['--p'],'25%');
   p.ports[0].postMessage({type: 'error', message: 'Download interrupted'});
   await turn();await turn();
   const overlay = p.nodes.get('mbs-game-loading');

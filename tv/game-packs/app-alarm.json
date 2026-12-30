@@ -4,13 +4,13 @@
   "assets": [
     {
       "url": "/apps/alarm/app.css",
-      "revision": "f30fcee096595628c4a1ca1f8ad5ec503eaf7cd8",
-      "bytes": 6549
+      "revision": "ad994470a335e78887b9484bc98c5aa3f1ba9a1d",
+      "bytes": 9364
     },
     {
       "url": "/apps/alarm/app.mjs",
-      "revision": "d9570ef54358ab0ed13ce3acde023f24a6570d79",
-      "bytes": 17398
+      "revision": "1a996de0f0c11ac1421339befac275b85ce64b38",
+      "bytes": 18541
     },
     {
       "url": "/apps/alarm/board.js",
@@ -29,8 +29,8 @@
     },
     {
       "url": "/apps/alarm/computer.js",
-      "revision": "d8d3a2a4040f563889950d7ce4c394e90401639a",
-      "bytes": 11412
+      "revision": "52bcf7b10f960e120f40808cf2af49d38c8699e9",
+      "bytes": 13894
     },
     {
       "url": "/apps/alarm/games/blocks.js",
@@ -109,8 +109,8 @@
     },
     {
       "url": "/apps/alarm/manifest.webmanifest",
-      "revision": "01a86e0bf8463951d590a8899e0b54dbd3c5a276",
-      "bytes": 905
+      "revision": "324845968468696d97025e7fafccf89cec3ddae7",
+      "bytes": 900
     },
     {
       "url": "/apps/alarm/model/console.glb",
@@ -249,13 +249,13 @@
     },
     {
       "url": "/apps/alarm/ui/settings.css",
-      "revision": "fb50b683b5dbf81c7c3c4231f0d9f51acf92cc0c",
-      "bytes": 27628
+      "revision": "4c6fc20f1d338dcfe09097824354a1ca8497e422",
+      "bytes": 28193
     },
     {
       "url": "/apps/alarm/ui/settings.js",
-      "revision": "23da1f3a1ce8e363831ad0b67795c919c93f6f6d",
-      "bytes": 60129
+      "revision": "c869ee261e672d4641bad7119bc683dac60a5ec8",
+      "bytes": 60425
     },
     {
       "url": "/apps/alarm/ui/time.js",
@@ -314,5 +314,5 @@
     }
   ],
   "fontStyles": [],
-  "version": "2c78233ec1477d4bed1b"
+  "version": "8448e5da8e79d8927b69"
 }

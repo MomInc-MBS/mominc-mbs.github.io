@@ -347,3 +347,13 @@ html.ms-doc,html.ms-doc body{margin:0;height:100%;background:#12081f}
 .ms-emb .snd-g{grid-template-columns:repeat(4,1fr);gap:4px}
 .ms-emb .snd-b{min-height:56px;padding:2px}
 .ms-emb .snd .ib.big{grid-column:1;min-height:44px}
+
+/* A ringing alarm gets a real touch target, even when editing in a small CRT. */
+.al .ms-emb .ms-stop{position:absolute;top:2px;right:4px;width:46px;height:46px;transform:none;z-index:6}
+.al .ms-emb .ms-stop .hold{width:46px;height:46px}
+.al .ms-emb .ms-stop>.g{width:34px;height:34px}
+.al .ms-emb .ms-stop::before{inset:2px;border-width:3px}
+.al .ms-emb:has(.ms-stop:not([hidden])) .ms-top{right:54px}
+.al .ms-emb.ms-edit:has(.ms-stop:not([hidden])) .ms-panel{top:48px}
+.al .ms-emb .ms-top .chip.gm{width:44px;height:44px}
+.al .ms-emb .ms-rail{padding-inline:0}

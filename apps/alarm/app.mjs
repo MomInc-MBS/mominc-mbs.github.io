@@ -17,19 +17,20 @@ const KEY = 'mom-alarm-2048-web-v1', BEST = 'mom-alarm-2048-web-best-v1'; // BES
 const FREE = 'free';                                                      // the rounds key of free play (never an alarm attempt)
 const AKEY = 'adhd-alarm-board-v1';                                       // live alarm boards, one per occurrence attempt ({attempt: encoded board}; the old single {attempt, enc} is still read)
 // The shell is wordless: icons, digits and the user's own title text. Accessible names live in aria-label only (the installed name stays in metadata and notifications).
-const HTML = `<div class="al"><div class="al-stage"><canvas aria-hidden="true"></canvas></div>
+const HTML = `<div class="al flat joined"><div class="al-stage" aria-hidden="true"><canvas></canvas><time class="al-clock"></time></div>
 <div class="al-crt"><div class="al-set"></div>
 <section class="al-play" hidden><header><strong class="al-mode" aria-hidden="true"></strong><span class="al-score num"></span><button class="al-back alt" type="button" aria-label="${N.back2}">${icon('back')}</button></header>
 <div class="al-board" role="application" aria-label="2048 board. Swipe or use arrow keys."></div><div class="al-gbox" hidden></div><p class="al-msg vh" role="status"></p></section>
 <div class="al-bar" hidden><button class="al-stop alt" type="button" data-hold="stop" aria-label="Emergency stop (hold 3 s)">${icon('octagon')}</button></div>
 <div class="al-fx" aria-hidden="true"></div></div>
-<button class="al-k" data-key="up" type="button" aria-label="${N.keyUp}"></button><button class="al-k" data-key="down" type="button" aria-label="${N.keyDown}"></button>
-<button class="al-k" data-key="prev" type="button" aria-label="${N.keyPrev}"></button><button class="al-k" data-key="next" type="button" aria-label="${N.keyNext}"></button></div>`;
+<div class="al-keys"><button class="al-k" data-key="up" type="button" aria-label="${N.keyUp}">${icon('chevU')}</button><button class="al-k" data-key="down" type="button" aria-label="${N.keyDown}">${icon('chevD')}</button>
+<button class="al-k" data-key="prev" type="button" aria-label="${N.keyPrev}">${icon('chevL')}</button><button class="al-k" data-key="next" type="button" aria-label="${N.keyNext}">${icon('chevR')}</button>
+<button class="al-expand" type="button" hidden aria-label="Expand display">${icon('fullScreen')}${icon('back')}</button></div></div>`;
 
 export async function mountAlarm(host) {
   host.innerHTML = HTML;
   const root = host.firstElementChild, $ = c => root.querySelector('.al-' + c);
-  let game = null, down = null, disposed = false, mode = 'free', boundOcc = null, holdT = 0;
+  let game = null, down = null, disposed = false, mode = 'free', boundOcc = null, stopId = null, holdT = 0;
   let S = R.load();
   const now = () => Date.now();
   const links = ['settings', 'game-colors'].map(n => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `/apps/alarm/ui/${n}.css`; document.head.appendChild(l); return l; });
@@ -72,7 +73,7 @@ export async function mountAlarm(host) {
     return true;
   };
   const gp = createGamePlay({box: $('gbox'), isLive: k => k === FREE || live(k), onResult: finishPlayed, onFallback: () => play2048(mode === 'alarm' ? R.attemptId(S, boundOcc) : FREE)});
-  const show = playing => { $('play').hidden = !playing; setHost.classList.toggle('playing', playing); ui?.setPlaying(playing); syncKeys(); if (!playing) { gc?.close(); gp.close(); } size({}); };   // one CRT: the reminders app, or the 2048 board over it
+  const show = playing => { holdEnd(); $('play').hidden = !playing; setHost.classList.toggle('playing', playing); ui?.setPlaying(playing); syncKeys(); if (!playing) { gc?.close(); gp.close(); } bar(); };   // one CRT: the reminders app, or the 2048 board over it
   const startFree = () => {
     mode = 'free'; boundOcc = null; $('mode').innerHTML = icon('board2048'); bar(); gp.close();
     game = freeBoard();
@@ -88,7 +89,11 @@ export async function mountAlarm(host) {
     if (g === '2048') play2048(attempt); else playGame(attempt, g);
   };
   const bar = () => {
-    const alarm = mode === 'alarm' && !!boundOcc && R.attemptId(S, boundOcc) !== null;
+    // Free play can also be opened from a ringing reminder. Keep its Stop available.
+    const id = mode === 'alarm' && boundOcc && R.attemptId(S, boundOcc) ? boundOcc : R.ranked(S)[0]?.occId;
+    const alarm = !$('play').hidden && !!id;
+    if (stopId !== id && holdT) holdEnd();
+    stopId = alarm ? id : null;
     $('bar').hidden = !alarm; root.classList.toggle('has-bar', alarm); size({});   // the stop row costs board height only while shown
   };
   const endAlarmBoard = () => { mode = 'free'; boundOcc = null; show(false); bar(); ui.refresh(); };
@@ -139,7 +144,15 @@ export async function mountAlarm(host) {
   const DOCK = 46;   // MOM's subtitle dock stays visible under the board
   let comp = null, ui = null, gc = null, repT = 0, repI = 0, crtBox = {w: 300, h: 260}, size = () => {};
   const stopRepeat = () => { clearTimeout(repT); clearInterval(repI); repT = repI = 0; };
-  const syncKeys = () => comp?.setKeys?.(!$('play').hidden ? false : !!ui?.canTab(-1), !$('play').hidden ? false : !!ui?.canTab(1));
+  const syncKeys = () => {
+    const active = $('play').hidden;
+    const prev = active && !!ui?.canTab(-1), next = active && !!ui?.canTab(1);
+    for (const key of root.querySelectorAll('.al-k')) {
+      const k = key.dataset.key;
+      key.setAttribute('aria-disabled', String(!(k === 'prev' ? prev : k === 'next' ? next : active)));
+    }
+    comp?.setKeys?.(prev, next);
+  };
   ui = mountSettings(setHost, A, {embedded: true, onGame: startFree, onState: () => { stopRepeat(); syncKeys(); }});
   gc = mountGameColors($('play'), {onToggle: o => { if (gid !== '2048') o ? gp.pause() : gp.resume(); }});   // real-time games hold still while the drawer is open
   $('play').addEventListener('gc-change', () => gp.refresh());                                           // a swatch repaints a paused / idle game at once
@@ -151,16 +164,24 @@ export async function mountAlarm(host) {
   $('play').addEventListener('click', e => { const k = e.target.closest?.('.gc-root [data-k]')?.dataset.k; if (k) ui.say(k); }, true);   // MOM's subtitle for each colour control
   const openSet = () => { show(false); ui.refresh(); };   // the reminders app IS the default view; this returns to it from the board
   const offPlay = A.on('playChallenge', e => startAlarm(e?.occId));
-  const faceNow = () => {};   // the stage face now lives in the MOM bust and header chips of the reminders app
+  const faceNow = () => {
+    const clock = $('clock'), time = new Date().toTimeString().slice(0, 5);
+    if (clock.textContent !== time) clock.textContent = time;
+    clock.classList.toggle('ringing', !!R.ranked(S)[0]);
+  };
   const offSnap = A.on('snapshot', () => faceNow());
 
   // ---- emergency stop on the game screen: a deliberate ~3 s hold (pointer or Enter/Space), at every stage ---------------------------
   const stopOcc = async id => { if (!id) return; await A.emergencyStop(id); bar(); faceNow(); if (mode === 'alarm' && boundOcc === id) endAlarmBoard(); };
   const holdEnd = () => { clearTimeout(holdT); holdT = 0; root.classList.remove('holding'); root.querySelectorAll('.hold-on').forEach(b => b.classList.remove('hold-on')); };
   const holdStart = b => {
-    if (holdT) return;
+    const occ = stopId;
+    if (holdT || !occ || $('bar').hidden || $('play').hidden) return;
     root.classList.add('holding'); b.classList.add('hold-on');
-    holdT = setTimeout(() => { holdT = 0; root.classList.remove('holding'); stopOcc(boundOcc); }, HOLD_MS);
+    holdT = setTimeout(() => {
+      holdEnd();
+      if (stopId === occ && !$('bar').hidden && !$('play').hidden) stopOcc(occ);
+    }, HOLD_MS);
   };
   root.addEventListener('pointerdown', e => { const b = e.target.closest?.('.al-bar [data-hold]'); if (b) { e.preventDefault(); holdStart(b); } });
   const onUp = () => holdT && holdEnd();
@@ -177,10 +198,10 @@ export async function mountAlarm(host) {
       else if (e.type === 'missed' && mode === 'alarm' && boundOcc === e.occId) endAlarmBoard();
     }
     faceNow();
-    if (mode === 'alarm') bar();
+    if (stopId || mode === 'alarm') bar();
   }
   const timer = setInterval(tick, 1000);
-  const onVis = () => { if (!document.hidden) tick(); };
+  const onVis = () => { if (document.hidden) holdEnd(); else tick(); };
   document.addEventListener('visibilitychange', onVis);
 
   // ---- opening from a reminder notice: always the CURRENT truth about that occurrence ---------------------------------------------
@@ -219,18 +240,19 @@ export async function mountAlarm(host) {
     b.addEventListener('click', () => { if ($('play').hidden) ui.tab(d); });
   }
   addEventListener('blur', stopRepeat);
+  addEventListener('blur', holdEnd);
 
-  size = ({crt: c}) => { if (c) crtBox = c; root.style.setProperty('--bs', Math.max(96, Math.min(crtBox.w - 16, crtBox.h - 44 - 10 - DOCK)) + 'px'); };
+  size = ({crt: c}) => { if (c) crtBox = c; const px = Math.max(0, Math.min(crtBox.w - 16, crtBox.h - 44 - 12 - DOCK)) + 'px'; if (root.style.getPropertyValue('--bs') !== px) root.style.setProperty('--bs', px); };
   root.style.setProperty('--bs', '150px');
-  comp = await mountComputer($('stage'), {crt, up: keyEl('up'), down: keyEl('down'), prev: keyEl('prev'), next: keyEl('next')}, size);
-  if (disposed) comp.dispose();
-  else if (!comp.ok) { root.classList.add('flat'); root.style.setProperty('--bs', '220px'); }
-  syncKeys();
   // The CRT is the whole app, so being on it is not busy. Update reloads wait only for a ringing alarm, a game on screen or an open editor.
-  window.MOM_APP_BUSY = () => !$('play').hidden || !!setHost.querySelector('.ms-edit') || Object.values(S.runs).some(r => r.occ?.status === 'ACTIVE');
+  const isBusy = () => !$('play').hidden || !!setHost.querySelector('.ms-edit') || Object.values(S.runs).some(r => r.occ?.status === 'ACTIVE');
+  window.MOM_APP_BUSY = isBusy;
+  comp = await mountComputer($('stage'), {crt, clock: $('clock'), expand: $('expand'), up: keyEl('up'), down: keyEl('down'), prev: keyEl('prev'), next: keyEl('next')}, size);
+  if (disposed) comp.dispose();
+  syncKeys();
   return {dispose() {
-    delete window.MOM_APP_BUSY;
-    disposed = true; clearInterval(timer); removeEventListener('keydown', onKey); removeEventListener('pointerdown', unlock); removeEventListener('blur', stopRepeat); stopRepeat(); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp); clearTimeout(holdT); offPlay(); offSnap();
+    if (window.MOM_APP_BUSY === isBusy) delete window.MOM_APP_BUSY;
+    disposed = true; clearInterval(timer); removeEventListener('keydown', onKey); removeEventListener('pointerdown', unlock); removeEventListener('blur', stopRepeat); removeEventListener('blur', holdEnd); stopRepeat(); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp); clearTimeout(holdT); offPlay(); offSnap();
     document.removeEventListener('visibilitychange', onVis); navigator.serviceWorker?.removeEventListener('message', onSW);
     gc?.destroy(); ui?.destroy(); links.forEach(l => l.remove()); A.dispose(); comp?.dispose(); host.replaceChildren();
   }};

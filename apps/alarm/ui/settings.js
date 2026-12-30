@@ -169,12 +169,16 @@ export function mountSettings(host, adapter, opts = {}) {
       html: icon('octagon') + '<svg class="hold" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/></svg>'});
     let t = 0;
     const cancel = () => { clearTimeout(t); t = 0; b.classList.remove('holding'); };
-    const fire = async () => {
-      t = 0; b.classList.remove('holding'); const occ = S.snap.occId;
+    const fire = async occ => {
+      cancel();
+      if (S.snap.occId !== occ || root.classList.contains('ms-playing') || b.hidden) return;
       try { await adapter.emergencyStop(occ); } catch (e) {}
       F('settle'); announce(N.stopped); S.snap = safeSnap(); refreshLive();
     };
-    const start = e => { if (t || !S.snap.occId) return; if (e.pointerId != null) try { b.setPointerCapture(e.pointerId); } catch (x) {} b.classList.add('holding'); t = setTimeout(fire, HOLD_MS); };
+    const start = e => { if (t || !S.snap.occId) return; if (e.pointerId != null) try { b.setPointerCapture(e.pointerId); } catch (x) {} b.classList.add('holding'); t = setTimeout(fire, HOLD_MS, S.snap.occId); };
+    window.addEventListener('blur', cancel);
+    document.addEventListener('visibilitychange', cancel);
+    offs.push(() => { cancel(); window.removeEventListener('blur', cancel); document.removeEventListener('visibilitychange', cancel); });
     b.addEventListener('pointerdown', start);
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, cancel);
     b.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start(e); } });

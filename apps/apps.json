@@ -254,7 +254,7 @@
         "bestKey": "mom-alarm-2048-web-best-v1",
         "bestLabel": "Best score",
         "theme": "#2a0a44",
-        "orientation": "portrait",
+        "orientation": "any",
         "icons": ["icon-192.png", "icon-512.png", "icon-maskable-512.png"],
         "settings": ["reset-best"],
         "pack": "app-alarm",
