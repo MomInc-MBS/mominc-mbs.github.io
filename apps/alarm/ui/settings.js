@@ -64,8 +64,10 @@ export function mountSettings(host, adapter, opts = {}) {
     const st = root.style, cs = getComputedStyle(root), railH = parseFloat(cs.getPropertyValue('--rail-h')) || 46;
     const subMin = parseFloat(cs.getPropertyValue('--sub-min')) || 42, sub = root.querySelector('.ms-sub'), dock = Math.max(subMin, sub ? sub.offsetHeight : 0);
     const card = panel.querySelector('.card'), cardH = card ? card.offsetHeight : 66;
-    const bh = Math.min(144, Math.max(96, H - railH - subMin - 6 - 4 - cardH));
-    const w = Math.min(Wr - 8, bh / bustGeometry(1).h), g = bustGeometry(w), win = g.faceBot - g.faceTop, d = g.h - win;
+    const compact = root.closest?.('.al.compact');
+    const bh = compact ? Math.max(46, Math.min(108, H - railH - dock - 10 - cardH))
+      : Math.min(144, Math.max(96, H - railH - subMin - 6 - 4 - cardH));
+    const w = Math.min(Wr - 8, bh / bustGeometry(1).h), g = bustGeometry(w), win = Math.max(compact ? 46 : 0, g.faceBot - g.faceTop), d = Math.max(0,g.h - win);
     hD = Math.max(0, d - 4);   // scroll extent of the collapse = the spacer (the panel's 6 px gap keeps the first card just under the shrinking bust)
     st.setProperty('--hero-top', '0px'); st.setProperty('--fw2', w.toFixed(1) + 'px'); st.setProperty('--hexp', g.h.toFixed(1) + 'px');
     st.setProperty('--d', d.toFixed(1) + 'px'); st.setProperty('--ey', g.faceTop.toFixed(1) + 'px'); st.setProperty('--pt', win.toFixed(1) + 'px'); st.setProperty('--sp', hD.toFixed(1) + 'px');

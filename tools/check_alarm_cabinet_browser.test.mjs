@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {openSite,browserOptions} from './site-test.mjs';
 import {join} from 'node:path';
 
-const cases = [[390,844],[320,480],[320,568],[360,640],[568,320],[844,390],[390,844,47,0,34,0],
+const cases = [[390,844],[320,480],[320,568],[360,640],[568,320],[568,320,6,47,21,47],[568,320,24,47,34,47],[844,390],[390,844,47,0,34,0],
  [844,390,0,47,21,47],[412,915,24,0,24,0],[430,932,59,0,34,0],[1366,1024]];
 const screenshot = (p,name) => process.env.ALARM_UI_SHOTS ? p.screenshot({path:join(process.env.ALARM_UI_SHOTS,'cabinet-'+name+'.png')}) : null;
 const geometry = () => {
@@ -20,15 +20,32 @@ const geometry = () => {
   if (targets.slice(i+1).some(k=>overlaps(a,r(k)))) faults.push('overlap: '+sel);
  }
  if (!visible(crt) || !visible(stage)) faults.push('clipped');
- if (document.querySelector('.al.joined') && overlaps(stage,crt)) faults.push('CRT overlaps model');
+ const tiny=!!document.querySelector('.al.tiny');
+ if (!document.querySelector('.al.in-glass .al-crt .ms') || !overlaps(stage,crt)) faults.push('detached CRT');
+ const {x,y,width:w,height:h} = stage;
+ const s = crt.width/.384, f = h/(2*Math.tan(15.5*Math.PI/180));
+ const cx = -.192+(x+w/2-crt.left)/s, cy = .698-(y+h/2-crt.top)/s, cz=.115+f/s;
+ // Painted centers measured independently on the inclined keyboard, in GLB local coordinates.
+ const caps={up:[-.044,.28,.140154],down:[-.044,.235,.186850],prev:[.126,.275,.132104],next:[.126,.225,.186982]};
+ const taps={};
+ for (const [key,[px,py,pz]] of Object.entries(caps)) {
+  const scale=f/(cz-pz-.00024414);
+  const ink=[x+w/2+(px+.00028993-cx)*scale,y+h/2-(py-cy)*scale];
+  const box = r('[data-key="'+key+'"]');
+  if (document.elementFromPoint(...ink)?.dataset.key!==key || overlaps(box,crt)) faults.push('missed ink: '+key);
+  if (ink[1]-box.top<6 || box.bottom-ink[1]<6) faults.push('ink too close to row edge: '+key);
+  taps[key]=ink.map(Math.round);
+ }
+ const add = r('[data-k="add"]'), free=r('[data-k="free"]');
+ if ([add,free].some(el=>el.width<44 || el.height<44 || el.bottom>crt.bottom+1 || el.right>crt.right+1)) faults.push('glass control fit');
  const tabs = [...document.querySelectorAll('.ms-rail .rl')].map(k=>k.getBoundingClientRect());
  const rail = r('.ms-rail');
- if(tabs.some((tab,i)=>tab.width<44 || tab.height<44 || (i && overlaps(tabs[i-1],tab)))) faults.push('rail targets');
- if(tabs[0].left < rail.left - .1 || (rail.width>=308 && tabs.at(-1).right>rail.right+.1)) faults.push('rail bounds');
+ if(!tiny && tabs.some((tab,i)=>tab.width<44 || tab.height<44 || (i && overlaps(tabs[i-1],tab)))) faults.push('rail targets');
+ if(!tiny && (tabs[0].left < rail.left - .1 || (rail.width>=308 && tabs.at(-1).right>rail.right+.1))) faults.push('rail bounds');
  const clock = document.querySelector('.al-clock');
  if (clock.clientWidth && (parseFloat(getComputedStyle(clock).fontSize)<16 || clock.scrollWidth>clock.clientWidth)) faults.push('clock visibility');
- if (r('.ms-panel').height<64 || crt.width<266) faults.push('unusable editor');
- return {faults,stage:stage.toJSON(),crt:crt.toJSON(),keys:targets.map(k=>r(k).toJSON())};
+ if (r('.ms-panel').height<44) faults.push('unusable live panel');
+ return {faults,taps,stage:stage.toJSON(),crt:crt.toJSON(),keys:targets.map(k=>r(k).toJSON())};
 };
 async function open(browser,url,flat=false) {
  const ctx = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
@@ -59,24 +76,58 @@ test('live Alarm shell keeps one usable CRT through rotation, keyboard, editing,
    old?.remove();
    if (!top && !right && !bottom && !left) return;
    const css = document.createElement('style'); css.id='test-safe';
-   css.textContent='#stage{--edge-t:'+Math.max(6,top)+'px!important;--edge-l:'+Math.max(8,left)+'px!important;padding-right:'+Math.max(8,right)+'px!important;padding-bottom:'+Math.max(8,bottom)+'px!important}';
+   css.textContent='#stage{--edge-t:'+Math.max(6,top)+'px!important;--edge-l:'+Math.max(0,left)+'px!important;padding-right:'+Math.max(0,right)+'px!important;padding-bottom:'+Math.max(8,bottom)+'px!important}';
    document.head.append(css);
   },[top,right,bottom,left]);
   await p.waitForTimeout(210);
   const measured=await p.evaluate(geometry);
   t.diagnostic(JSON.stringify({width,height,top,right,bottom,left,faults:measured.faults,crt:[measured.crt.width,measured.crt.height]}));
+  await screenshot(p,width+'-'+height+'-'+top+(right?'-inset':''));
   assert.deepEqual(measured.faults,[],width+'x'+height);
   for(const box of [measured.crt,measured.stage,...measured.keys])
    assert.ok(box.top>=top-.1 && box.left>=left-.1 && box.right<=width-right+.1 && box.bottom<=height-bottom+.1);
-  await screenshot(p,width+'-'+height+'-'+top);
+  // Tap the physical key ink, not selectors or programmatic click().
+  const {next,prev,up,down}=measured.taps;
+  const tab=()=>p.getAttribute('.ms-rail [aria-selected=true]','data-k');
+  const scroll=()=>p.evaluate(()=>document.querySelector('.ms-panel').scrollTop);
+  await p.touchscreen.tap(...next);
+  await p.waitForFunction(()=>document.querySelector('.ms-rail [aria-selected=true]').dataset.k==='tab:devices');
+  await p.waitForTimeout(120);
+  const start=await scroll();
+  await p.touchscreen.tap(...down);
+  await p.waitForTimeout(90);
+  const moved=await scroll();
+  if (width===390&&!top) {
+   await p.mouse.move(...down);
+   await p.mouse.down();await p.waitForTimeout(470);
+   assert.ok(await p.locator('[data-key=down].pressed').count());
+   await screenshot(p,'pressed');
+   await p.mouse.up();
+  }
+  const high=await scroll();
+  await p.touchscreen.tap(...up);
+  await p.waitForTimeout(100);
+  const low=await scroll();
+  const span=await p.evaluate(()=>{const el=document.querySelector('.ms-panel');return el.scrollHeight-el.clientHeight});
+  if(span>0) assert.ok(moved>start && low<high,'up/down '+[start,moved,high,low,span]);
+  await p.touchscreen.tap(...prev);
+  assert.equal(await tab(),'tab:clock');
+  t.diagnostic(JSON.stringify({width,height,taps:measured.taps,scroll:[start,moved,high,low],max:span}));
+  await p.tap('.al-expand');
+  await p.waitForSelector('.al.expanded');
+  const expanded=await p.locator('.al-crt').boundingBox();
+  assert.ok(expanded.width>=266 && expanded.height>=Math.min(220,height-top-bottom-54));
+  assert.ok(await p.evaluate(()=>document.querySelector('.ms-panel').clientHeight>=64 && document.querySelector('.al-crt')===window.originalGlass));
+  await p.tap('.al-expand');
+  await p.waitForSelector('.al.in-glass');
+  await p.waitForTimeout(120);
  }
  await p.setViewportSize({width:320,height:480});
- await p.waitForSelector('.al.joined');
+ await p.waitForSelector('.al.in-glass');
  await p.tap('[data-k="add"]');
+ await p.waitForSelector('.al.expanded');
  await p.fill('[data-k="title"]','Cabinet test');
  assert.equal(await p.evaluate(()=>window.MOM_APP_BUSY()),true);
- await p.tap('.al-expand');
- await p.waitForSelector('.al.expanded');
  await p.setViewportSize({width:568,height:320});
  await p.waitForTimeout(250);
  assert.equal(await p.inputValue('[data-k="title"]'),'Cabinet test');
@@ -104,9 +155,21 @@ test('live Alarm shell keeps one usable CRT through rotation, keyboard, editing,
  assert.deepEqual(errors,[]);
  await ctx.close();
 });
-test('flat fallback and three-second emergency hold for a synthetic occurrence',browserOptions,async t=>{
+for (const flat of [true,false]) test((flat?'flat fallback':'WebGL')+' and three-second emergency hold for a synthetic occurrence',browserOptions,async t=>{
  const {url,browser}=await openSite(t);
- const {p,ctx,errors}=await open(browser,url,true);
+ const {p,ctx,errors}=await open(browser,url,flat);
+ if(!flat) {
+  const loss=await p.evaluate(()=>{
+   const canvas=document.querySelector('.al-stage canvas');
+   window.loss=canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context');
+   window.loss?.loseContext();
+   return !!window.loss;
+  });
+  assert.ok(loss);
+  await p.waitForSelector('.al.flat');
+  await p.evaluate(()=>window.loss.restoreContext());
+  await p.waitForSelector('.al.in-glass');
+ }
  await p.tap('#back');
  const occ=await p.evaluate(async()=>{
   const R=await import('/apps/alarm/remind.js');
@@ -124,6 +187,17 @@ test('flat fallback and three-second emergency hold for a synthetic occurrence',
  assert.ok(occ);
  await p.tap('#start');
  await p.waitForSelector('.ms-stop:not([hidden])');
+ if(!flat) {
+  await p.waitForSelector('.al.expanded');
+  await p.tap('.al-expand');
+  await p.waitForSelector('.al.in-glass');
+  const hit=await p.locator('.ms-stop').evaluate(b=>{
+   const r=b.getBoundingClientRect();
+   return r.height>=44 && r.width>=44 && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+  });
+  assert.ok(hit,'Stop reachable on the live glass');
+  await screenshot(p,'ringing');
+ }
  assert.ok(await p.evaluate(()=>window.MOM_APP_BUSY()));
  for (const [width,height] of [[320,480],[568,320]]){
   await p.setViewportSize({width,height});
@@ -133,7 +207,7 @@ test('flat fallback and three-second emergency hold for a synthetic occurrence',
  }
  await p.tap('.chip.stg');
  await p.waitForSelector('.al-stop');
- await screenshot(p,'flat-hold');
+ await screenshot(p,flat?'flat-hold':'webgl-hold');
  const playing=async()=>p.evaluate(async id=>(await import('/apps/alarm/remind.js')).lookup(JSON.parse(localStorage.getItem('adhd-alarm-state-v2')),id)?.status,occ);
  await p.focus('.al-stop');await p.keyboard.down('Space');await p.waitForTimeout(400);await p.keyboard.up('Space');
  assert.equal(await playing(),'ACTIVE');

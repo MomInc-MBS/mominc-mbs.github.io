@@ -1,10 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {framePlan} from '../apps/alarm/computer.js';
+import {framePlan,cabinetProfile,keyRects,KEYS} from '../apps/alarm/computer.js';
 import {Box3, Matrix4, Vector3, Quaternion} from '../apps/alarm/vendor/three.module.min.js';
 
-test('all transformed GLB vertices fit behind a 12 CSS pixel inset, including the smallest joined stage',()=>{
+test('all transformed GLB vertices fit behind a 12 CSS pixel inset, with centered projected key targets',()=>{
  const b=readFileSync(new URL('../apps/alarm/model/console.glb',import.meta.url));
  assert.equal(b.readUInt32LE(0),0x46546c67);
  const size=b.readUInt32LE(12), glb=JSON.parse(b.subarray(20,20+size));
@@ -28,15 +28,31 @@ test('all transformed GLB vertices fit behind a 12 CSS pixel inset, including th
  }
  glb.scenes[glb.scene||0].nodes.forEach(i=>visit(i,new Matrix4()));
  assert.equal(positions.length,181946);
- for (const [w,h] of [[310,140],[310,225],[350,260],[380,357],[380,324],[420,366],[402,370],[244,252],[338,309],[444,700],[980,956],[310,412],[720,320]]){
-  const c=framePlan(w,h,box),f=h/(2*Math.tan(15.5*Math.PI/180));
-  let gap=Infinity, near=Infinity, far=0;
+ const profile=cabinetProfile(box,visit=>positions.forEach(visit));
+ for (const [w,h] of [[390,830],[390,763],[320,466],[320,554],[360,626],[568,306],[320,518],[375,653],[412,867],[430,839],[474,293],[474,262],[750,369],[420,839],[402,867],[980,1010],[310,140],[310,225],[350,260],[380,357],[380,324],[420,366],[402,370],[244,252],[338,309],[444,700],[980,956],[310,412],[720,320]]){
+  const c=framePlan(w,h,profile),f=h/(2*Math.tan(15.5*Math.PI/180));
+  let gap=Infinity, near=Infinity, far=0, buttonGap=Infinity;
   for (const p of positions){
    const d=c.z-p.z;
    near=Math.min(near,d);far=Math.max(far,d);
+   const x=w/2+(p.x-c.x)*f/d, y=h/2-(p.y-c.y)*f/d;
+   const controlDistance=c.paired ? Math.max(Math.abs(x-w/2)-48,y-44)
+     : Math.max(Math.min(x,w-x)-53,y-48);
+   buttonGap=Math.min(buttonGap,controlDistance);
    gap=Math.min(gap,w/2-Math.abs(p.x-c.x)*f/d,h/2-Math.abs(p.y-c.y)*f/d);
   }
-  assert.ok(gap>=12-1e-5 && near>c.near && far<c.far, w+'x'+h+' gap '+gap);
+  assert.ok(gap>=12 && gap<14 && near>c.near && far<c.far, w+'x'+h+' gap '+gap);
+  if(h<262) continue; // keyboard overlay uses the full editor
+  assert.ok(buttonGap>0,w+'x'+h+' covered by toolbar '+buttonGap);
+  const keys=keyRects(w,h,c);
+  for(const [name,r] of Object.entries(keys)) {
+   const cap=KEYS[name];
+   const x=w/2+(cap.x-c.x)*f/(c.z-cap.z), y=h/2-(cap.y-c.y)*f/(c.z-cap.z);
+   assert.ok(r.w>=44 && r.h>=44 && r.x>=0 && r.y>=0 && r.x+r.w<=w && r.y+r.h<=h);
+   assert.ok(x>r.x+1 && x<r.x+r.w-1 && y>r.y+6 && y<r.y+r.h-6,name+' misses ink');
+   for(const d of Object.values(keys)) if(r!==d)
+    assert.ok(r.x+r.w<=d.x || d.x+d.w<=r.x || r.y+r.h<=d.y || d.y+d.h<=r.y,'overlapping buttons');
+  }
  }
  assert.equal(framePlan(0,0,box),null);
 });

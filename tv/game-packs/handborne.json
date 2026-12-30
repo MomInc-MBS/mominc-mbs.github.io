@@ -4,13 +4,13 @@
   "assets": [
     {
       "url": "/apps/alarm/app.css",
-      "revision": "ad994470a335e78887b9484bc98c5aa3f1ba9a1d",
-      "bytes": 9364
+      "revision": "f6945a7a563c1fca5288979c87be2b336bd69c73",
+      "bytes": 10849
     },
     {
       "url": "/apps/alarm/app.mjs",
-      "revision": "dfab26c843ae6c48ee8e2cfd6d48d15acd6238ea",
-      "bytes": 18753
+      "revision": "ab93925598b5a6c1429862cc2200911fb2e3cb2f",
+      "bytes": 19874
     },
     {
       "url": "/apps/alarm/board.js",
@@ -29,8 +29,8 @@
     },
     {
       "url": "/apps/alarm/computer.js",
-      "revision": "451d443b8e6dcb0b8f938d2c3fd1b0ae51a7426b",
-      "bytes": 13922
+      "revision": "1a6ff30e05ad539e31eee963c493ae5be12515ce",
+      "bytes": 17116
     },
     {
       "url": "/apps/alarm/games/choice.js",
@@ -149,8 +149,8 @@
     },
     {
       "url": "/apps/alarm/ui/settings.js",
-      "revision": "c869ee261e672d4641bad7119bc683dac60a5ec8",
-      "bytes": 60425
+      "revision": "9ca4e16ef0b9c12cff1e5a0f3634d6e1925e93dc",
+      "bytes": 60593
     },
     {
       "url": "/apps/alarm/ui/time.js",
@@ -1056,5 +1056,5 @@
   "fontStyles": [
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap"
   ],
-  "version": "92a05601512487c722b6"
+  "version": "7d3a0eb5139b340f5c41"
 }

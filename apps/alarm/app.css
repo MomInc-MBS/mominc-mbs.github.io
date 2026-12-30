@@ -71,26 +71,25 @@
 .al-swl[hidden]{display:none}
 .al-swl button[aria-checked="true"]{outline:2px solid #ffd36e}
 
-/* One safe box, including a toolbar shared with the shell's Back button. */
+/* The glass uses the whole safe box. Back and expand sit in the clear top corners. */
 html[data-game="app-alarm"] #stage {
-  --edge-l:max(5px,env(safe-area-inset-left));
+  --edge-l:env(safe-area-inset-left,0px);
   --edge-t:max(6px,env(safe-area-inset-top));
   inset:0 auto auto 0;width:100%;height:100dvh;overflow:hidden;
-  padding:calc(var(--edge-t) + 54px) max(5px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) var(--edge-l);
+  padding:var(--edge-t) env(safe-area-inset-right,0px) max(8px,env(safe-area-inset-bottom)) var(--edge-l);
   grid-template:minmax(0,1fr)/minmax(0,1fr);
   background:radial-gradient(ellipse at 50% 32%,#45266c 0%,#22103b 57%,#10071f 92%);
 }
-html[data-game="app-alarm"] #stage.al-two-rows{padding-top:calc(var(--edge-t) + 106px)}
 html[data-game="app-alarm"] #stage #back {
-  position:absolute;top:var(--edge-t);left:var(--edge-l);width:48px;height:48px;
+  position:absolute;top:var(--edge-t);left:max(5px,var(--edge-l));width:48px;height:48px;z-index:6;
   background:#281841;color:#ffe8ae;border:1px solid #785692;box-shadow:inset 0 2px #ffffff1c,0 2px #080411;
 }
 html[data-game="app-alarm"] #host{min-height:0;height:100%}
 .al-keys{display:contents}
 .al:not(.joined) .al-k svg{display:none}
 .al.joined .al-keys{position:absolute;display:flex;align-items:center;justify-content:flex-end;
-  top:-54px;right:0;width:calc(100% - 54px);height:48px;gap:4px}
-.al-two-rows .al.joined .al-keys{width:100%;justify-content:center}
+  top:0;right:0;width:calc(100% - 54px);height:48px;gap:4px}
+.al-two-rows .al.joined .al-keys{top:52px;width:100%;justify-content:center}
 .al.joined .al-keys button {
   position:static;flex:0 1 58px;min-width:44px;width:auto!important;height:46px!important;min-height:44px;
   display:grid;place-items:center;border-radius:12px;box-shadow:inset 0 2px #fff2,0 2px #0b0415;
@@ -101,10 +100,21 @@ html[data-game="app-alarm"] #host{min-height:0;height:100%}
 .al.joined .al-keys [aria-disabled=true] svg{opacity:.46}
 .al-keys svg{width:24px;height:24px;pointer-events:none}
 .al-expand[aria-pressed=true] svg:first-child,.al-expand[aria-pressed=false] svg:last-child{display:none}
-.al-clock{position:absolute;display:grid;place-items:center;overflow:hidden;letter-spacing:-.04em;
-  border-radius:12%;background:radial-gradient(#311348,#0e0619);color:#ffe2a1;font:700 16px/1.1 Arial,sans-serif;font-variant-numeric:tabular-nums;
-  text-shadow:0 0 9px #ffb35388;box-shadow:inset 0 0 8px #140425}
-.al-clock.ringing{color:#ff8f92;text-shadow:0 0 6px #ff5749}
+.al.in-glass .al-expand{position:absolute;top:0;right:5px;width:48px;height:48px;padding:0;display:grid;place-items:center;
+  border:1px solid #785692;background:#281841;color:#ffe8ae;border-radius:12px;box-shadow:inset 0 2px #fff2,0 2px #080411}
+.al.in-glass .al-k:active,.al.in-glass .al-k.pressed{background:transparent;transform:none}
+.al.in-glass .al-k::before{content:"";position:absolute;left:var(--cap-x);top:var(--cap-y);transform:translate(-50%,-50%);
+  width:82%;height:var(--cap-height);border-radius:5px;pointer-events:none;
+  box-shadow:0 0 0 1px #ffe89826,inset 0 0 8px #ffc86212;transition:background-color .14s ease,box-shadow .14s ease}
+.al.in-glass .al-k[aria-disabled=true]::before{box-shadow:none}
+.al.in-glass .al-k:is(:active,.pressed)::before{background:#ffbd584d;box-shadow:0 0 16px 3px #ffd57088,inset 0 1px 5px #100619,0 0 0 2px #ffe47c;transition:none}
+.al.in-glass .al-crt{border-radius:8%;clip-path:inset(0 round 8%)}
+.al-clock{position:absolute;top:3px;left:5px;z-index:5;display:flex;height:38px;align-items:center;padding:0 5px;pointer-events:none;
+  letter-spacing:-.04em;color:#ffe2a1;font:700 18px/1 Arial,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 0 9px #ffb35388}
+.al-clock[hidden],.al .al-keys button.al-expand[hidden],.al-crt:has(.ms-top .chip .num) .al-clock{display:none}
+.al.in-glass .ms-top>.chip:first-child[role=img]:not(:has(.num)){visibility:hidden}
+.al.tiny .al-clock{font-size:16px;left:0}
+@media(prefers-reduced-motion:reduce){.al.in-glass .al-k::before{transition:none}}
 .al.joined .al-crt{border-radius:16px;clip-path:none;box-shadow:0 0 0 2px #80559b,0 0 0 5px #0e061b,0 0 18px #aa7cf122}
 .al.joined .al-fx{box-shadow:inset 0 0 8px #0008;opacity:.54}
 .al .al-play header{gap:4px}
@@ -115,3 +125,9 @@ html[data-game="app-alarm"] #host{min-height:0;height:100%}
 .al .al-bar button.al-stop{color:#ffdcda;background:#6c1538;border-color:#ff786f;padding:0}
 .al .al-swl{display:grid;grid-template-columns:repeat(4,44px);z-index:10}
 .al .al-swl button{padding:3px}
+/* Leave the antenna unobstructed on narrow phones. */
+html[data-game="app-alarm"] #stage.al-paired #back,
+html[data-game="app-alarm"] #stage.al-paired .al-expand{
+  width:44px;height:44px;min-width:44px;min-height:44px}
+html[data-game="app-alarm"] #stage.al-paired #back{left:calc(var(--al-center) - 48px)}
+html[data-game="app-alarm"] #stage.al-paired .al-expand{left:calc(50% + 4px);right:auto}

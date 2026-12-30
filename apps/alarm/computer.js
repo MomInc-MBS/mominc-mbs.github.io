@@ -80,38 +80,93 @@ function makeCords(scene){
 // ---- CRT mount: straight-on camera, plain rects (no matrix3d) ----
 // Model-space rects, measured from a straight-on render of console.glb (see tools notes in the lead's report).
 export const GLASS = {x0: -.192, x1: .192, y0: .368, y1: .698, z: .115};   // inner edge of the black bezel
-export const KEYS = {                                                      // hit rects on the keycap faces
- up:   {x: -.044, y: .270, w: .060, h: .044, z: .065},
- down: {x: -.044, y: .214, w: .060, h: .044, z: .065},
- prev: {x: .150,  y: .256, w: .160, h: .044, z: .065},
- next: {x: .150,  y: .198, w: .160, h: .044, z: .065},
+// The printed arrow centers are on a sloping keypad. Use each surface's
+// depth, including the node's small X / Z translation, not a common plane.
+const cap = (x,y,z,w) => ({x:x+.0002899319, y, z:z+.0002441406, w});
+export const KEYS = {
+ up:cap(-.044,.280,.140154,.062), down:cap(-.044,.235,.186850,.062),
+ prev:cap(.126,.275,.132104,.143), next:cap(.126,.225,.186982,.143),
 };
-const FOV = 31, GAP = 12, MIN_HIT = 44;
+const FOV = 31, GAP = 12.5, MIN_HIT = 44;
 const tangent = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 
-// Use the complete transformed cabinet at its nearest depth. Cables are scenery.
-export function framePlan(width, height, {min, max}) {
+// Summarize the transformed mesh ONCE, excluding the loose cables. Each slice
+// uses its nearest z: this slightly overestimates the silhouette (safe on resize).
+export function cabinetProfile(bounds, visit) {
+ const bins = [], depth = Math.max(1e-6,bounds.max.z - bounds.min.z);
+ visit(p => {
+  const i = Math.floor((p.z - bounds.min.z) * 256 / depth);
+  (bins[i] ??= new THREE.Box3()).expandByPoint(p);
+ });
+ return {...bounds, slices:bins.filter(Boolean)};
+}
+function profile(model) {
+ const bounds = new THREE.Box3().setFromObject(model,true), p = new THREE.Vector3();
+ return cabinetProfile(bounds, add => model.traverse(node => {
+  if (!node.isMesh) return;
+  const attr = node.geometry.getAttribute('position');
+  for (let i = 0; i < attr.count; i++) add(p.fromBufferAttribute(attr,i).applyMatrix4(node.matrixWorld));
+ }));
+}
+export function framePlan(width, height, bounds) {
  if (width <= 2 * GAP || height <= 2 * GAP) return null;
  const f = height / (2 * tangent);
- const distance = f * Math.max((max.x - min.x) / (width - 2 * GAP), (max.y - min.y) / (height - 2 * GAP));
- const z = max.z + distance;
- return {x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z,
-  near: Math.min(.05, distance / 2), far: Math.max(12, z - min.z + 1),
-  glassScale: f / (z - GLASS.z), keyScale: f / (z - KEYS.up.z)};
+ function fit(axis, extent) {
+  const slope = (extent / 2 - GAP) / f;
+  // Intersect the two frustum inequalities over the measured silhouette.
+  let lo = Infinity, hi = -Infinity;
+  for (const {min,max} of bounds.slices || [bounds]) {
+   lo = Math.min(lo,min[axis]-max.z*slope);
+   hi = Math.max(hi,max[axis]+max.z*slope);
+  }
+  return {center:(lo+hi)/2, z:(hi-lo)/(2*slope)};
+ }
+ const x = fit('x',width), y = fit('y',height);
+ const z = Math.max(x.z,y.z,bounds.max.z+.1);
+ // The upper antenna occupies x >= -.213, y <= .981, z <= -.025.
+ // Clear that corner with a top-center pair when Back would hide its tip.
+ const reach = f/(z+.025);
+ const paired = width/2-(.213+x.center)*reach < 57 && height/2-(.981-y.center)*reach < 55;
+ return {x:x.center, y:y.center, z, paired, near:.05, far:Math.max(12,z-bounds.min.z+1),
+  glassScale:f/(z-GLASS.z), keyScale:f/(z-KEYS.up.z)};
+}
+
+// Share an edge between the two rows, not a hit area. Each printed arrow is
+// inside its own target even when two visible key centers are <44 px apart.
+export function keyRects(width,height,plan) {
+ const f = height/(2*tangent);
+ const centers = Object.fromEntries(Object.entries(KEYS).map(([k,p]) => {
+  const scale = f/(plan.z-p.z);
+  return [k,{x:width/2+(p.x-plan.x)*scale, y:height/2-(p.y-plan.y)*scale, width:p.w*scale}];
+ }));
+ const result = {};
+ const middle = Math.round((centers.up.x+centers.prev.x)/2);
+ for (const [upper,lower] of [['up','down'],['prev','next']]) {
+  const a = centers[upper], b = centers[lower];
+  const split = Math.round((a.y+b.y)/2);
+  const h = Math.max(MIN_HIT,Math.round(b.y-a.y));
+  for (const k of [upper,lower]) {
+   const c = centers[k], w = Math.max(MIN_HIT,Math.round(c.width));
+   const x = Math.round(c.x-w/2);
+   const left = upper === 'up' ? Math.min(middle-w,x) : Math.max(middle,x);
+   result[k] = {x:left, y:k===upper ? split-h : split, w, h,
+    inkX:c.x-left, inkY:c.y-(k===upper ? split-h : split)};
+  }
+ }
+ return result;
 }
 
 const rect = (el, x, y, w, h) => Object.assign(el.style, {
  left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px'
 });
 
-// The live CRT never gets cloned. The paired layout puts it beneath the model,
-// or alongside it in landscape. The little projected glass stays a clock.
+// The same live CRT moves between the glass and the larger editing surface.
 export async function mountComputer(stage, els, onLayout, signal) {
  const canvas = stage.querySelector('canvas'), panel = stage.parentElement;
  const screen = panel.closest('#stage');
  const viewport = window.visualViewport;
  let scene, camera, renderer, bounds, lost = false, disposed = false, raf = 0;
- let prevOk = true, nextOk = true, expanded = false, lastSize = '';
+ let prevOk = true, nextOk = true, expanded = null, lastSize = '', mode = 'list';
  function layout() {
   raf = 0;
   if (disposed) return;
@@ -122,45 +177,52 @@ export async function mountComputer(stage, els, onLayout, signal) {
   const W = panel.clientWidth, H = panel.clientHeight;
   if (!W || !H) return;
   const flat = !bounds || lost;
-  const full = !flat && framePlan(W, H, bounds);
-  const joined = !full || full.keyScale * .056 < MIN_HIT + 2 ||
-   full.glassScale * (GLASS.y1 - GLASS.y0) < 270;
-  const side = W >= 480 && W > H;
-  const focus = joined && !flat && (expanded || H < 200 || W < 260);
+  const plan = !flat && framePlan(W,H,bounds);
+  const glassW = plan ? plan.glassScale*(GLASS.x1-GLASS.x0) : 0;
+  const glassH = plan ? plan.glassScale*(GLASS.y1-GLASS.y0) : 0;
+  const tiny = glassW < 176 || glassH < 158;
+  const forced = !plan || W < 244 || H < 262 || (mode === 'alarm' && glassW < 238) || (tiny && mode !== 'list');
+  const auto = mode !== 'list' && (glassW < 300 || glassH < 255);
+  const focus = !flat && (forced || (expanded ?? auto));
+  const joined = flat || focus;
   panel.classList.toggle('flat', flat);
   panel.classList.toggle('joined', joined);
+  panel.classList.toggle('low',joined && H < 332);
   panel.classList.toggle('expanded', focus);
-  els.expand.hidden = !joined || flat;
+  panel.classList.toggle('in-glass', !joined);
+  screen?.classList.toggle('al-paired', !joined && plan.paired);
+  if (!joined && plan.paired) screen?.style.setProperty('--al-center',panel.getBoundingClientRect().left - screen.getBoundingClientRect().left + W/2+'px');
+  panel.classList.toggle('compact', !joined && glassH < 270);
+  panel.classList.toggle('tiny', !joined && tiny);
+  panel.classList.toggle('short', !joined && !tiny && glassH < 180);
+  els.expand.hidden = flat || forced;
   els.expand.setAttribute('aria-pressed', String(focus));
   els.expand.setAttribute('aria-label', focus ? 'Return to cabinet' : 'Expand display');
-  els.clock.hidden = !joined || flat;
-  const w = side && joined ? Math.min(Math.round(.45 * W), W - 314) : W;
-  const h = !side && joined ? Math.min(Math.round(.46 * H), Math.max(140, H - 272)) : H;
-  if (flat || focus) rect(els.crt, 0, 0, W, H);
-  else if (joined) {
-   if (side) rect(els.crt, w + 6, 0, W - w - 6, H);
-   else rect(els.crt, 0, h + 6, W, H - h - 6);
-  }
-  if (!flat && !focus) {
-   rect(stage, 0, 0, w, h);
-   const plan = framePlan(w, h, bounds);
-   if (!plan) return;
-   const size = w + 'x' + h;
-   if (size !== lastSize) { renderer.setSize(w, h, false); lastSize = size; }
-   camera.aspect = w / h; camera.near = plan.near; camera.far = plan.far;
+  els.clock.hidden = joined || mode !== 'list';
+  if (joined) {
+   panel.classList.remove('micro');
+   const bar = screen?.classList.contains('al-two-rows') ? 106 : 54;
+   rect(els.crt, 0, bar, W, Math.max(1,H-bar));
+  } else {
+   rect(stage, 0, 0, W, H);
+   const size = W + 'x' + H;
+   if (size !== lastSize) { renderer.setSize(W, H, false); lastSize = size; }
+   camera.aspect = W / H; camera.near = plan.near; camera.far = plan.far;
    camera.position.set(plan.x, plan.y, plan.z);
    camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-   const project = (x, y, z) => {
-    const p = new THREE.Vector3(x, y, z).project(camera);
-    return [(p.x + 1) * w / 2, (1 - p.y) * h / 2];
-   };
-   const a = project(GLASS.x0, GLASS.y1, GLASS.z), b = project(GLASS.x1, GLASS.y0, GLASS.z);
-   rect(joined ? els.clock : els.crt, a[0], a[1], b[0] - a[0], b[1] - a[1]);
-   if (joined) els.clock.style.fontSize = Math.max(16, Math.min(30, (b[0] - a[0]) / 2.65)) + 'px';
-   else for (const [k, r] of Object.entries(KEYS)) {
-    const [cx, cy] = project(r.x, r.y, r.z);
-    const kw = Math.max(MIN_HIT, r.w * plan.keyScale), kh = Math.max(MIN_HIT, r.h * plan.keyScale);
-    rect(els[k], cx - kw / 2, cy - kh / 2, kw, kh);
+   const p = new THREE.Vector3(GLASS.x0, GLASS.y1, GLASS.z).project(camera);
+   const left = (p.x+1)*W/2, top = (1-p.y)*H/2;
+   const keys = keyRects(W,H,plan);
+   // On very short landscapes, leave the last few pixels of bezel clear for key taps.
+   const usable = Math.min(glassH,keys.up.y-top-1,keys.prev.y-top-1);
+   panel.classList.toggle('micro',usable < 90);
+   rect(els.crt,left,top,glassW,usable);
+   for (const [k,r] of Object.entries(keys)) {
+    const button = els[k];
+    rect(button,r.x,r.y,r.w,r.h);
+    button.style.setProperty('--cap-x',r.inkX+'px');
+    button.style.setProperty('--cap-y',r.inkY+'px');
+    button.style.setProperty('--cap-height',Math.max(16,Math.min(r.h,plan.keyScale*.044))+'px');
    }
    keyLive.prev.value = +prevOk; keyLive.next.value = +nextOk;
    renderer.render(scene, camera);
@@ -178,7 +240,7 @@ export async function mountComputer(stage, els, onLayout, signal) {
  document.addEventListener('visibilitychange', onVis);
  viewport?.addEventListener('resize', schedule);
  viewport?.addEventListener('scroll', schedule);
- els.expand.onclick = () => { expanded = !expanded; schedule(); };
+ els.expand.onclick = () => { expanded = !panel.classList.contains('expanded'); schedule(); };
  function release() {
   releaseObject(scene); renderer?.dispose(); renderer?.forceContextLoss();
   scene = renderer = bounds = null;
@@ -187,6 +249,8 @@ export async function mountComputer(stage, els, onLayout, signal) {
   if (disposed) return;
   disposed = true;
   resize.disconnect(); cancelAnimationFrame(raf);
+  screen?.classList.remove('al-paired');
+  screen?.style.removeProperty('--al-center');
   canvas.removeEventListener('webglcontextlost', onLost);
   canvas.removeEventListener('webglcontextrestored', onRestore);
   document.removeEventListener('visibilitychange', onVis);
@@ -212,7 +276,7 @@ export async function mountComputer(stage, els, onLayout, signal) {
   prepareCabinet(parsed);
   const model = new THREE.Group();
   model.position.copy(MODEL_CENTER); parsed.position.sub(MODEL_CENTER); model.add(parsed); scene.add(model);
-  bounds = new THREE.Box3().setFromObject(model, true);
+  bounds = profile(model);
   makeCords(scene);
   renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true, powerPreference: 'low-power'});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); renderer.setClearColor(0, 0);
@@ -223,7 +287,15 @@ export async function mountComputer(stage, els, onLayout, signal) {
  } catch (error) {
   if (!disposed) { console.warn('3D computer unavailable', error); release(); layout(); }
  }
- return {ok: !!renderer, dispose, setKeys(prev, next) {
+ return {ok: !!renderer, dispose,
+  setMode(value) {
+   if (mode === value) return;
+   mode = value; expanded = null; schedule();
+  },
+  focusInput() {
+   if (panel.classList.contains('compact')) { expanded = true; schedule(); }
+  },
+  setKeys(prev, next) {
   if (prev === prevOk && next === nextOk) return;
   prevOk = prev; nextOk = next; schedule();
  }};

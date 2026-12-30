@@ -357,3 +357,44 @@ html.ms-doc,html.ms-doc body{margin:0;height:100%;background:#12081f}
 .al .ms-emb.ms-edit:has(.ms-stop:not([hidden])) .ms-panel{top:48px}
 .al .ms-emb .ms-top .chip.gm{width:44px;height:44px}
 .al .ms-emb .ms-rail{padding-inline:0}
+
+/* Real glass on phones. Keep the 44px controls at native size. Expand
+   reveals the full editor, all tabs and the unabridged subtitles. */
+.al.compact .ms-emb:not(.ms-edit){--sub-min:24px}
+.al.compact .ms-emb:not(.ms-edit,.ms-playing) .ms-sub{padding:2px 5px;max-height:25px;line-height:1.35}
+.al.compact .ms-emb .ms-panel{padding-inline:2px;gap:4px}
+.al.compact .ms-emb .card.add{min-height:44px;padding:2px}
+.al.compact .ms-emb .rem{padding:1px;gap:3px}
+.al.compact .ms-emb .rem-open{min-height:46px;column-gap:3px;padding:1px}
+.al.compact .ms-emb .rem-time{font-size:18px}
+.al.compact .ms-emb .rem-date,.al.compact .ms-emb .rem-st{display:none}
+.al.compact .ms-emb .rem-title{max-width:105px}
+.al.compact .ms-emb .ms-panel.more{-webkit-mask-image:none;mask-image:none}
+.al.compact .ms-emb .ms-rail{height:46px}
+.al.compact .ms-emb .ms-rail .rl .g{width:23px;height:23px}
+.al.tiny .ms-emb:not(.ms-playing) :is(.ms-sub,.ms-rail,.ms-hero-sp,.ms-face){display:none}
+.al.tiny .ms-emb:not(.ms-edit) .ms-panel{left:2px;right:2px;top:46px;bottom:0;padding:0}
+.al.tiny .ms-emb .ms-top{top:0;left:0;right:0;gap:0}
+.al.tiny .ms-emb .ms-top>.chip:not(.gm){width:0;overflow:hidden;padding:0;visibility:hidden}
+.al.tiny .ms-emb .rem-title{display:none}
+.al.tiny .ms-emb .rem-time{font-size:16px}
+.al.tiny .ms-emb .rem-open{grid-template-columns:auto;grid-template-areas:"time";padding:0}
+.al.tiny .ms-emb .rem{padding:0}
+.al.tiny .ms-emb .ms-panel .card.add{border-radius:10px}
+.al.tiny .al-clock{display:flex}
+.al.tiny .al-clock[hidden]{display:none}
+.al.short .ms-emb:not(.ms-edit,.ms-playing){--sub-min:20px}
+.al.short .ms-emb:not(.ms-edit,.ms-playing) .ms-sub{padding:0 5px;max-height:20px;font-size:13px}
+.al.short .ms-emb:not(.ms-edit) .ms-panel{top:46px;bottom:68px}
+.al.short .ms-hero-sp{display:none}
+/* When two 44px rows cannot fit, the clock gets one short line. The two
+   entry buttons share the remaining row without stealing any keypad area. */
+.al.micro .al-clock{left:0;top:0;width:100%;height:24px;justify-content:center}
+.al.micro .ms-emb .ms-top{top:24px;left:2px;right:auto;width:44px}
+.al.micro .ms-emb .ms-top>:not(.gm){display:none}
+.al.micro .ms-emb:not(.ms-edit) .ms-panel{top:24px;left:48px;right:2px;bottom:0}
+.al.micro .ms-emb .ms-panel .card.add{gap:0;padding:0}
+.al.micro .ms-emb .ms-panel .card.add svg{width:20px}
+.al.micro .ms-emb .rem{min-width:96px}
+.al.low .ms-emb:not(.ms-edit){--sub-min:26px}
+.al.low .ms-emb:not(.ms-edit) .ms-sub{min-height:26px;max-height:28px;padding-block:2px;overflow-y:auto}

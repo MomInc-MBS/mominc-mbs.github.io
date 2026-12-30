@@ -17,8 +17,8 @@ const KEY = 'mom-alarm-2048-web-v1', BEST = 'mom-alarm-2048-web-best-v1'; // BES
 const FREE = 'free';                                                      // the rounds key of free play (never an alarm attempt)
 const AKEY = 'adhd-alarm-board-v1';                                       // live alarm boards, one per occurrence attempt ({attempt: encoded board}; the old single {attempt, enc} is still read)
 // The shell is wordless: icons, digits and the user's own title text. Accessible names live in aria-label only (the installed name stays in metadata and notifications).
-const HTML = `<div class="al flat joined"><div class="al-stage" aria-hidden="true"><canvas></canvas><time class="al-clock"></time></div>
-<div class="al-crt"><div class="al-set"></div>
+const HTML = `<div class="al flat joined"><div class="al-stage" aria-hidden="true"><canvas></canvas></div>
+<div class="al-crt"><time class="al-clock" hidden></time><div class="al-set"></div>
 <section class="al-play" hidden><header><strong class="al-mode" aria-hidden="true"></strong><span class="al-score num"></span><button class="al-back alt" type="button" aria-label="${N.back2}">${icon('back')}</button></header>
 <div class="al-board" role="application" aria-label="2048 board. Swipe or use arrow keys."></div><div class="al-gbox" hidden></div><p class="al-msg vh" role="status"></p></section>
 <div class="al-bar" hidden><button class="al-stop alt" type="button" data-hold="stop" aria-label="Emergency stop (hold 3 s)">${icon('octagon')}</button></div>
@@ -144,7 +144,18 @@ export async function mountAlarm(host, options, signal) {
   const DOCK = 46;   // MOM's subtitle dock stays visible under the board
   let comp = null, ui = null, gc = null, repT = 0, repI = 0, crtBox = {w: 300, h: 260}, size = () => {};
   const stopRepeat = () => { clearTimeout(repT); clearInterval(repI); repT = repI = 0; };
+  const releaseKeys = () => {
+    stopRepeat(); root.querySelectorAll('.al-k.pressed').forEach(b => b.classList.remove('pressed'));
+  };
+  const syncMode = () => {
+    const m = R.ranked(S)[0] ? 'alarm' : !$('play').hidden ? 'game' : setHost.querySelector('.ms-edit') ? 'edit' : 'list';
+    comp?.setMode?.(m);
+  };
+  setHost.addEventListener('focusin', e => {
+    if (e.target.matches('input:not([type=range]), textarea, select')) comp?.focusInput?.();
+  });
   const syncKeys = () => {
+    syncMode();
     const active = $('play').hidden;
     const prev = active && !!ui?.canTab(-1), next = active && !!ui?.canTab(1);
     for (const key of root.querySelectorAll('.al-k')) {
@@ -168,6 +179,7 @@ export async function mountAlarm(host, options, signal) {
     const clock = $('clock'), time = new Date().toTimeString().slice(0, 5);
     if (clock.textContent !== time) clock.textContent = time;
     clock.classList.toggle('ringing', !!R.ranked(S)[0]);
+    syncMode();
   };
   const offSnap = A.on('snapshot', () => faceNow());
 
@@ -201,7 +213,7 @@ export async function mountAlarm(host, options, signal) {
     if (stopId || mode === 'alarm') bar();
   }
   const timer = setInterval(tick, 1000);
-  const onVis = () => { if (document.hidden) holdEnd(); else tick(); };
+  const onVis = () => { if (document.hidden) { holdEnd(); releaseKeys(); } else tick(); };
   document.addEventListener('visibilitychange', onVis);
 
   // ---- opening from a reminder notice: always the CURRENT truth about that occurrence ---------------------------------------------
@@ -224,6 +236,16 @@ export async function mountAlarm(host, options, signal) {
 
   // ---- console keys: up/down scroll the active scroller (tap 64 px, hold repeats after 350 ms); the right keys step tabs. Never while the board is showing. ----
   const keyEl = k => root.querySelector(`[data-key="${k}"]`);
+  // Highlight the painted cap at its projected point. The full 44px hit area
+  // extends beyond the visible cap and need not obscure its neighbor.
+  for (const b of root.querySelectorAll('.al-k')) {
+    const press = () => b.classList.add('pressed');
+    const release = () => b.classList.remove('pressed');
+    b.addEventListener('pointerdown', press);
+    b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') press(); });
+    for (const event of ['pointerup','lostpointercapture','pointerleave','pointercancel','keyup','blur'])
+      b.addEventListener(event,release);
+  }
   for (const [k, dir] of [['up', -1], ['down', 1]]) {
     const b = keyEl(k);
     b.addEventListener('pointerdown', e => {
@@ -240,7 +262,7 @@ export async function mountAlarm(host, options, signal) {
     b.addEventListener('pointerdown', e => e.preventDefault());
     b.addEventListener('click', () => { if ($('play').hidden) ui.tab(d); });
   }
-  addEventListener('blur', stopRepeat);
+  addEventListener('blur', releaseKeys);
   addEventListener('blur', holdEnd);
 
   size = ({crt: c}) => { if (c) crtBox = c; const px = Math.max(0, Math.min(crtBox.w - 16, crtBox.h - 44 - 12 - DOCK)) + 'px'; if (root.style.getPropertyValue('--bs') !== px) root.style.setProperty('--bs', px); };
@@ -252,7 +274,7 @@ export async function mountAlarm(host, options, signal) {
     if (disposed) return;
     signal?.removeEventListener('abort', dispose);
     if (window.MOM_APP_BUSY === isBusy) delete window.MOM_APP_BUSY;
-    disposed = true; clearInterval(timer); removeEventListener('keydown', onKey); removeEventListener('pointerdown', unlock); removeEventListener('blur', stopRepeat); removeEventListener('blur', holdEnd); stopRepeat(); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp); clearTimeout(holdT); offPlay(); offSnap();
+    disposed = true; clearInterval(timer); removeEventListener('keydown', onKey); removeEventListener('pointerdown', unlock); removeEventListener('blur', releaseKeys); removeEventListener('blur', holdEnd); stopRepeat(); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp); clearTimeout(holdT); offPlay(); offSnap();
     document.removeEventListener('visibilitychange', onVis); navigator.serviceWorker?.removeEventListener('message', onSW);
     gc?.destroy(); ui?.destroy(); links.forEach(l => l.remove()); A.dispose(); comp?.dispose(); host.replaceChildren();
   }
