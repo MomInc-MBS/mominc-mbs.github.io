@@ -9,8 +9,8 @@
     },
     {
       "url": "/apps/alarm/app.mjs",
-      "revision": "1a996de0f0c11ac1421339befac275b85ce64b38",
-      "bytes": 18541
+      "revision": "dfab26c843ae6c48ee8e2cfd6d48d15acd6238ea",
+      "bytes": 18753
     },
     {
       "url": "/apps/alarm/board.js",
@@ -29,8 +29,8 @@
     },
     {
       "url": "/apps/alarm/computer.js",
-      "revision": "52bcf7b10f960e120f40808cf2af49d38c8699e9",
-      "bytes": 13894
+      "revision": "451d443b8e6dcb0b8f938d2c3fd1b0ae51a7426b",
+      "bytes": 13922
     },
     {
       "url": "/apps/alarm/games/choice.js",
@@ -189,8 +189,8 @@
     },
     {
       "url": "/apps/corgi/app.mjs",
-      "revision": "7184f73661ba4c86263116cad8119fdfa0cc5d43",
-      "bytes": 14331
+      "revision": "bd87a817c9e95cb775dc276a7dbe013ac3b82851",
+      "bytes": 14520
     },
     {
       "url": "/apps/fuel/icon-192.png",
@@ -229,8 +229,8 @@
     },
     {
       "url": "/apps/jump/run.mjs",
-      "revision": "cf35f36dd6549cf13a945f2d0fc19fcefffd8434",
-      "bytes": 10654
+      "revision": "77a9834478fa59cfc309784fd8a3df8bac468ab1",
+      "bytes": 10684
     },
     {
       "url": "/apps/jump/selector.mjs",
@@ -843,5 +843,5 @@
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap",
     "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
   ],
-  "version": "859f9f9a22ca249eedfd"
+  "version": "18b08601373ddcf7f17b"
 }

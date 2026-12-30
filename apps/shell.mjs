@@ -9,7 +9,9 @@ function boot(cfg) {
     if (!isStandalone()) { setupInstall({button: $('gate-install'), status: $('gate-status'), list: $('gate-steps'), iosHelp: $('gate-ios'), name: cfg.name}); return; }
     $('gate')?.remove(); document.body.prepend(ui.content);
   }
-  const menu = $('menu'), settings = $('settings'), stage = $('stage'), host = $('host'), offline = $('offline');
+  const menu = $('menu'), settings = $('settings'), stage = $('stage'), offline = $('offline');
+  let host = $('host'), pending = null, mounts = Promise.resolve();
+  const blankHost = host.cloneNode(false);
   let game = null, loaded = null, sheet = null, refreshModels = null;
   const editor = cfg.mode === 'editor';  // Hand Customizer: the page's own editor, not a mounted game
   const show = view => { for (const el of [menu, settings, stage]) el.hidden = el !== view; };
@@ -18,6 +20,7 @@ function boot(cfg) {
   addEventListener('mbs-game-ready', () => { offline.textContent = 'Ready offline ✓'; offline.dataset.state = 'ready'; });
   $('start').onclick = async () => {
     if (cfg.keepGame && game) { show(stage); game.resume?.(); return; }   // opt-in (corgi): "← Menu" paused this run; resume it, never re-mount
+    if (pending || game) return;
     show(stage);
     if (editor) {
       // The editor styles are only active while it is on screen, so they never restyle this menu.
@@ -34,13 +37,34 @@ function boot(cfg) {
         host.replaceChildren(frame); game = {dispose() { frame.src = 'about:blank'; }};
         return;
       }
-      game = await (await import(cfg.src))[cfg.mount](host, cfg.options);
-      host.querySelector('canvas')?.focus();
-    } catch { host.textContent = 'The game could not open. Go back and try again.'; }
+      // A cancelled singleton must finish releasing its handlers before a new one starts.
+      // Give this generation its own #host, with identical layout and selectors.
+      const owner = pending = new AbortController(), target = blankHost.cloneNode(false);
+      host.replaceWith(target); host = target;
+      const owns = () => pending === owner && !owner.signal.aborted;
+      mounts = mounts.then(async () => {
+        if (!owns()) return;
+        try {
+          const mod = await import(cfg.src);
+          if (!owns()) return;
+          const instance = await mod[cfg.mount](target, cfg.options, owner.signal);
+          if (!owns()) { instance?.dispose?.(); return; }
+          game = instance;
+          target.querySelector('canvas')?.focus();
+        } catch {
+          if (owns()) {
+            owner.abort();
+            target.textContent = 'The game could not open. Go back and try again.';
+          }
+        } finally { if (pending === owner) pending = null; }
+      });
+      await mounts;
+    } catch { if (!stage.hidden) host.textContent = 'The game could not open. Go back and try again.'; }
   };
   $('back').onclick = () => {
     if (editor) { if (sheet) sheet.disabled = true; show(menu); return; }  // keep the editor and its hand alive
     if (cfg.keepGame && game) { game.pause?.(); refresh(); show(menu); return; }   // opt-in (corgi): the menu is a pause surface over the live run
+    pending?.abort(); pending = null;
     game?.dispose?.(); game = null; host.replaceChildren(); refresh(); show(menu); };
   $('open-settings').onclick = () => { show(settings); refreshModels?.(); };
   $('close-settings').onclick = () => { refresh(); show(menu); };

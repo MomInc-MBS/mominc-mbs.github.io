@@ -79,8 +79,8 @@
     },
     {
       "url": "/apps/jump/run.mjs",
-      "revision": "cf35f36dd6549cf13a945f2d0fc19fcefffd8434",
-      "bytes": 10654
+      "revision": "77a9834478fa59cfc309784fd8a3df8bac468ab1",
+      "bytes": 10684
     },
     {
       "url": "/apps/jump/selector.mjs",
@@ -104,8 +104,8 @@
     },
     {
       "url": "/apps/shell.mjs",
-      "revision": "01a55b2a99b321c8ae9770e16135a773161c4664",
-      "bytes": 6398
+      "revision": "214bca2d6be5c9937fffc1ada64d6dbac1a11409",
+      "bytes": 7477
     },
     {
       "url": "/apps/update.mjs",
@@ -174,5 +174,5 @@
     }
   ],
   "fontStyles": [],
-  "version": "d757dbfde3cc146db870"
+  "version": "28ef8679896455924f6c"
 }

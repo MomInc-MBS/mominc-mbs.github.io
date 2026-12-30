@@ -9,8 +9,8 @@
     },
     {
       "url": "/apps/corgi/app.mjs",
-      "revision": "7184f73661ba4c86263116cad8119fdfa0cc5d43",
-      "bytes": 14331
+      "revision": "bd87a817c9e95cb775dc276a7dbe013ac3b82851",
+      "bytes": 14520
     },
     {
       "url": "/apps/corgi/icon-192.png",
@@ -49,8 +49,8 @@
     },
     {
       "url": "/apps/shell.mjs",
-      "revision": "01a55b2a99b321c8ae9770e16135a773161c4664",
-      "bytes": 6398
+      "revision": "214bca2d6be5c9937fffc1ada64d6dbac1a11409",
+      "bytes": 7477
     },
     {
       "url": "/apps/update.mjs",
@@ -144,5 +144,5 @@
     }
   ],
   "fontStyles": [],
-  "version": "0f47bbb541e7c4dbcf9d"
+  "version": "7bb3523fae1e2f46950d"
 }

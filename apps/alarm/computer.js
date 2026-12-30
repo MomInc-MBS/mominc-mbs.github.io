@@ -200,6 +200,7 @@ export async function mountComputer(stage, els, onLayout, signal) {
  layout(); // Flat layout remains fully usable while the model loads.
  try {
   const res = await fetch(new URL('./model/console.glb', import.meta.url), {signal});
+  signal?.throwIfAborted();
   if (!res.ok) throw Error('Missing console');
   const bytes = await res.arrayBuffer();
   signal?.throwIfAborted();

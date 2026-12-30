@@ -29,7 +29,8 @@ export function mountJump(host, options = {}) {
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const subscribeMotion = cb => (unsubTilt = subscribeTilt(cb)); // leaning + arrow keys only, no touch steering
   const st = createSoundtrack();   // ONE player for the whole mount: it keeps playing from menu into the game and back
-  window.MOM_APP_BUSY = () => phase !== 'menu';   // shell update-reload waits only while a run is on screen
+  const busy = () => phase !== 'menu';
+  window.MOM_APP_BUSY = busy;   // shell update-reload waits only while a run is on screen
 
   let state = initialState({saved: readJson(store, LOOK_KEY), round: readJson(store, ROUND_KEY)?.batch, catalog: catalog(), defaults: DEFAULTS});
   function catalog() { return {shapes: SHAPE_IDS, palettes: PALETTE_IDS, tracks: tracks.map(t => t.id)}; }
@@ -206,7 +207,7 @@ export function mountJump(host, options = {}) {
       stop();
       preload?.promise.then(releasePaper); preload = null;
       st.dispose();
-      if (window.MOM_APP_BUSY) delete window.MOM_APP_BUSY;
+      if (window.MOM_APP_BUSY === busy) delete window.MOM_APP_BUSY;
       root.remove();
     },
   };

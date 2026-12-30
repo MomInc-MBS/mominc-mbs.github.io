@@ -27,7 +27,7 @@ const HTML = `<div class="al flat joined"><div class="al-stage" aria-hidden="tru
 <button class="al-k" data-key="prev" type="button" aria-label="${N.keyPrev}">${icon('chevL')}</button><button class="al-k" data-key="next" type="button" aria-label="${N.keyNext}">${icon('chevR')}</button>
 <button class="al-expand" type="button" hidden aria-label="Expand display">${icon('fullScreen')}${icon('back')}</button></div></div>`;
 
-export async function mountAlarm(host) {
+export async function mountAlarm(host, options, signal) {
   host.innerHTML = HTML;
   const root = host.firstElementChild, $ = c => root.querySelector('.al-' + c);
   let game = null, down = null, disposed = false, mode = 'free', boundOcc = null, stopId = null, holdT = 0;
@@ -208,6 +208,7 @@ export async function mountAlarm(host) {
   async function openOccurrence(id) {
     if (!id) return;
     const rm = await P.remote(id);
+    if (disposed) return;
     if (rm) commit(R.applyRemote(S, rm, now()));
     const o = R.lookup(S, id);
     if (o && o.status === 'ACTIVE') commit(R.acknowledge(S, id, now()));   // a tap only opens: it never stops or pauses anything
@@ -247,13 +248,17 @@ export async function mountAlarm(host) {
   // The CRT is the whole app, so being on it is not busy. Update reloads wait only for a ringing alarm, a game on screen or an open editor.
   const isBusy = () => !$('play').hidden || !!setHost.querySelector('.ms-edit') || Object.values(S.runs).some(r => r.occ?.status === 'ACTIVE');
   window.MOM_APP_BUSY = isBusy;
-  comp = await mountComputer($('stage'), {crt, clock: $('clock'), expand: $('expand'), up: keyEl('up'), down: keyEl('down'), prev: keyEl('prev'), next: keyEl('next')}, size);
-  if (disposed) comp.dispose();
-  syncKeys();
-  return {dispose() {
+  function dispose() {
+    if (disposed) return;
+    signal?.removeEventListener('abort', dispose);
     if (window.MOM_APP_BUSY === isBusy) delete window.MOM_APP_BUSY;
     disposed = true; clearInterval(timer); removeEventListener('keydown', onKey); removeEventListener('pointerdown', unlock); removeEventListener('blur', stopRepeat); removeEventListener('blur', holdEnd); stopRepeat(); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp); clearTimeout(holdT); offPlay(); offSnap();
     document.removeEventListener('visibilitychange', onVis); navigator.serviceWorker?.removeEventListener('message', onSW);
     gc?.destroy(); ui?.destroy(); links.forEach(l => l.remove()); A.dispose(); comp?.dispose(); host.replaceChildren();
-  }};
+  }
+  signal?.addEventListener('abort', dispose, {once: true});
+  comp = await mountComputer($('stage'), {crt, clock: $('clock'), expand: $('expand'), up: keyEl('up'), down: keyEl('down'), prev: keyEl('prev'), next: keyEl('next')}, size, signal);
+  if (disposed) comp.dispose();
+  else syncKeys();
+  return {dispose};
 }

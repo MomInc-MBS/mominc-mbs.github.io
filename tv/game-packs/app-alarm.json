@@ -9,8 +9,8 @@
     },
     {
       "url": "/apps/alarm/app.mjs",
-      "revision": "1a996de0f0c11ac1421339befac275b85ce64b38",
-      "bytes": 18541
+      "revision": "dfab26c843ae6c48ee8e2cfd6d48d15acd6238ea",
+      "bytes": 18753
     },
     {
       "url": "/apps/alarm/board.js",
@@ -29,8 +29,8 @@
     },
     {
       "url": "/apps/alarm/computer.js",
-      "revision": "52bcf7b10f960e120f40808cf2af49d38c8699e9",
-      "bytes": 13894
+      "revision": "451d443b8e6dcb0b8f938d2c3fd1b0ae51a7426b",
+      "bytes": 13922
     },
     {
       "url": "/apps/alarm/games/blocks.js",
@@ -294,8 +294,8 @@
     },
     {
       "url": "/apps/shell.mjs",
-      "revision": "01a55b2a99b321c8ae9770e16135a773161c4664",
-      "bytes": 6398
+      "revision": "214bca2d6be5c9937fffc1ada64d6dbac1a11409",
+      "bytes": 7477
     },
     {
       "url": "/apps/update.mjs",
@@ -314,5 +314,5 @@
     }
   ],
   "fontStyles": [],
-  "version": "8448e5da8e79d8927b69"
+  "version": "f2209d244a515625a530"
 }

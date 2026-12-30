@@ -54,8 +54,8 @@
     },
     {
       "url": "/apps/shell.mjs",
-      "revision": "01a55b2a99b321c8ae9770e16135a773161c4664",
-      "bytes": 6398
+      "revision": "214bca2d6be5c9937fffc1ada64d6dbac1a11409",
+      "bytes": 7477
     },
     {
       "url": "/apps/update.mjs",
@@ -169,5 +169,5 @@
     }
   ],
   "fontStyles": [],
-  "version": "eadd04c9d4e4ec7d90d4"
+  "version": "2dc475b334815b98a9d0"
 }

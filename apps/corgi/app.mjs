@@ -29,8 +29,12 @@ function makeContext(root, endless) {
 let live = null;
 const savedLook = () => { const id = loadStore(localStorage).settings.appearance; return /^animal_\d{3}$/.test(id || '') ? id : DEFAULT_LOOK; };
 
-export async function mountCorgi(host) {
-  const html = await (await fetch('/tv/channels/corgi.html')).text();
+export async function mountCorgi(host, options, signal) {
+  const response = await fetch('/tv/channels/corgi.html', {signal});
+  signal?.throwIfAborted();
+  if (!response.ok) throw Error('Missing school');
+  const html = await response.text();
+  signal?.throwIfAborted();
   const doc = new DOMParser().parseFromString(html, 'text/html');
   // The story page's TV promo and editorial are not part of the app: drop them before they can fetch anything.
   doc.querySelectorAll('[data-network-launch],[data-corgi-editorial]').forEach(n => n.remove());
@@ -38,6 +42,7 @@ export async function mountCorgi(host) {
   const root = host.querySelector('#cc');
   applyLook(root, lookById(savedLook()));
   const mod = (await import('/tv/channels/corgi.js')).default;
+  signal?.throwIfAborted();
   const ctx = makeContext(root, {app: true});
   try { mod.mount(root, ctx); } catch (e) { ctx.dispose(); throw e; }
   let queued = null;
