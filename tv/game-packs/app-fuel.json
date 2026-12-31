@@ -19,8 +19,8 @@
     },
     {
       "url": "/apps/fuel/index.html",
-      "revision": "a20af4c1d2879ce2c37410a58b1b90035afc8337",
-      "bytes": 4206
+      "revision": "063fd945c930d6bdac3823dba26eeec3e8b0ac60",
+      "bytes": 4372
     },
     {
       "url": "/apps/fuel/manifest.webmanifest",
@@ -29,18 +29,23 @@
     },
     {
       "url": "/apps/fuel/settings.mjs",
-      "revision": "b98ec870366bbe4042d7f034c945128c87e468c2",
-      "bytes": 1571
+      "revision": "9cad6a6d9040b97990501176bbb64613bf777bee",
+      "bytes": 1735
     },
     {
       "url": "/apps/fuel/win95.css",
-      "revision": "95d2d682c8fddae9185b22aa51f828c598591dee",
-      "bytes": 2783
+      "revision": "1a7a56e9243698f8a5d24430f9b4962a9cd30d2d",
+      "bytes": 4108
     },
     {
       "url": "/apps/install.mjs",
       "revision": "6462b3ca09309ad980044fd6aa42b2a023dcedca",
       "bytes": 2023
+    },
+    {
+      "url": "/apps/jump/patterns.mjs",
+      "revision": "9ce8a4e3e44ab089344ba4159d911ff2e524b04c",
+      "bytes": 4396
     },
     {
       "url": "/apps/shell.css",
@@ -74,8 +79,8 @@
     },
     {
       "url": "/arcade/tub-flight/game.mjs",
-      "revision": "c4bda013b5699a809070350519cc39af2c88fccb",
-      "bytes": 12065
+      "revision": "00464c626a6c9d3449d31c2cb90c4fe26f8fdef6",
+      "bytes": 12580
     },
     {
       "url": "/arcade/tub-flight/settings.mjs",
@@ -84,13 +89,28 @@
     },
     {
       "url": "/arcade/tub-flight/style.css",
-      "revision": "c0024f49f9cca3ba5e1405d38b9571e579d40b73",
-      "bytes": 2363
+      "revision": "5cea8d1b134b7437e34bfb73be4d1de8e68e118a",
+      "bytes": 5461
+    },
+    {
+      "url": "/arcade/tub-flight/tub-editor.mjs",
+      "revision": "2d2f320eedc4d0e54cf516d66e2b254a989b6d78",
+      "bytes": 5676
+    },
+    {
+      "url": "/arcade/tub-flight/tub-look.mjs",
+      "revision": "55c90ab4bfeaffd2850f1173fd12d7f82c11276e",
+      "bytes": 6538
     },
     {
       "url": "/tv/assets/mom-inc-mark.png",
       "revision": "8d147b7f846cbff544be141ffd72642d0ef8fdb6",
       "bytes": 181293
+    },
+    {
+      "url": "/tv/channels/fuel-label.mjs",
+      "revision": "bc635df0c8c04657b0e3f65e950540196b1179a0",
+      "bytes": 7903
     },
     {
       "url": "/tv/game-loader.js",
@@ -99,5 +119,5 @@
     }
   ],
   "fontStyles": [],
-  "version": "8bbce0a9c7b46a26b30a"
+  "version": "8bd507bba1ed2a61e652"
 }

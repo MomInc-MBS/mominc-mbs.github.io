@@ -1,7 +1,9 @@
-// Nitro Fuel settings dialog + the one-time intensity notice. Reads/writes only the Fuel settings key.
+// Audio, effects and cosmetic designs are kept independent of the best score and story receipt.
+import {openTubEditor} from '/arcade/tub-flight/tub-editor.mjs';
 import {loadSettings, saveSettings, isReduced} from '/arcade/tub-flight/settings.mjs';
 const $ = id => document.getElementById(id);
 export function setupSettings() {
+  for(const button of document.querySelectorAll('[data-tub-editor]')) button.onclick=()=>openTubEditor();
   const S = loadSettings(), save = () => saveSettings(S);
   const sfx = $('set-sfx'), music = $('set-music'), sfxVol = $('set-sfx-vol'), musicVol = $('set-music-vol');
   sfx.checked = S.sfx; music.checked = S.music; sfxVol.value = Math.round(S.sfxVol * 100); musicVol.value = Math.round(S.musVol * 100);

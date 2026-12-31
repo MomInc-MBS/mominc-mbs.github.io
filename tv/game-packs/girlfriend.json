@@ -199,13 +199,13 @@
     },
     {
       "url": "/apps/fuel/settings.mjs",
-      "revision": "b98ec870366bbe4042d7f034c945128c87e468c2",
-      "bytes": 1571
+      "revision": "9cad6a6d9040b97990501176bbb64613bf777bee",
+      "bytes": 1735
     },
     {
       "url": "/apps/fuel/win95.css",
-      "revision": "95d2d682c8fddae9185b22aa51f828c598591dee",
-      "bytes": 2783
+      "revision": "1a7a56e9243698f8a5d24430f9b4962a9cd30d2d",
+      "bytes": 4108
     },
     {
       "url": "/apps/hand/hand.css",
@@ -314,8 +314,8 @@
     },
     {
       "url": "/arcade/tub-flight/game.mjs",
-      "revision": "c4bda013b5699a809070350519cc39af2c88fccb",
-      "bytes": 12065
+      "revision": "00464c626a6c9d3449d31c2cb90c4fe26f8fdef6",
+      "bytes": 12580
     },
     {
       "url": "/arcade/tub-flight/settings.mjs",
@@ -324,8 +324,18 @@
     },
     {
       "url": "/arcade/tub-flight/style.css",
-      "revision": "c0024f49f9cca3ba5e1405d38b9571e579d40b73",
-      "bytes": 2363
+      "revision": "5cea8d1b134b7437e34bfb73be4d1de8e68e118a",
+      "bytes": 5461
+    },
+    {
+      "url": "/arcade/tub-flight/tub-editor.mjs",
+      "revision": "2d2f320eedc4d0e54cf516d66e2b254a989b6d78",
+      "bytes": 5676
+    },
+    {
+      "url": "/arcade/tub-flight/tub-look.mjs",
+      "revision": "55c90ab4bfeaffd2850f1173fd12d7f82c11276e",
+      "bytes": 6538
     },
     {
       "url": "/games/girlfriend/index.html",
@@ -668,6 +678,11 @@
       "bytes": 261412
     },
     {
+      "url": "/tv/channels/fuel-label.mjs",
+      "revision": "bc635df0c8c04657b0e3f65e950540196b1179a0",
+      "bytes": 7903
+    },
+    {
       "url": "/tv/channels/girlfriend-roster.js",
       "revision": "f50ec7c314a55af6918913a319299ed26b04c34a",
       "bytes": 277447
@@ -842,5 +857,5 @@
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Pacifico&family=Special+Elite&display=swap",
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap"
   ],
-  "version": "7a1b7b4b6d3d0035324f"
+  "version": "7504983ccafd52e4c653"
 }

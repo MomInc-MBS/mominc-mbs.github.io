@@ -59,6 +59,29 @@ test('endless mount: best saved, no story receipt, no completion callback, retry
   host.querySelector('[data-retry]').onclick();
   assert.equal(game.phase, 'ready'); assert.equal(game.score, 0); assert.equal(Number(store.get(BEST_KEY)), reached);
   mounted.dispose();
+
+  // Repeat the real mount in finite mode. Scoring, the receipt and the
+  // completion callback are independent of a partially corrupted design.
+  let writes=0;
+  store.set('nitro-fuel-look-v1', '{');
+  const save=localStorage.setItem;
+  localStorage.setItem=(key,value)=>{if(key===FUEL_KEY)writes++;save(key,value)};
+  const receipts=[],stage=node(),finite=mountTubFlight(stage,{onComplete:r=>receipts.push(r)});
+  const story=finite.game;
+  story.random=seeded(7);tap();
+  for(let i=0;i<6000 && frame;i++){
+    const next=story.pipes.find(p=>p.x+44>69);
+    if(story.y>(next?next.gap:210)+10&&story.velocity>0)tap();
+    const f=frame;frame=null;now+=16.7;f(now);
+    if(story.score<8)assert.equal(writes,0);
+  }
+  assert.equal(story.score,8);assert.equal(story.phase,'complete');
+  const receipt=JSON.parse(store.get(FUEL_KEY));
+  assert.deepEqual(receipts,[receipt]);assert.equal(receipt.version,1);
+  assert.equal(receipt.pipes,8);assert.ok(receipt.completedAt>0);
+  tap();tap();assert.equal(frame,null);assert.equal(writes,1);assert.equal(receipts.length,1);
+  assert.equal(Number(store.get(BEST_KEY)),reached);
+  finite.dispose();
 });
 
 test('gen_apps is idempotent', () => {

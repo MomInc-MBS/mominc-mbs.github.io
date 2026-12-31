@@ -121,6 +121,7 @@ UI_W95 = """<main id="menu" class="w95">
 <p>{description}</p>
 <p class="w95-best">Best pipes: <strong id="best">0</strong></p>
 <button id="start" type="button">Start Game</button>
+<button type="button" data-tub-editor>Design tub</button>
 <button id="open-settings" type="button">Settings</button>
 <p class="w95-tag">SPONSORED SOFTWARE &middot; 1995</p>
 </div>
@@ -141,6 +142,9 @@ UI_W95 = """<main id="menu" class="w95">
 <label><input type="radio" name="set-fx" value="classic"> Classic</label>
 <label><input type="radio" name="set-fx" value="reduced"> Reduced Effects</label>
 <p class="w95-hint">Reduced Effects removes decorative motion and strong colour tints. The game plays exactly the same.</p>
+</fieldset>
+<fieldset><legend>Appearance</legend>
+<button type="button" data-tub-editor>Design tub</button>
 </fieldset>
 <fieldset><legend>Best score</legend>
 <button id="reset" type="button">Reset best</button>

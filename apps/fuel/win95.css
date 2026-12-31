@@ -29,3 +29,21 @@ main.w95{display:block;max-width:380px;width:100%;margin:0 auto;text-align:left}
 #stage .tub-flight{width:min(100%,calc((100dvh - 200px)*.762 + 24px));max-width:none;margin:0 auto}
 #stage .tub-screen canvas{max-height:none}
 #stage #back{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));width:auto;margin:0;min-height:44px;z-index:6}
+
+.w95 [data-tub-editor]::before{content:'';display:inline-block;width:14px;height:15px;vertical-align:-3px;margin-right:9px;border:2px solid #151123;background:linear-gradient(#acfa2a 20%,#f9f0fc 20% 35%,#672485 35% 85%,#f9f0fc 85%);box-shadow:2px 2px #888}
+
+/* Keep the actual flying tub and the size reference visible at the same
+   scale on a short landscape screen. The menu remains at the left. */
+@media (max-height:480px) and (orientation:landscape){
+ #stage{padding:max(5px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));grid-template-columns:minmax(0,1fr)}
+ #stage .tub-flight{width:min(calc(100% - 100px),max(230px,calc((100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .762 + 26px)));margin-inline:auto}
+ #stage .tub-title,#stage .tub-caption,#stage .tub-note{display:none}
+ #stage .tub-screen canvas{max-height:calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ #stage .tub-modal{padding:4px}
+ #stage .tub-win p{margin:5px}
+ #stage .tub-row{display:grid;grid-template-columns:1fr 1fr}
+ #stage .tub-row button{font-size:12px;padding:4px}
+}
+@media (max-height:480px) and (orientation:landscape) and (max-width:530px){
+ #stage .tub-flight{margin-left:auto;margin-right:0}
+}
