@@ -1,0 +1,106 @@
+{
+  "v": 1,
+  "storage": {
+    "mbs-app-jump-look-v1": {
+      "v": 1,
+      "shapeId": "myr5",
+      "paletteId": 4,
+      "eyes": 3,
+      "trackId": "main-theme-one"
+    },
+    "mbs-app-jump-custom-v1": {
+      "v": 1,
+      "body": {
+        "colorId": 4,
+        "textureId": 47
+      },
+      "trim": {
+        "colorId": 12,
+        "textureId": 42
+      },
+      "pupil": "slit",
+      "horns": "curved",
+      "ears": "pointed",
+      "expression": "grin",
+      "scale": 1,
+      "intensity": 0.72
+    },
+    "nitro-fuel-look-v1": {
+      "v": 1,
+      "body": {
+        "colorId": 7,
+        "textureId": 40
+      },
+      "lid": "#ffb74a",
+      "trim": "#211838",
+      "label": {
+        "version": 1,
+        "template": "midnight",
+        "primary": "#292345",
+        "secondary": "#7a2fc4",
+        "ink": "#fff9e6",
+        "pattern": "dots",
+        "font": "serif",
+        "icon": "moon",
+        "shape": "oval",
+        "title": "MOON FUEL",
+        "subtitle": "NIGHT SHIFT"
+      }
+    }
+  },
+  "textures": [
+    null,
+    40,
+    42,
+    44,
+    47,
+    "site:crater",
+    "site:checker",
+    "site:bolt"
+  ],
+  "colorIds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "invalidTextureIds": [
+    32,
+    41,
+    74,
+    0,
+    "40",
+    "site:missing",
+    {},
+    -1
+  ],
+  "invalidColorIds": [
+    -1,
+    24,
+    1.5,
+    "2",
+    null,
+    "#fff9e6",
+    {}
+  ]
+}

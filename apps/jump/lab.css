@@ -16,7 +16,7 @@
 .jl-bench-back{position:absolute;z-index:3;left:0;right:0;bottom:20%;height:18%;background:#775287;border-top:8px solid #bca36b;box-shadow:0 5px #4c3555}
 .jl-belt{position:absolute;z-index:4;left:0;right:0;bottom:13%;height:7%;background:repeating-linear-gradient(90deg,#c5ae7b 0 29px,#7f694b 30px 33px);border-top:3px solid #ead8a9;border-bottom:5px solid #533e39}
 .jl-bench-front{position:absolute;z-index:3;left:0;right:0;bottom:0;height:13%;background:#52375f;border-top:5px solid #37253e}
-.jl-bench-front:after{content:'MOM INC. / RESEARCH & PRODUCTION';position:absolute;left:14px;top:10px;font:10px monospace;letter-spacing:.16em;color:#d0b48a}
+.jl-bench-front:after{content:'MOM INC. / RESEARCH & PRODUCTION';position:absolute;left:0;right:0;bottom:10px;text-align:center;font:10px monospace;letter-spacing:.16em;color:#d0b48a}
 
 /* The pyramid: a physical object standing on the bench. */
 .jm-pyr{--u:1cqw;position:absolute;z-index:4;left:50%;bottom:24%;width:calc(88*var(--u));height:calc(72*var(--u));margin-left:calc(-44*var(--u))}
@@ -52,3 +52,58 @@
 @keyframes jm-pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.jm-call.pop{animation:none}.jm-tile{transition:none}}
 .jump-root canvas.jm-game{transition:opacity .5s linear}
+
+/* Two secondary paper labels below the original six-button pyramid. */
+.jm-tools,.jm-steer{display:flex;position:absolute;z-index:5;gap:10px;justify-content:center;left:8px;right:8px}
+.jm-tools{bottom:8%}
+.jm-status{position:absolute;left:4px;right:4px;bottom:0;z-index:5;text-align:center;font:700 13px/1.15 system-ui;color:#fff4dc;background:#261833}
+.jm-status:empty,.jm-lab.is-go .jm-tools,.jm-lab.is-go .jm-status{display:none}
+.jm-tools button,.jm-sheet-editor button,.jm-steer button{padding:7px 13px;min-height:46px;min-width:44px;
+  color:#261731;background:#ffe08b;border:2px solid #31203a;border-radius:8px;box-shadow:0 3px #3d2344;
+  cursor:pointer;font:800 15px/1.15 system-ui;letter-spacing:0;text-transform:none;touch-action:manipulation}
+.jm-tools .jm-input,.jm-actions button:last-child{background:#75dfcb}
+.jm-tools button:active,.jm-sheet-editor button:active,.jm-steer [aria-pressed=true]{box-shadow:none;transform:translateY(2px);background:#bff178}
+.jm-steer{bottom:max(12px,env(safe-area-inset-bottom));z-index:1;justify-content:space-between;pointer-events:none}
+.jm-steer[data-hand=left]{justify-content:flex-start}
+.jm-steer[data-hand=right]{justify-content:flex-end}
+.jm-steer button{touch-action:none;user-select:none;-webkit-user-select:none;pointer-events:auto;min-width:91px;min-height:54px}
+.jm-sheet-editor[open]{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(86px,22%) minmax(0,1fr) auto;
+  width:min(468px,calc(100vw - 16px));height:min(850px,calc(100dvh - 18px - env(safe-area-inset-bottom) - env(safe-area-inset-top)));
+  max-height:none;max-width:none;box-sizing:border-box;margin:auto;overflow:hidden;text-align:left;background:#ffe9c4;
+  border:3px solid #31203a;border-radius:18px;color:#2d2139;padding:10px;box-shadow:0 6px 0 #1a1025;
+  font:650 15px/1.33 system-ui;text-transform:none;letter-spacing:0}
+.jm-sheet-editor[open][data-mode=steer]{grid-template-rows:auto minmax(0,1fr) auto;height:min(730px,calc(100dvh - 18px - env(safe-area-inset-bottom) - env(safe-area-inset-top)))}
+.jm-sheet-editor::backdrop{background:#1b102bd9}
+.jm-sheet-editor h2{font:900 22px/1.25 system-ui;margin:0 0 5px;letter-spacing:-.4px;text-transform:none}
+.jm-proof{display:grid;place-content:stretch;overflow:hidden;border:2px dashed #967f7a;border-radius:11px;background-color:#fffbdf;
+  background-image:radial-gradient(#bdaf9659 1px,transparent 1px);background-size:10px 10px;padding:2px}
+.jm-proof svg{width:100%;height:100%;min-height:0}
+.jm-fields{overflow:auto;overscroll-behavior:contain;min-height:0;min-width:0;padding:0 3px 12px;touch-action:pan-y}
+.jm-fields p{font-size:14px;margin:8px 0 4px;text-align:left;color:#4f364b;line-height:1.25}
+.jm-field{display:grid;align-items:center;gap:6px;grid-template-columns:minmax(70px,29%) minmax(0,1fr) 58px;min-height:58px;border-bottom:1px solid #29164730}
+.jm-field label{word-wrap:break-word;font-size:14px}
+.jm-field output{display:block;font:800 14px/1.2 system-ui;color:#694374}
+.jm-sheet-editor[data-mode=steer] .jm-field{grid-template-columns:34% minmax(0,1fr)}
+.jm-sheet-editor :is(input,select){min-width:0;min-height:44px;width:100%;margin:0;color:#231629;
+  border-radius:9px;font:600 16px system-ui;accent-color:#553975}
+.jm-sheet-editor select{padding-inline:5px;background:#fffbe9;border:1px solid #8f7478}
+.jm-sheet-editor .jm-field button{padding-inline:2px;min-height:44px;font-size:13px;box-shadow:none;background:transparent;border-color:#9c8787}
+.jm-sheet-editor .jm-field button[aria-pressed=true]{background:#4a2d6d;color:white;border-color:#392254}
+.jm-actions{display:flex;gap:6px;padding-block:9px 4px;border-top:2px solid #97756a}
+.jm-actions button{flex:1;padding-inline:3px;font-size:14px}
+.jm-sheet-editor :focus-visible,.jm-tools :focus-visible,.jm-steer :focus-visible{outline:3px solid #2372b2;outline-offset:1px}
+@media(max-height:585px){
+ .jl-bench-front:after{display:none}
+ .jm-tools{bottom:12px}
+ .jm-pyr{--u:min(1cqw,0.96dvh)}
+}
+@media(max-height:455px) and (orientation:landscape){
+ .jm-lab{overflow:auto}
+ .jm-pyr{--u:max(2.55px,min(.7cqw,.76dvh));bottom:auto;top:5px;left:35%}
+ .jm-tools{left:auto;right:6px;bottom:20%;flex-direction:column}
+ .jm-sheet-editor[open]{width:min(790px,calc(100vw - 16px));grid-template: auto minmax(0,1fr) auto / 25% minmax(0,1fr);gap:6px}
+ .jm-sheet-editor h2,.jm-sheet-editor .jm-actions{grid-column:1/-1}
+ .jm-sheet-editor[open][data-mode=steer]{grid-template-columns:minmax(0,1fr)}
+ .jm-sheet-editor h2{margin:0;font-size:18px}
+ .jm-actions{padding-top:5px}
+}

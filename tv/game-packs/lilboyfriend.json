@@ -214,13 +214,13 @@
     },
     {
       "url": "/apps/jump/lab.css",
-      "revision": "fb1eb540cd2fe4203d496358bcfd0896b1d5295e",
-      "bytes": 6113
+      "revision": "3ba8e9e93606c9b25eca326114c31f87a1354262",
+      "bytes": 10676
     },
     {
       "url": "/apps/jump/menu.mjs",
-      "revision": "d9301ce1a2b798d8b55943350e0524dbef7f15d6",
-      "bytes": 7978
+      "revision": "da9e1974ba9607c2a2c84db28979f6e2a4c9f983",
+      "bytes": 15172
     },
     {
       "url": "/apps/jump/music/manifest.json",
@@ -228,14 +228,19 @@
       "bytes": 1917
     },
     {
+      "url": "/apps/jump/patterns.mjs",
+      "revision": "9ce8a4e3e44ab089344ba4159d911ff2e524b04c",
+      "bytes": 4396
+    },
+    {
       "url": "/apps/jump/run.mjs",
-      "revision": "77a9834478fa59cfc309784fd8a3df8bac468ab1",
-      "bytes": 10684
+      "revision": "f217d973af9b7e9faad3b8160892644752484ab9",
+      "bytes": 11443
     },
     {
       "url": "/apps/jump/selector.mjs",
-      "revision": "a85d64634616ed1255776782672dfaf598920335",
-      "bytes": 3271
+      "revision": "e260b89d769b20d5bc0fe81b845534cda15c15c5",
+      "bytes": 5705
     },
     {
       "url": "/apps/jump/soundtrack.mjs",
@@ -246,6 +251,11 @@
       "url": "/apps/jump/style.css",
       "revision": "43ae67d125ab85a6925c2bfed2b92dfa372e60d6",
       "bytes": 478
+    },
+    {
+      "url": "/apps/jump/troll-art.mjs",
+      "revision": "47b0d1bdb38ad2c2bdbe351a59e03574d2ebc1f6",
+      "bytes": 3990
     },
     {
       "url": "/games/lilboyfriend/index.html",
@@ -843,5 +853,5 @@
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap",
     "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
   ],
-  "version": "d123b65fb41abe318e37"
+  "version": "13787f01073d9eab19b6"
 }

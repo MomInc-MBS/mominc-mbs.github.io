@@ -214,13 +214,13 @@
     },
     {
       "url": "/apps/jump/lab.css",
-      "revision": "fb1eb540cd2fe4203d496358bcfd0896b1d5295e",
-      "bytes": 6113
+      "revision": "3ba8e9e93606c9b25eca326114c31f87a1354262",
+      "bytes": 10676
     },
     {
       "url": "/apps/jump/menu.mjs",
-      "revision": "d9301ce1a2b798d8b55943350e0524dbef7f15d6",
-      "bytes": 7978
+      "revision": "da9e1974ba9607c2a2c84db28979f6e2a4c9f983",
+      "bytes": 15172
     },
     {
       "url": "/apps/jump/music/manifest.json",
@@ -228,14 +228,19 @@
       "bytes": 1917
     },
     {
+      "url": "/apps/jump/patterns.mjs",
+      "revision": "9ce8a4e3e44ab089344ba4159d911ff2e524b04c",
+      "bytes": 4396
+    },
+    {
       "url": "/apps/jump/run.mjs",
-      "revision": "77a9834478fa59cfc309784fd8a3df8bac468ab1",
-      "bytes": 10684
+      "revision": "f217d973af9b7e9faad3b8160892644752484ab9",
+      "bytes": 11443
     },
     {
       "url": "/apps/jump/selector.mjs",
-      "revision": "a85d64634616ed1255776782672dfaf598920335",
-      "bytes": 3271
+      "revision": "e260b89d769b20d5bc0fe81b845534cda15c15c5",
+      "bytes": 5705
     },
     {
       "url": "/apps/jump/soundtrack.mjs",
@@ -248,14 +253,19 @@
       "bytes": 478
     },
     {
+      "url": "/apps/jump/troll-art.mjs",
+      "revision": "47b0d1bdb38ad2c2bdbe351a59e03574d2ebc1f6",
+      "bytes": 3990
+    },
+    {
       "url": "/arcade/pyramid-jump/data.mjs",
       "revision": "3beae11feda27cbfda874f34581133826b667d65",
       "bytes": 82115
     },
     {
       "url": "/arcade/pyramid-jump/game.mjs",
-      "revision": "25bc7e4b1c3fbcacef23572e6180372962b7a460",
-      "bytes": 31646
+      "revision": "2e9d113cc1ebcacf83c80db76870c5d045cca9d5",
+      "bytes": 32073
     },
     {
       "url": "/arcade/pyramid-jump/logic.mjs",
@@ -264,8 +274,8 @@
     },
     {
       "url": "/arcade/pyramid-jump/paper.mjs",
-      "revision": "01b1ead604c542a51f6fd05f4edf77b3e5b584bc",
-      "bytes": 1034
+      "revision": "b2a01c0f84225054b8ccda26cc672c0c60b3da91",
+      "bytes": 1009
     },
     {
       "url": "/arcade/pyramid-jump/rounds.mjs",
@@ -284,8 +294,8 @@
     },
     {
       "url": "/arcade/pyramid-jump/tilt.mjs",
-      "revision": "5dee3ba005b67b4670aed40c7f7ce53aa6a8da9d",
-      "bytes": 2092
+      "revision": "ceebea03b0ccbdcf561049ccc87d6116c7092bae",
+      "bytes": 6755
     },
     {
       "url": "/arcade/tub-flight/audio.mjs",
@@ -832,5 +842,5 @@
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Pacifico&family=Special+Elite&display=swap",
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap"
   ],
-  "version": "5a8b20b42f335ec70c3c"
+  "version": "10aba530f530e00c00f1"
 }

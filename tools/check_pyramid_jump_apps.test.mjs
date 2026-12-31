@@ -69,6 +69,9 @@ test('vendored Pyramid Jump is pinned to its Coach origin and only carries the l
   }
   const game = read('arcade/pyramid-jump/game.mjs');
   assert.ok(game.includes('paperImg=null,onEnd=null') && game.includes('ctx.drawImage(paperImg,0,0,200,240)'));
-  assert.equal(sync.patches.length, 11); // P1-P10 + P11 hold (Coach Jump pyramid menu)
+  assert.equal(sync.patches.length, 12);
+  assert.match(sync.patches[11],/^P12 clear stale input/);
+  assert.ok(read('tools/sync_pyramid_jump.py').includes(sync.patches[11]));
+  assert.ok(!game.includes("canvas.addEventListener('pointerdown'"));
   assert.ok(!game.includes('../../performance-progress.mjs') && !game.includes('quest-progress-reporter'));
 });

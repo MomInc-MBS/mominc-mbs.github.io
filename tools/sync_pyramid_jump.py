@@ -25,6 +25,7 @@ BEST = "const s=Math.floor(maxY/10);if(s>best){best=s;try{localStorage.setItem(B
 P11_NOTE = 'P11 hold: option `hold` (Promise); until it settles the loop draws but never steps, keys and tilt are ignored, phase is paused'
 
 # game.mjs patches: (id, anchor, replacement). Keep each one small; they are the whole local adapter diff.
+P12_NOTE = "P12 clear stale input, prefer the visible controls, tolerate blocked storage and stop drawing static results"
 PATCHES = [
     ('P1 shell-phase import', "'../shell-phase.mjs'", "'./shell-phase.mjs'"),
     ('P2 performance import', "'../../performance-progress.mjs'", "'./site-shims.mjs'"),
@@ -50,6 +51,22 @@ PATCHES = [
     ('P11 hold: gate keys', "const key=down=>e=>{const k=e.key;", "const key=down=>e=>{if(holding)return;const k=e.key;"),
     ('P11 hold: gate phase', "shell.phase(!dead&&!won&&!document.hidden?'active':'paused')", "shell.phase(!dead&&!won&&!holding&&!document.hidden?'active':'paused')"),
     ('P11 hold: gate step', "if(!document.hidden){step(dt);draw();}", "if(!document.hidden){if(!holding)step(dt);draw();}"),
+    # One asserted entry per edit. P12 never changes physics, score or the pinned logic file.
+    (P12_NOTE, "export const bestScore=(store=localStorage)=>", "const storage=()=>{try{return globalThis.localStorage??null;}catch{return null;}};\nexport const bestScore=(store=storage())=>"),
+    (P12_NOTE, "const hi=highestLevel(),b=", "const hi=highestLevel(storage()),b="),
+    (P12_NOTE, "else if(auto)begin(Math.max(1,highestLevel()));else if(highestLevel()>1)showOver(`PYRAMID JUMP\\nREACHED LEVEL ${highestLevel()} OF", "else if(auto)begin(Math.max(1,highestLevel(storage())));else if(highestLevel(storage())>1)showOver(`PYRAMID JUMP\\nREACHED LEVEL ${highestLevel(storage())} OF"),
+    (P12_NOTE, "saveLevel(LEVEL_COUNT);", "saveLevel(LEVEL_COUNT,storage());"),
+    (P12_NOTE, "saveLevel(nl+1);", "saveLevel(nl+1,storage());"),
+    (P12_NOTE, "dir=0,tilt=0,tiltAt=-9", "dir=0,pad=null,tilt=0,tiltAt=-9"),
+    (P12_NOTE, "runOwner=performanceOwner();", "resetInput();wake();runOwner=performanceOwner();"),
+    (P12_NOTE, "viewH=canvas.height/scale;}", "viewH=canvas.height/scale;wake();}"),
+    (P12_NOTE, "tilt=steeringForMotion(sample);tiltAt=t;", "tilt=steeringForMotion(sample);tiltAt=t;if(sample?.buttons)pad=sample.active?tilt:null;"),
+    (P12_NOTE, " const pd=e=>{if(e.target!==canvas)return;const r=canvas.getBoundingClientRect();dir=e.clientX<r.left+r.width/2?-1:1;},pu=()=>{dir=0;};", " function resetInput(){dir=tilt=0;tiltAt=-9;pad=null;}\n function visible(){resetInput();last=0;if(!document.hidden)wake();}\n addEventListener('blur',resetInput);document.addEventListener('visibilitychange',visible);"),
+    (P12_NOTE, "steer=dir||(t-tiltAt<.5?tilt:0);", "steer=pad??(dir||(t-tiltAt<.5?tilt:0));"),
+    (P12_NOTE, "function tick(now){raf=requestAnimationFrame(tick);if(disposed)return;", "function wake(){if(!disposed&&!raf)raf=requestAnimationFrame(tick);}\n function tick(now){raf=0;if(disposed)return;"),
+    (P12_NOTE, "if(!document.hidden){if(!holding)step(dt);draw();}}\n raf=requestAnimationFrame(tick);", "if(!document.hidden){if(!holding)step(dt);if(disposed)return;draw();if(dead||won){last=0;shell.phase('paused');}else wake();}}\n wake();"),
+    (P12_NOTE, "teleport(h){if(dead&&!won)", "teleport(h){wake();if(dead&&!won)"),
+    (P12_NOTE, "removeEventListener('pointerup',pu);removeEventListener('pointercancel',pu);", "removeEventListener('blur',resetInput);document.removeEventListener('visibilitychange',visible);"),
 ]
 
 

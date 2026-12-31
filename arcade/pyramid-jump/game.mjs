@@ -6,7 +6,8 @@ import {performanceOwner} from './site-shims.mjs';
 import {createQuestProgressReporter} from './site-shims.mjs';
 const PW=40,PH=50;
 const hash=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);};
-export const bestScore=(store=localStorage)=>{try{const n=JSON.parse(store.getItem(BEST_KEY));return Number.isSafeInteger(n)&&n>0?n:0;}catch{return 0;}};
+const storage=()=>{try{return globalThis.localStorage??null;}catch{return null;}};
+export const bestScore=(store=storage())=>{try{const n=JSON.parse(store.getItem(BEST_KEY));return Number.isSafeInteger(n)&&n>0?n:0;}catch{return 0;}};
 const SHADOW='#49334b66',EDGE='#624848';
 const SLOGANS=[['CARED FOR.','CORRECTED.','PROVIDED FOR.'],['SMILE.','REP.','REPEAT.'],['READ THE','SOURCE.'],['ASK MOM.'],['KEEP THE','LABEL.'],['MOM IS','PROUD.'],['EAT. LIFT.','REPORT.'],['FITNESS IS','A FAMILY.']];
 const POSTER=['#e5d4a2','#e0c3ea','#f2c6a0','#bfdcc6','#f0e08a'],QUILT=['#c8587a','#e0a050','#5a9ac8','#7ab86a','#a070c0','#e8d070'],ORIGAMI=['#f4a0b4','#a0d4f4','#f4e090','#b0e0a8','#d0b0f0'];
@@ -21,33 +22,35 @@ export function startGame(root,{recipe=null,meals=null,subscribeMotion=null,onEx
  const exit=btn('EXIT',()=>onExit());exit.style.cssText+=';position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;min-height:44px;min-width:44px';exit.setAttribute('aria-label','Exit to the pyramid');
  over.append(msg,row);root.append(canvas,exit,over);
  const art=paperFor(recipe),shape=new Path2D(art.d),tags=mealMarkers(meals);
- let lvl,p,camY,maxY,best=bestScore(),t=0,dir=0,tilt=0,tiltAt=-9,raf=0,last=0,dead=true,disposed=false,scale=1,viewH=640,plus=0,cur=0,banner=null,won=false,runOwner=null,reportQuest=null;
+ let lvl,p,camY,maxY,best=bestScore(),t=0,dir=0,pad=null,tilt=0,tiltAt=-9,raf=0,last=0,dead=true,disposed=false,scale=1,viewH=640,plus=0,cur=0,banner=null,won=false,runOwner=null,reportQuest=null;
  const showOver=(text,...btns)=>{msg.textContent=text;row.replaceChildren(...btns);over.style.display='grid';};
  function begin(from){ // from = 1-based level to start on (1 = the office desk)
-  runOwner=performanceOwner();
+  resetInput();wake();runOwner=performanceOwner();
   reportQuest=createQuestProgressReporter(runOwner);
   lvl=new Level(mulberry(seed++),plus);p={x:W/2,y:0,vx:0,vy:JUMP,fly:0,flyV:0,gear:null,face:1};camY=-90;maxY=0;dead=false;won=false;over.style.display='none';
   if(from>1){const y0=(from-1)*LEVEL_H+20;lvl.ensure(y0+300);const it=lvl.items.find(i=>i.type==='static'&&!i.blink&&i.y>=y0);p.x=it.x+PLAT_W/2;p.y=it.y;camY=p.y-viewH*.45;maxY=p.y;}
   lvl.ensure(camY+viewH*2);for(const i of lvl.items)Object.assign(i,{broken:false,by:0});cur=Math.max(0,Math.min(LEVEL_COUNT-1,from-1));
  }
- const menu=()=>{const hi=highestLevel(),b=[btn(hi>1?'NEW CLIMB':'START',()=>begin(1))];if(hi>1)b.unshift(btn(`CONTINUE FROM LEVEL ${hi}`,()=>begin(hi)));b.push(btn('EXIT',()=>onExit()));return b;};
- function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,r.width*d);canvas.height=Math.max(1,r.height*d);scale=canvas.width/W;viewH=canvas.height/scale;}
+ const menu=()=>{const hi=highestLevel(storage()),b=[btn(hi>1?'NEW CLIMB':'START',()=>begin(1))];if(hi>1)b.unshift(btn(`CONTINUE FROM LEVEL ${hi}`,()=>begin(hi)));b.push(btn('EXIT',()=>onExit()));return b;};
+ function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,r.width*d);canvas.height=Math.max(1,r.height*d);scale=canvas.width/W;viewH=canvas.height/scale;wake();}
  const ro=new ResizeObserver(resize);ro.observe(canvas);resize();
- if(startLevel)begin(startLevel);else if(auto)begin(Math.max(1,highestLevel()));else if(highestLevel()>1)showOver(`PYRAMID JUMP\nREACHED LEVEL ${highestLevel()} OF ${LEVEL_COUNT}`,...menu());else begin(1);
+ if(startLevel)begin(startLevel);else if(auto)begin(Math.max(1,highestLevel(storage())));else if(highestLevel(storage())>1)showOver(`PYRAMID JUMP\nREACHED LEVEL ${highestLevel(storage())} OF ${LEVEL_COUNT}`,...menu());else begin(1);
  let holding=!!hold;hold?.then(()=>{holding=false},()=>{holding=false});
- const unsub=subscribeMotion?.(sample=>{if(holding)return;tilt=steeringForMotion(sample);tiltAt=t;});
+ const unsub=subscribeMotion?.(sample=>{if(holding)return;tilt=steeringForMotion(sample);tiltAt=t;if(sample?.buttons)pad=sample.active?tilt:null;});
  const key=down=>e=>{if(holding)return;const k=e.key;if(k==='ArrowLeft'||k==='a')dir=down?-1:dir<0?0:dir;else if(k==='ArrowRight'||k==='d')dir=down?1:dir>0?0:dir;};
  const kd=key(true),ku=key(false);addEventListener('keydown',kd);addEventListener('keyup',ku);
- const pd=e=>{if(e.target!==canvas)return;const r=canvas.getBoundingClientRect();dir=e.clientX<r.left+r.width/2?-1:1;},pu=()=>{dir=0;};
+ function resetInput(){dir=tilt=0;tiltAt=-9;pad=null;}
+ function visible(){resetInput();last=0;if(!document.hidden)wake();}
+ addEventListener('blur',resetInput);document.addEventListener('visibilitychange',visible);
  
  const px=it=>it.type==='moving'?Math.max(0,Math.min(W-PLAT_W,it.x+Math.sin(t*1.6+it.phase)*it.dx)):it.x;
  const solid=it=>!it.blink||Math.sin(t*6.28/it.blink+it.phase)>-.3; // origami / star platforms fold away on a timer
  function die(why){if(dead)return;dead=true;const s=Math.floor(maxY/10);if(s>best){best=s;try{localStorage.setItem(BEST_KEY,String(best));}catch{/* ignore */}}
   if(onEnd){onEnd({won:false,why,score:s,level:cur+1,best});return;}showOver(`${why}\nLEVEL ${cur+1} · HEIGHT ${s}\nBEST ${best}${s>=best&&s>0?'  NEW BEST!':''}`,...menu());}
- function win(){dead=won=true;saveLevel(LEVEL_COUNT);reportQuest?.record('pyramid-complete',1);if(onEnd){const s=Math.floor(maxY/10);if(s>best){best=s;try{localStorage.setItem(BEST_KEY,String(best));}catch{/* ignore */}}onEnd({won:true,why:'WON',score:s,level:LEVEL_COUNT,best});return;}showOver(`LEVEL ${LEVEL_COUNT} COMPLETE\nYou ate your way to MOM.`,btn('NEW GAME+',()=>{plus++;begin(1);}),btn('EXIT',()=>onExit()));}
+ function win(){dead=won=true;saveLevel(LEVEL_COUNT,storage());reportQuest?.record('pyramid-complete',1);if(onEnd){const s=Math.floor(maxY/10);if(s>best){best=s;try{localStorage.setItem(BEST_KEY,String(best));}catch{/* ignore */}}onEnd({won:true,why:'WON',score:s,level:LEVEL_COUNT,best});return;}showOver(`LEVEL ${LEVEL_COUNT} COMPLETE\nYou ate your way to MOM.`,btn('NEW GAME+',()=>{plus++;begin(1);}),btn('EXIT',()=>onExit()));}
  function step(dt){
   t+=dt;if(dead)return;
-  const L=levelAt(p.y),steer=dir||(t-tiltAt<.5?tilt:0);p.vx=steer*340;if(steer)p.face=steer>0?1:-1;
+  const L=levelAt(p.y),steer=pad??(dir||(t-tiltAt<.5?tilt:0));p.vx=steer*340;if(steer)p.face=steer>0?1:-1;
   const prev=p.y;p.x+=p.vx*dt;if(p.x<-PW/2)p.x+=W+PW;else if(p.x>W+PW/2)p.x-=W+PW;
   if(p.fly>0){p.fly-=dt;p.vy=p.flyV;if(p.fly<=0)p.vy=JUMP*.6;}else p.vy-=GRAVITY*(L===8?.7:1)*dt; // moon cafeteria: floatier
   p.y+=p.vy*dt;lvl.ensure(camY+viewH*2);
@@ -65,7 +68,7 @@ export function startGame(root,{recipe=null,meals=null,subscribeMotion=null,onEx
    }
   }
   maxY=Math.max(maxY,p.y);camY=Math.max(camY,p.y-viewH*.45);
-  const nl=levelAt(maxY);if(nl!==cur){const crossed=newlyReachedQuestLevel(cur,nl);cur=nl;banner={t,text:`LEVEL ${nl+1} · ${LEVELS[nl].name}`};saveLevel(nl+1);if(crossed)reportQuest?.record('pyramid-level',crossed);}
+  const nl=levelAt(maxY);if(nl!==cur){const crossed=newlyReachedQuestLevel(cur,nl);cur=nl;banner={t,text:`LEVEL ${nl+1} · ${LEVELS[nl].name}`};saveLevel(nl+1,storage());if(crossed)reportQuest?.record('pyramid-level',crossed);}
   lvl.items=lvl.items.filter(i=>(i.y+(i.by||0))>camY-200);
   if(p.y+PH<camY)die('FELL');
  }
@@ -229,12 +232,13 @@ export function startGame(root,{recipe=null,meals=null,subscribeMotion=null,onEx
   const past=tags.filter((_,i)=>markerHeight(i,tags.length)<=p.y);if(tags.length){const m=past.at(-1)||tags[0];ctx.textAlign='right';ctx.font=`700 ${10*scale}px monospace`;ctx.fillStyle='#ead9a6';ctx.strokeText(m.date,sx(W-6),sx(120));ctx.fillText(m.date,sx(W-6),sx(120));ctx.font=`${8*scale}px monospace`;ctx.fillText('YOU ATE',sx(W-6),sx(108));}
   if(banner&&t-banner.t<2.8){ctx.save();ctx.globalAlpha=Math.min(1,(2.8-(t-banner.t))*2);sheet(sx(W/2),sx(86),sx(250),sx(40),'#ead9a6',-.02,7,()=>{text(banner.text,0,sx(5),13,'#463149');tape(-sx(112),-sx(16),-.4);tape(sx(112),-sx(16),.4);});ctx.restore();}
  }
- function tick(now){raf=requestAnimationFrame(tick);if(disposed)return;shell.phase(!dead&&!won&&!holding&&!document.hidden?'active':'paused');const dt=Math.min(.033,last?(now-last)/1000:0);last=now;if(!document.hidden){if(!holding)step(dt);draw();}}
- raf=requestAnimationFrame(tick);
+ function wake(){if(!disposed&&!raf)raf=requestAnimationFrame(tick);}
+ function tick(now){raf=0;if(disposed)return;shell.phase(!dead&&!won&&!holding&&!document.hidden?'active':'paused');const dt=Math.min(.033,last?(now-last)/1000:0);last=now;if(!document.hidden){if(!holding)step(dt);if(disposed)return;draw();if(dead||won){last=0;shell.phase('paused');}else wake();}}
+ wake();
  return {
   state:()=>({p,camY,maxY,dead,won,cur,items:lvl.items}),
-  teleport(h){if(dead&&!won){dead=false;over.style.display='none';}lvl.ensure(h+viewH*2);p.y=h;p.vy=JUMP;p.fly=.35;p.flyV=0;camY=h-viewH*.45;maxY=Math.max(maxY,h);},
+  teleport(h){wake();if(dead&&!won){dead=false;over.style.display='none';}lvl.ensure(h+viewH*2);p.y=h;p.vy=JUMP;p.fly=.35;p.flyV=0;camY=h-viewH*.45;maxY=Math.max(maxY,h);},
   level(n){const h=(n-1)*LEVEL_H+30;this.teleport(h);},
-  dispose(){if(disposed)return;shell.close();disposed=true;cancelAnimationFrame(raf);ro.disconnect();unsub?.();removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('pointerup',pu);removeEventListener('pointercancel',pu);canvas.remove();exit.remove();over.remove();},
+  dispose(){if(disposed)return;shell.close();disposed=true;cancelAnimationFrame(raf);ro.disconnect();unsub?.();removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('blur',resetInput);document.removeEventListener('visibilitychange',visible);canvas.remove();exit.remove();over.remove();},
  };
 }

@@ -6,7 +6,7 @@ import {askTilt, subscribeTilt, tiltReady} from '/arcade/pyramid-jump/tilt.mjs';
 import {PAPER_SHAPES, PAPER_PALETTES} from '/tv/channels/girlfriend-roster.js';
 import {ROUND_KEY} from '/arcade/pyramid-jump/rounds.mjs';
 import {DEFAULT_TRACK, createSoundtrack} from '/apps/jump/soundtrack.mjs';
-import {LOOK_KEY, initialState, fixTrack, pick, step, runConfig, saveLook, readJson} from '/apps/jump/selector.mjs';
+import {LOOK_KEY, CUSTOM_KEY, INPUT_KEY, localStore, customLook, controls, lookKey, initialState, fixTrack, pick, step, runConfig, saveLook, readJson} from '/apps/jump/selector.mjs';
 import {createMenu} from '/apps/jump/menu.mjs';
 
 const BEST_KEY = 'myr5-pyramid-jump-best-v1'; // the vendored game saves its best here (apps.json bestKey)
@@ -18,27 +18,34 @@ const SHAPE_IDS = PAPER_SHAPES.map(s => s.id), PALETTE_IDS = PAPER_PALETTES.map(
 const DEFAULTS = {shapeId: 'myr5', paletteId: 0, eyes: 2, trackId: DEFAULT_TRACK};
 const el = (tag, cls, text) => Object.assign(document.createElement(tag), {className: cls || '', textContent: text || ''});
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const lookKey = c => `${c.shapeId}|${c.paletteId}|${c.eyes}`;
 
 export function mountJump(host, options = {}) {
   const root = el('div', 'jump-root');
   host.append(root);
-  const store = localStorage;
+  const store = localStore();
   let game = null, paper = null, disposed = false, token = 0, unsubTilt = null, phase = 'menu';
   let lastConfig = null, tracks = [], musicTried = false, preload = null, preloadTimer = 0;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const subscribeMotion = cb => (unsubTilt = subscribeTilt(cb)); // leaning + arrow keys only, no touch steering
-  const st = createSoundtrack();   // ONE player for the whole mount: it keeps playing from menu into the game and back
-  const busy = () => phase !== 'menu';
+  const subscribeMotion = cb => (unsubTilt = subscribeTilt(cb,{host:root,settings:lastConfig.controls}));
+  const st = createSoundtrack({storage: store ?? null});   // ONE player for the whole mount: it keeps playing from menu into the game and back
+  const busy = () => phase !== 'menu' || menu.editing();
   window.MOM_APP_BUSY = busy;   // shell update-reload waits only while a run is on screen
 
   let state = initialState({saved: readJson(store, LOOK_KEY), round: readJson(store, ROUND_KEY)?.batch, catalog: catalog(), defaults: DEFAULTS});
+  state.custom = customLook(readJson(store,CUSTOM_KEY),state.paletteId);
+  state.paletteId = state.custom.body.colorId;
+  state.controls = controls(readJson(store,INPUT_KEY));
   function catalog() { return {shapes: SHAPE_IDS, palettes: PALETTE_IDS, tracks: tracks.map(t => t.id)}; }
   const best = () => { try { return Math.max(0, Math.floor(Number(store.getItem(BEST_KEY))) || 0); } catch { return 0; } };
 
   // ---- menu -------------------------------------------------------------------------------------------------------
   const menu = createMenu(root, {
     onGo: () => go(),
+    onSave: changes => {
+      state = {...state,...changes, active:changes.custom ? 'coach' : state.active};
+      draw();
+      return persist();
+    },
     onPick: id => { state = pick(state, id); draw(); },
     onStep: dir => {
       state = step(state, dir, catalog()); draw(); persist();
@@ -64,7 +71,7 @@ export function mountJump(host, options = {}) {
   root.addEventListener('pointerdown', gesture, true);
   root.addEventListener('click', () => { firstTap = false; });   // bubbles after the menu's own click handler
   const onKey = e => {
-    if (disposed || phase !== 'menu' || e.defaultPrevented) return;
+    if (disposed || phase !== 'menu' || e.defaultPrevented || menu.editing()) return;
     gesture();
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); menu.el.querySelector(e.key === 'ArrowLeft' ? '.is-prev' : '.is-next').click(); }
   };
@@ -93,6 +100,9 @@ export function mountJump(host, options = {}) {
   async function rasterFor(cfg) {
     const key = lookKey(cfg);
     if (preload?.key === key) { const p = preload; preload = null; const r = await p.promise; if (r) return r; }
+    // A rapid edit followed immediately by GO can bypass the debounce.
+    // Release the old preview even if the next character decodes first.
+    preload?.promise.then(releasePaper); preload = null;
     return rasterizePaper(cfg);
   }
 
@@ -106,9 +116,9 @@ export function mountJump(host, options = {}) {
     root.querySelector('.jm-call')?.remove();
   }
   async function go() {
-    if (phase !== 'menu' || disposed) return;   // the guard: a second tap can never start a second run
+    if (phase !== 'menu' || disposed || menu.editing()) return;   // the guard: a second tap can never start a second run
     phase = 'starting';
-    askTilt();   // still inside the GO tap: iPhone's motion prompt now, not a card after the zoom
+    if (!state.controls.buttons) askTilt();   // still inside the GO tap: iPhone's motion prompt now, not a card after the zoom
     menu.lock(true); menu.press(true);
     menu.el.classList.add('is-go');
     const config = lastConfig = runConfig(state);
@@ -122,7 +132,7 @@ export function mountJump(host, options = {}) {
     let raster;
     try {
       raster = await rasterFor(config);
-      await tiltReady(root);
+      if (!config.controls.buttons) await tiltReady(root,true);
     } catch { raster = raster || null; }
     if (!live() || !raster) { releasePaper(raster); if (live()) toMenu(); return; }
     paper = raster;
@@ -148,6 +158,7 @@ export function mountJump(host, options = {}) {
     call.remove();
     phase = 'playing';
     release();
+    queueMicrotask(()=>{ if(live()) unsubTilt?.activate?.(); });
     host.querySelector('canvas')?.focus();
   }
   const frame = () => new Promise(r => requestAnimationFrame(() => r()));
@@ -206,6 +217,7 @@ export function mountJump(host, options = {}) {
       removeEventListener('keydown', onKey);
       stop();
       preload?.promise.then(releasePaper); preload = null;
+      menu.dispose();
       st.dispose();
       if (window.MOM_APP_BUSY === busy) delete window.MOM_APP_BUSY;
       root.remove();

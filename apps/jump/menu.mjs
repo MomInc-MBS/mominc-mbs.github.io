@@ -1,7 +1,10 @@
 // Coach Jump pyramid menu view: six real <button>s laid out 1-2-3 on the paper food pyramid of the game's level-1 desk.
 // DOM only. State and rules live in selector.mjs; this file draws a state and reports taps.
-import {renderPaperCoach} from '/tv/channels/girlfriend-roster.js';
-import {layout} from '/apps/jump/selector.mjs';
+import {PAPER_SHAPES,PAPER_PALETTES} from '/tv/channels/girlfriend-roster.js';
+import {layout,lookKey,customLook,controls,FEATURES} from './selector.mjs';
+import {MOTIFS} from './patterns.mjs';
+import {trollArt} from './troll-art.mjs';
+import {calibrate} from '/arcade/pyramid-jump/tilt.mjs';
 
 const EDGE = '#624848', SHADOW = '#49334b66';
 const hash = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
@@ -42,10 +45,10 @@ const ICON = {
 };
 const icon = (name, extra = '') => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[name]}${extra}</svg>`;
 const SLASH = '<path class="fillnone" d="M3 3 21 21" stroke="#c0283f" stroke-width="2.4"/>';
-const preview = batch => `<span class="jm-preview"><svg viewBox="0 0 200 240" aria-hidden="true" focusable="false">${renderPaperCoach(batch)}</svg></span>`;
+const preview = batch => `<span class="jm-preview"><svg viewBox="0 0 200 240" aria-hidden="true" focusable="false">${trollArt(batch)}</svg></span>`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
-export function createMenu(parent, {onGo, onPick, onStep, onToggle}) {
+export function createMenu(parent, {onGo, onPick, onStep, onToggle, onSave}) {
   const lab = document.createElement('div');
   lab.className = 'jm-lab';
   lab.innerHTML = `<div class="jl-scene" aria-hidden="true"><div class="jl-wall"></div><div class="jl-trim"></div>
@@ -78,13 +81,37 @@ export function createMenu(parent, {onGo, onPick, onStep, onToggle}) {
     if (id === 'go') onGo(); else if (id === 'prev') onStep(-1); else if (id === 'next') onStep(1);
     else if (b.classList.contains('is-center')) { if (id === 'music') onToggle(); } else onPick(id);
   });
+  const bar = document.createElement('div');
+  bar.className = 'jm-tools';
+  bar.innerHTML = '<button type="button" class="jm-custom">Customize</button><button type="button" class="jm-input">Steering</button>';
+  const status = document.createElement('span');
+  status.className = 'jm-status'; status.setAttribute('role','status');
+  lab.append(bar,status);
   parent.append(lab);
+  const dialog = document.createElement('dialog');
+  dialog.className = 'jm-sheet-editor';
+  dialog.setAttribute('aria-labelledby','jm-editor-title');
+  parent.append(dialog);
+  let latest, session;
+  function open(input) {
+    if (locked || dialog.open) return;
+    session = new AbortController();
+    configure(dialog,latest,input,session.signal,changes => {
+      status.textContent = onSave(changes) ? '' : 'Storage unavailable. Kept in this tab.';
+    });
+    dialog.showModal();
+  }
+  bar.querySelector('.jm-custom').onclick = () => open(false);
+  bar.querySelector('.jm-input').onclick = () => open(true);
+  dialog.onclose = () => { session?.abort(); dialog.replaceChildren(); };
 
   const setSlot = (id, slot) => { const [x, y] = SLOT[slot]; tiles[id].el.style.setProperty('--x', x); tiles[id].el.style.setProperty('--y', y); };
   const paint = (id, html, key) => { if (tiles[id].key !== key) { tiles[id].key = key; tiles[id].face.innerHTML = html; } };
 
   return {
     el: lab,
+    editing: () => dialog.open,
+    dispose: () => { session?.abort(); dialog.close(); dialog.remove(); },
     pyr,
     baseTier: tiers[0],
     /** info = {shapeLabel, paletteName, trackTitle, musicOn, hasTracks} */
@@ -92,14 +119,15 @@ export function createMenu(parent, {onGo, onPick, onStep, onToggle}) {
       const s = layout(state.active), a = state.active;
       setSlot('go', 'go'); setSlot('prev', 'bl'); setSlot('next', 'br');
       setSlot(s.left, 'ml'); setSlot(s.right, 'mr'); setSlot(s.center, 'bc');
-      const batch = {shapeId: state.shapeId, paletteId: state.paletteId, eyes: state.eyes}, bk = JSON.stringify(batch);
+      latest = state;
+      const batch = state, bk = lookKey(batch);
       for (const id of ['color', 'coach', 'music']) tiles[id].el.classList.toggle('is-center', s.center === id);
       const live = !!(info.musicOn && info.hasTracks);
       tiles.music.el.classList.toggle('is-off', !live);
       paint('go', '<span class="jm-go">&#9654; GO</span>', 'go');
       paint('prev', icon('prev'), 'prev'); paint('next', icon('next'), 'next');
-      paint('color', s.center === 'color' ? preview(batch) : icon('color'), s.center === 'color' ? 'p' + bk : 'i');
-      paint('coach', s.center === 'coach' ? preview(batch) : icon('coach'), s.center === 'coach' ? 'p' + bk : 'i');
+      if (tiles.color.key !== (a==='color' ? 'p'+bk : 'i')) paint('color', a==='color' ? preview(batch) : icon('color'), a==='color' ? 'p'+bk : 'i');
+      if (tiles.coach.key !== (a==='coach' ? 'p'+bk : 'i')) paint('coach', a==='coach' ? preview(batch) : icon('coach'), a==='coach' ? 'p'+bk : 'i');
       paint('music', icon('music', live ? '' : SLASH) + (s.center === 'music' ? `<span class="jm-title">${esc(info.hasTracks ? info.trackTitle : 'No music')}</span>` : ''),
         `${live}:${s.center === 'music' ? info.trackTitle : ''}`);
       const what = a === 'color' ? 'color' : a === 'coach' ? 'Space Troll' : 'song';
@@ -117,4 +145,134 @@ export function createMenu(parent, {onGo, onPick, onStep, onToggle}) {
     lock(v) { locked = v; lab.inert = v; },
     press(v) { tiles.go.el.classList.toggle('is-pressed', v); },
   };
+}
+
+const node = (tag, text = '') => Object.assign(document.createElement(tag), {textContent:text});
+function button(text, action) {
+  const b = node('button',text);
+  b.type = 'button'; b.onclick = action;
+  return b;
+}
+
+// Native selects and range controls keep the sheet keyboard and screen-reader friendly.
+// Changes stay in the draft until Save. Closing the dialog discards any calibration.
+function configure(dialog,state,input,signal,save) {
+  const title = node('h2',input?'Steering':'Customize');
+  title.id = 'jm-editor-title';
+  const preview = node('div'), fields = node('div'), footer = node('div');
+  preview.className = 'jm-proof';
+  fields.className = 'jm-fields'; footer.className = 'jm-actions';
+  const note = node('p',input ? 'Lean or use ← and →. Buttons also appear if motion is unavailable.'
+    : '2D paper patterns · Lock a choice before shuffling.');
+  const status = node('p'); status.setAttribute('role','status');
+  const list = [];
+  function field(id,label,value,choices,range) {
+    const row = node('div'), tag = node('label',label);
+    row.className = 'jm-field';
+    const control = node(choices?'select':'input');
+    control.id = 'jm-'+id; tag.htmlFor = control.id;
+    const item = {id,control,choices,range};
+    if (choices) {
+      for (const [key,name] of choices) {
+        const option = node('option',name);
+        option.value = key ?? '';
+        control.append(option);
+      }
+      control.value = value ?? '';
+    } else {
+      const [min,max,step] = range;
+      Object.assign(control,{type:'range',min,max,step,value});
+      item.output = node('output');
+      tag.append(item.output);
+    }
+    row.append(tag,control);
+    if (!input) {
+      const lock = button('Lock',()=>{
+        item.locked = !item.locked;
+        lock.setAttribute('aria-pressed',String(item.locked));
+        lock.textContent = item.locked ? 'Held' : 'Lock';
+      });
+      lock.setAttribute('aria-label','Lock '+label);
+      lock.setAttribute('aria-pressed','false');
+      row.append(lock);
+    }
+    control.oninput = update;
+    fields.append(row);
+    list.push(item);
+  }
+  function values() {
+    return Object.fromEntries(list.map(({id,control,choices})=>[id,choices?choices[control.selectedIndex][0]:control.valueAsNumber]));
+  }
+  let center = {neutral:state.controls.neutral,angle:state.controls.angle};
+  function draft() {
+    const v = values();
+    if (input) return {controls:controls({...v,v:1,...center})};
+    const {shapeId, eyes, bodyColor, bodyPattern, trimColor, trimPattern,...detail}=v;
+    return {shapeId,eyes,paletteId:bodyColor,custom:customLook({...detail,v:1,
+      body:{colorId:bodyColor,textureId:bodyPattern},trim:{colorId:trimColor,textureId:trimPattern}})};
+  }
+  function update() {
+    const v = draft();
+    for (const {control,output,id} of list) if(output) {
+      const n = control.valueAsNumber;
+      output.textContent = ' '+(id==='deadZone' ? n+'°' : Math.round(n*100)+'%');
+    }
+    if (!input) {
+      preview.innerHTML = `<svg viewBox="0 0 200 240" role="img" aria-label="Space Troll preview">${trollArt(v,'sheet')}</svg>`;
+    }
+  }
+  dialog.dataset.mode = input?'steer':'look';
+  fields.append(note);
+  if (input) {
+    const c = state.controls;
+    field('buttons','Control mode',c.buttons,[[false,'Lean + arrows'],[true,'Buttons + arrows']]);
+    field('hand','Buttons',c.hand,[['split','Both sides'],['left','Left hand'],['right','Right hand']]);
+    field('invert','Reverse lean',c.invert,[[false,'Off'],[true,'On']]);
+    field('sensitivity','Sensitivity',c.sensitivity,null,[.5,2,.05]);
+    field('deadZone','Dead zone',c.deadZone,null,[0,8,.5]);
+    const calibrateButton=button('Center lean',async()=>{
+      calibrateButton.disabled = true;
+      status.textContent = 'Hold still at your preferred angle…';
+      const sample = await calibrate(signal);
+      if (signal.aborted) return;
+      calibrateButton.disabled = false;
+      if (sample) center = sample;
+      status.textContent = sample ? 'Centered. Rotating resets the angle.' : 'No motion detected. Buttons are available.';
+    });
+    fields.append(calibrateButton,status);
+  } else {
+    const current = state.custom;
+    const palette = PAPER_PALETTES.map(p=>[p.id,p.name]);
+    field('shapeId','Shape',state.shapeId,PAPER_SHAPES.map(p=>[p.id,p.label]));
+    field('eyes','Eyes',state.eyes,[1,2,3,4,5].map(n=>[n,String(n)]));
+    for (const [key,options] of Object.entries(FEATURES)) {
+      const cap = s => s[0].toUpperCase()+s.slice(1);
+      field(key,cap(key),current[key],options.map(o=>[o,cap(o)]));
+    }
+    field('bodyColor','Body color',current.body.colorId,palette);
+    field('bodyPattern','Body pattern',current.body.textureId,MOTIFS);
+    field('trimColor','Trim color',current.trim.colorId,palette);
+    field('trimPattern','Trim pattern',current.trim.textureId,MOTIFS);
+    field('scale','Pattern size',current.scale,null,[.5,2,.05]);
+    field('intensity','Intensity',current.intensity,null,[0,1,.01]);
+  }
+  function reset() {
+    const c = customLook(null,0);
+    const defaults = input ? controls(null) : {...c,eyes:2,shapeId:'myr5',bodyColor:0,bodyPattern:'',trimColor:0,trimPattern:''};
+    for(const {control,id} of list) control.value = defaults[id];
+    center = {neutral:0,angle:0};
+    status.textContent = '';
+    update();
+  }
+  if (!input) footer.append(button('Shuffle',()=>{
+    for(const {control,locked,range,choices} of list) if(!locked) {
+      if (choices) control.selectedIndex = Math.floor(Math.random()*choices.length);
+      else control.value = range[0]+Math.random()*(range[1]-range[0]);
+    }
+    update();
+  }));
+  footer.append(button('Reset',reset),button('Cancel',()=>dialog.close()),
+    button('Save',()=>{ save(draft()); dialog.close(); }));
+  dialog.replaceChildren(title,...(input?[]:[preview]),fields,footer);
+  update();
 }
