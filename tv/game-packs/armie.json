@@ -568,6 +568,51 @@
       "bytes": 10529
     },
     {
+      "url": "/tv/assets/armie-intro/media/01-hall.png",
+      "revision": "07bb31991eca53b66e7ea3d6ebb6c123c3fa1769",
+      "bytes": 2444464
+    },
+    {
+      "url": "/tv/assets/armie-intro/media/02-hall.png",
+      "revision": "fe4cd88adaf243b37775853fcd2c6623045bb6d7",
+      "bytes": 2750303
+    },
+    {
+      "url": "/tv/assets/armie-intro/media/03-hall.png",
+      "revision": "d057f0c4e310ccff6a8d5e19b8d54be38c3328b0",
+      "bytes": 3030133
+    },
+    {
+      "url": "/tv/assets/armie-intro/media/04-fork.png",
+      "revision": "3127b2e946fa85ea40053b7e04d748a4ff52aa98",
+      "bytes": 2551199
+    },
+    {
+      "url": "/tv/assets/armie-intro/media/05-fork.png",
+      "revision": "010e8f65fc533d89b1b94679145747052e80aecf",
+      "bytes": 2886368
+    },
+    {
+      "url": "/tv/assets/armie-intro/media/06-fork.png",
+      "revision": "a2d5acf35eff54031b92697635c3a861fa5df5b7",
+      "bytes": 3193709
+    },
+    {
+      "url": "/tv/assets/armie-intro/media/08-run.webm",
+      "revision": "8693d0c88a8f51dd44b11af5af183fb38779d4a1",
+      "bytes": 1548220
+    },
+    {
+      "url": "/tv/assets/armie-intro/media/09-run.webm",
+      "revision": "e10d929d4ebb18059b449b6f4200b3a368015da1",
+      "bytes": 1614887
+    },
+    {
+      "url": "/tv/assets/armie-intro/media/10-run.webm",
+      "revision": "f2ca7a3a13065a326c1990e3960fc1762096e0c1",
+      "bytes": 1816940
+    },
+    {
       "url": "/tv/assets/armie-intro/models/coach-hand.glb",
       "revision": "061bf1ec258bce4b35b3a0c984068f08f82b059b",
       "bytes": 197264
@@ -1194,8 +1239,8 @@
     },
     {
       "url": "/tv/channels/armie.html",
-      "revision": "29d67b58ee8963beecc3cedec38d803d8ce73b06",
-      "bytes": 32081121
+      "revision": "d8b5cb809aa19dbcc5393513e1dc57694f9510f1",
+      "bytes": 66970
     },
     {
       "url": "/tv/channels/corgi-dream.mjs",
@@ -1411,5 +1456,5 @@
   "fontStyles": [
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap"
   ],
-  "version": "890d236adfc094718455"
+  "version": "20e050df268d47b48901"
 }

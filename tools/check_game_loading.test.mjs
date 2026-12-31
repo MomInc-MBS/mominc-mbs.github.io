@@ -37,7 +37,7 @@ function worker(packs, bodies, caches = storage()) {
     }
     const body = bodies[url.origin === origin ? url.pathname : url.href];
     if (body instanceof Error) throw body;
-    return new Response(body ?? 'missing', {status: body === undefined ? 404 : 200, headers: {'content-type': url.pathname.endsWith('.html') ? 'text/html' : 'application/octet-stream'}});
+    return new Response(body ?? 'missing', {status: body === undefined ? 404 : 200, headers: {'content-type': url.pathname.endsWith('.html') ? 'text/html' : url.pathname.endsWith('.webm') ? 'video/webm' : url.pathname.endsWith('.png') ? 'image/png' : 'application/octet-stream'}});
   };
   const context = vm.createContext({self: {location: {origin}, addEventListener(type, listener) {listeners[type] = listener;},
     skipWaiting: async () => {}, clients: {claim: async () => {}}}, caches, fetch, Response, Request, Headers,
@@ -179,6 +179,61 @@ test('Armie entry pack includes intro, every selectable family, lab, and coach s
     assert.ok(urls.has('/tv/assets/armie-intro/myr5/styles/' + String(i).padStart(2, '0') + '.png'));
   }
   assert.ok(!urls.has('/handborne/downloads/handborne.zip'));
+});
+
+
+// Decoded at the original channel's ten slots, in source order. The seventh
+// payload is the same PNG that the lab already uses.
+const armieMedia=[
+  ['/tv/assets/armie-intro/media/01-hall.png',2444464,'8f944c46b1502d589151043161dddcac65e49b49407a146c7b0c0179afc969a1'],
+  ['/tv/assets/armie-intro/media/02-hall.png',2750303,'b4a9cd138b22145f80c3b0ff0e3b27ca0f784b787a7f3f6365366f15dc4848ab'],
+  ['/tv/assets/armie-intro/media/03-hall.png',3030133,'b5732ac7b43c1ddb4edc6b2c0106fe2df181cdc3315f8928e5f1b87f3feebceb'],
+  ['/tv/assets/armie-intro/media/04-fork.png',2551199,'34cc1a11363389f54f2c2f6a323f1d6ed03cfd0afdce80d5765d89b47e153f01'],
+  ['/tv/assets/armie-intro/media/05-fork.png',2886368,'856d1cdda2b5c846cfa88ca48f56f9a52146dcd5ece575c7edb675630f8a5f39'],
+  ['/tv/assets/armie-intro/media/06-fork.png',3193709,'634eb595febb2244cb5955a48cdb30e1222738c5283d2cc9f19257715908b14f'],
+  ['/tv/assets/armie-intro/coach.png',2174504,'630a58ead77c54e364ef089a6e2e3b1f5adecd2cd23ef284b3931f32ef3b1a9f'],
+  ['/tv/assets/armie-intro/media/08-run.webm',1548220,'5a9e65b23a1b18318797724bf24addf45366bca9ce1f249846b9e8a02346149a'],
+  ['/tv/assets/armie-intro/media/09-run.webm',1614887,'b0ded48d2672eee483362dd0e9daaf3a4cd41760438c638231dd17e428c56a2e'],
+  ['/tv/assets/armie-intro/media/10-run.webm',1816940,'5e40b5588cd60a8ceceb76ef710a7ba9952679e45bf31ba4bab57c6b40c01959']
+];
+test('all ten original Armie media slots resolve from both launchers, unmodified, inside the entry pack', async () => {
+  const channel=readFileSync(new URL('tv/channels/armie.html',root),'utf8');
+  const p=JSON.parse(readFileSync(new URL('tv/game-packs/armie.json',root)));
+  assert.ok(Buffer.byteLength(channel)<100*1024);
+  assert.doesNotMatch(channel,/data:(?:image\/png|video\/webm);base64,/);
+  const bodies={},media=[];
+  let pos=-1;
+  for(const [url,size,expected] of armieMedia){
+    for(const entry of ['/tv/?ch=armie','/games/armie/','/tv/assets/armie-intro/index.html']){
+      assert.equal(new URL(url,origin+entry).href,origin+url);
+    }
+    const slot=channel.indexOf(url);
+    assert.ok(slot>pos,url+' should remain in source order');pos=slot;
+    const body=readFileSync(new URL(url.slice(1),root));
+    assert.equal(body.length,size);
+    assert.equal(createHash('sha256').update(body).digest('hex'),expected);
+    const record=file(url,body);
+    assert.deepEqual(p.assets.find(a=>a.url===url),record);
+    media.push(record);bodies[url]=body;
+  }
+  const w=worker({armie:pack('armie',media)},bodies);
+  const prep=w.send('armie');await prep.done;
+  assert.equal(prep.messages.at(-1).type,'ready');
+  w.state.offline=true;
+  for(const [url,size] of armieMedia){
+    const video=url.endsWith('.webm'),destination=video?'video':'image';
+    const response=await w.get(url,{destination});
+    assert.equal(response.headers.get('Content-Type'),video?'video/webm':'image/png');
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()),bodies[url]);
+    if(!video)continue;
+    for(const [range,a,b] of [['bytes=0-1023',0,1023],['bytes=1015-2999',1015,2999],['bytes=-129',size-129,size-1]]){
+      const chunk=await w.get(url,{destination,range});
+      assert.equal(chunk.status,206);
+      assert.equal(chunk.headers.get('Content-Range'),'bytes '+a+'-'+b+'/'+size);
+      assert.equal(chunk.headers.get('Content-Type'),'video/webm');
+      assert.deepEqual(Buffer.from(await chunk.arrayBuffer()),bodies[url].subarray(a,b+1));
+    }
+  }
 });
 
 test('every game page has the early loader and both mount paths wait before fetching', () => {
