@@ -1,7 +1,7 @@
 // node --test tools/check_corgi_scare.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { presentation,proximity,createOverlay, createScheduler, createCrossingDetector, thresholdsFromLayout, createAudio, PAGES, MIN_DELAY_S, MAX_DELAY_S } from '../tv/channels/corgi-scare.mjs';
+import { inspection,presentation,proximity,createOverlay, createScheduler, createCrossingDetector, thresholdsFromLayout, createAudio, PAGES, MIN_DELAY_S, MAX_DELAY_S } from '../tv/channels/corgi-scare.mjs';
 import { genEndlessSection } from '../tv/channels/corgi-endless.mjs';
 
 const first = seed => createScheduler({ seed }).remaining;
@@ -165,4 +165,15 @@ test('text scare has no image or animation, menu hold suspends and resumes the s
   assert.equal(tasks.size,1);tasks.get(n)();await showing;
   assert.equal(root.hidden,true);assert.equal(tasks.size,0);
   ov.dispose();
+});
+
+test('distance and sight distinguish nearby tearing, in-view scraping and direct inspection without overlay draws',()=>{
+  const sch=createScheduler({seed:7419});
+  const before=sch.serialize();
+  assert.equal(inspection(Infinity,true).level,0);
+  assert.equal(inspection(4,false).level,1);
+  assert.equal(inspection(4,true).level,2);
+  assert.equal(inspection(1,true).level,3);
+  assert.equal(inspection(1,false).level,1);
+  assert.deepEqual(sch.serialize(),before);
 });

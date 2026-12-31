@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import * as W from '../tv/channels/corgi-encounters.mjs';
 import * as E from '../tv/channels/corgi-endless.mjs';
 
 
@@ -359,4 +360,30 @@ test('A06 healing: repeated callbacks cannot duplicate an award, traits cannot m
   const mem = new Map(), st = { getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)) };
   const s = E.emptyStore(); s.run = once.run; E.saveStore(st, s);
   const back = E.loadStore(st).run; assert.deepEqual(back.healed, ['pickup:1']); assert.equal(E.awardHealing(back, 'pickup:1').delta, 0);
+});
+
+test('v1, v2 and pending offers preserve optional timing with no extra perk, heal or score',()=>{
+  const store=E.emptyStore(),map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+  const run=store.run=E.newRun(7812);
+  assert.deepEqual(run.encounters,W.blank(1));
+  delete run.encounters;E.saveStore(storage,store);
+  assert.deepEqual(E.loadStore(storage).run.encounters,W.blank(1));
+  assert.deepEqual(E.migrateV1({run:{v:1,seed:3,section:7,hearts:2}}).run.encounters,W.blank(7));
+  run.encounters=W.blank(1);
+  W.start(run.encounters,'lights');W.advance(run.encounters,2.25);
+  run.pendingOffer=E.makeOffer(run,'paper-1');
+  const normal=JSON.parse(JSON.stringify(run.pendingOffer));
+  E.saveStore(storage,store);
+  const restored=E.loadStore(storage).run;
+  assert.deepEqual(restored.encounters,run.encounters);
+  assert.deepEqual(restored.pendingOffer,normal);
+  assert.equal(restored.papers,0);
+  const chosen=E.pickOffer(restored,0,store).run;
+  assert.equal(chosen.encounters.left,9.75);
+  assert.equal(chosen.picked.length,1);
+  assert.deepEqual(E.nextSection(chosen,store).run.encounters,W.blank(2));
+  const lost=E.capture(chosen);
+  assert.equal(lost.encounters.kind,null);
+  assert.equal(lost.encounters.used,2);
+  assert.equal(lost.quarters,chosen.quarters-4);
 });

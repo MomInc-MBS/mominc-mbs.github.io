@@ -95,6 +95,16 @@ export function proximity(dx,dz,fx,fz,distance) {
   return direction+(distance<2.5?' · Teeth snapping':' · Scraping footsteps');
 }
 
+// Never schedule a second overlay or advance the scare random stream here.
+// The truth behind the slats changes with the real pursuer and sight line.
+export function inspection(distance,seen) {
+  if(!Number.isFinite(distance))return {level:0,label:'◇ No movement'};
+  if(seen&&distance<2.5)return {level:3,label:'✕ He is looking in'};
+  if(seen&&distance<6)return {level:2,label:'◉ Scraping in sight'};
+  if(distance<7)return {level:1,label:'≋ Paper tearing nearby'};
+  return {level:0,label:'◇ Distant steps'};
+}
+
 export function presentation(settings={}, systemMotion=false) {
   const reduced=settings.motion==='still'||(settings.motion!=='full'&&systemMotion);
   const mode=['subtle','text'].includes(settings.scares)?settings.scares:'normal';

@@ -2,7 +2,7 @@
 
   python tools/shot_corgi_endless.py http://localhost:8934 OUTDIR
 
-Serve a `git archive HEAD` copy (hash-checked packs fail on CRLF checkouts). Standalone is forced with a
+Use "local" in place of the URL or serve a `git archive HEAD` copy (hash-checked packs fail on CRLF checkouts). Standalone is forced with a
 Playwright init script that sets navigator.standalone: nothing in the product reads a query flag for this.
 Writes: 1-browser-gate, 2-menu, 3-section, 4-offer, 6-settings, 7-wall, 8-section-after-exit PNGs, plus
 resources.json (renderer.info per section) and a short pass/fail list on stdout.
@@ -11,6 +11,18 @@ import json, sys, os
 from playwright.sync_api import sync_playwright
 
 base, out = sys.argv[1].rstrip('/'), sys.argv[2]
+# A local-only HTTP fixture for full generated packs. No user account, no
+# network access to other hosts, no query parameter to select a game mode.
+if base == "local":
+    import functools, threading
+    from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+    root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    class Handler(SimpleHTTPRequestHandler):
+        extensions_map={**SimpleHTTPRequestHandler.extensions_map, ".js":"text/javascript", ".mjs":"text/javascript"}
+        def log_message(self,*args):pass
+    server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,directory=root))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    base="http://127.0.0.1:%d"%server.server_address[1]
 os.makedirs(out, exist_ok=True)
 ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl']
 results = []
@@ -22,9 +34,139 @@ with sync_playwright() as p:
     def ctx(standalone):
         c = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, has_touch=True, is_mobile=True,
                                 service_workers='allow')
+        def local_only(route):
+            url=route.request.url
+            if url.startswith(base+"/"):return route.continue_()
+            if url.startswith("https://fonts.googleapis.com/"):
+                return route.fulfill(content_type="text/css",headers={"Access-Control-Allow-Origin":"*"},body="/* system fonts */")
+            route.abort()
+        c.route("**/*",local_only)
         if standalone:
             c.add_init_script("Object.defineProperty(navigator,'standalone',{get:()=>true})")
         return c
+
+    def rehearsal():
+        c=ctx(True)
+        page=c.new_page();errs=[]
+        page.on("pageerror",lambda e: errs.append(str(e)))
+        page.goto(base+"/apps/corgi/")
+        page.wait_for_selector("#menu:not([hidden])",timeout=90000)
+        page.evaluate("""async () => {
+          const E=await import('/tv/channels/corgi-endless.mjs');
+          const store=E.emptyStore();store.best.section=3;
+          store.run={...E.newRun(7419),section:3};
+          store.settings.sound=false;E.saveStore(localStorage,store);
+        }""")
+        page.reload();page.wait_for_selector("#menu:not([hidden])",timeout=90000)
+        def launch():
+            page.locator("#start").tap()
+            page.wait_for_function("()=>window.__corgi?.endless?.work?.active",timeout=90000)
+        launch()
+        def value(expr):
+            return page.evaluate("()=>{const g=__corgi,e=g.endless,w=e.work;return "+expr+";}")
+        def wait(expr,timeout=55000):
+            page.wait_for_function("()=>{const g=__corgi,e=g.endless,w=e.work;return "+expr+";}",timeout=timeout)
+        def place(kind):
+            page.evaluate("""kind=>{
+              const g=__corgi,e=g.endless,q=e.work.sites.find(p=>p.kind===kind);
+              const gap=kind==='listen'?.72:1.22;
+              e.teleport(q.x,q.z-q.side*gap);
+              g.player.yaw=q.yaw;g.player.pitch=.18;
+            }""",kind)
+            wait("w.active")
+        def chase(x=33,z=0):
+            page.evaluate("([x,z])=>__corgi.endless.chaseFrom(x,z)",[x,z])
+        use=page.locator("button.cc-use:not(#ccHide)")
+        def action(kind):
+            place(kind)
+            use.wait_for(state="visible",timeout=9000)
+            b=use.bounding_box()
+            check("44px touch target for "+kind,b["height"]>=44 and b["width"]>=44,b)
+            page.screenshot(path=out+"/station-"+kind+".png")
+            use.tap();wait("w.state.kind==='"+kind+"'")
+            check("consumes "+kind+" once",not use.is_visible())
+        def pause():
+            page.locator("#back").tap()
+            page.wait_for_selector("#menu:not([hidden])")
+            frozen=value("w.state.left")
+            page.wait_for_timeout(680)
+            check("menu freezes encounter",value("w.state.left")==frozen and not value("w.active"))
+            return frozen
+
+        check("three optional fixtures, real lockers",value("w.sites.length===3 && e.locker.list.length>0"))
+        chase();action("copy")
+        before=value("g.monster.position.x")
+        page.wait_for_timeout(720)
+        check("decoy attracts the real pursuer",value("!!w.goal?.decoy && g.monster.position.x")<before)
+        check("physical paper moved",value("w.paper[0]!==0 && w.moving"))
+        frozen=pause()
+        page.reload();page.wait_for_selector("#menu:not([hidden])",timeout=90000)
+        launch();chase()
+        check("copy state survived a full reload",value("w.state.kind==='copy'") and 0<value("w.state.left")<=frozen)
+        wait("w.state.kind==='alert'")
+        check("noise draws attention after decoy",value("!w.goal&&w.state.used===1"))
+        wait("!w.state.kind")
+        place("copy");page.wait_for_timeout(480)
+        check("no second decoy",not use.is_visible())
+        chase();action("lights")
+        wait("w.lit>.8")
+        p0=value("w.shadow")
+        check("strip reuses active lamps",value("w.strip>0&&w.objective>=0&&w.moving"))
+        page.evaluate("""()=>{const g=__corgi,e=g.endless,p=e.work.sites.find(q=>q.kind==='lights');e.teleport(p.x,0);
+          const a=e.work.shadow;g.player.yaw=Math.atan2(p.x-a[0],-a[2]);g.player.pitch=-.15;}""")
+        page.wait_for_timeout(550)
+        check("moving shadow",value("w.shadow")!=p0)
+        page.screenshot(path=out+"/breaker-shadow.png")
+        value("e.collectNow(w.objective)")
+        page.wait_for_selector(".ce-ov")
+        held=value("w.state.left")
+        page.wait_for_timeout(480)
+        check("trait offer suspends lights",value("w.state.left")==held and not value("w.active"))
+        page.locator(".ce-card").first.tap()
+        wait("w.active")
+        check("one reward and route moved on",value("e.run.papers===1 && e.run.picked.length===1 && !e.run.collected.includes(e.layout.objectives[w.objective]?.objectiveId)"))
+        wait("!w.state.kind")
+        check("lights returned to prior level",value("w.lit===0&&!w.moving"))
+        chase();place("listen");use.wait_for(state="visible")
+        hide=page.locator("#ccHide")
+        hide.wait_for(state="visible")
+        a=use.bounding_box();b=hide.bounding_box()
+        check("independent listen and hide targets",a["x"]+a["width"]<=b["x"],[a,b])
+        page.keyboard.press("q")
+        wait("w.state.kind==='listen'")
+        value("e.teleport(1,0)")
+        wait("!w.state.kind")
+        check("moving cancels before reward",value("w.state.used===3"))
+        action("listen");wait("w.state.kind==='breath'")
+        check("breath tells direction before entry",bool(page.locator('#ccEncounter').inner_text()))
+        page.screenshot(path=out+"/breath.png")
+        hide.tap()
+        wait("e.locker.state.mode==='HIDDEN'")
+        held=value("w.state.left")
+        check("no simultaneous pursuit",value("!w.active&&!w.goal&&!w.moving"))
+        page.wait_for_timeout(600)
+        check("locker freezes the breath cue",value("w.state.left")==held)
+        page.screenshot(path=out+"/held.png")
+        # The existing encounter runs unmodified. Move its pursuer along
+        # the validated route by setting the existing probe near the door.
+        point=value("e.locker.list.find(l=>l.id===e.locker.state.lockerId).inspect")
+        chase(*point)
+        wait("e.locker.encounter?.stage==='INSPECT'")
+        check("real inspection wins",value("!w.active && !w.goal"))
+        wait("e.locker.encounter?.stage==='DONE' && document.querySelector('#ccHide').dataset.state!=='wait'")
+        hide.tap();wait("e.locker.state.mode==='PLAYING' && w.active")
+        check("safe exit, no bonus paper or free heart",value("e.run.papers===1 && e.run.picked.length===1 && e.run.encounters.used===7"))
+        q=value("e.run.quarters")
+        value("e.capture()")
+        check("damage clears timers and preserves spent actions",value("e.run.quarters") == q-4 and value("!w.state.kind&&w.state.used===7"))
+        check("no encounter page errors",not errs,errs[:4])
+        c.close()
+
+    if "--only-base" not in sys.argv:
+        rehearsal()
+    if "--only-choices" in sys.argv:
+        browser.close()
+        raise SystemExit(0 if all(r[1] for r in results) else 1)
 
     # ---- the finite story is untouched: ?app=1&mode=endless is ignored, tone stays public, no endless store is created
     c = ctx(False); page = c.new_page(); errs = []
@@ -52,7 +194,7 @@ with sync_playwright() as p:
     page.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     page.on('response', lambda r: errs.append('404 ' + r.url) if r.status == 404 else None)
     page.goto(base + '/apps/corgi/'); page.wait_for_selector('#menu:not([hidden])', timeout=60000)
-    check('standalone: gate removed, menu has Start + Settings', page.locator('#gate').count() == 0 and page.locator('#start').is_visible() and page.locator('#open-settings').is_visible())
+    check('standalone: gate removed, menu has Start + Settings', page.locator('#gate').count() == 0 and page.locator('#start').is_visible() and page.locator('[data-go="0"]').is_visible())
     page.wait_for_timeout(1500); page.screenshot(path=f'{out}/2-menu.png')
     page.click('#start'); page.wait_for_function('window.__corgi && window.__corgi.endless', timeout=60000)
     page.wait_for_timeout(2500)
@@ -128,10 +270,14 @@ with sync_playwright() as p:
     json.dump(resources, open(f'{out}/resources.json', 'w'), indent=1)
 
     # ---- capture loses 4 quarters; running out ends the run
+    def wait_for_rest():
+        page.wait_for_function("()=>performance.now()>__corgi.endless.protectUntil()&&!__corgi.endless.scare.showing")
+    wait_for_rest()
     q0 = ES('e.run.quarters'); ES('e.capture()'); page.wait_for_timeout(1400)
     check('capture loses one heart (4 quarters)', ES('e.run.quarters') == q0 - 4 or ES('e.run.status') == 'over', ES('e.run.quarters'))
     for _ in range(q0 // 4 + 1):
         if ES('e.run.status') == 'over': break
+        wait_for_rest()
         ES('e.capture()'); page.wait_for_timeout(900)
     check('last heart ends the run', ES('e.run.status') == 'over' and page.locator('.ce-ov').count() == 1)
     page.screenshot(path=f'{out}/9-run-over.png')
@@ -141,20 +287,26 @@ with sync_playwright() as p:
     check('best section survives the run', page.evaluate("JSON.parse(localStorage.getItem('corgi-endless-v2')).best.section") >= 2)
 
     # ---- settings + wall
-    page.click('#back'); page.wait_for_selector('#menu:not([hidden])'); page.click('#open-settings')
+    page.click('#back'); page.wait_for_selector('#menu:not([hidden])'); page.click('[data-go="0"]')
     page.wait_for_selector('#sound'); page.screenshot(path=f'{out}/6-settings.png')
     check('settings: sound, look, reset run, wall', all(page.locator(s).count() == 1 for s in ['#sound', '#look', '#reset-run', '#open-wall']))
     page.click('#sound'); check('sound toggle persists', page.evaluate("JSON.parse(localStorage.getItem('corgi-endless-v2')).settings.sound") is False)
     page.click('#open-wall'); page.wait_for_selector('.wall'); page.screenshot(path=f'{out}/7-wall.png')
     check('wall shows ten pages', page.locator('.wall-page').count() == 10)
     page.click('.wall .alt')
+    page.click('#reset-run')
+    check('cannot reset a paused run', page.evaluate("!!JSON.parse(localStorage.getItem('corgi-endless-v2')).run") and
+          'paused' in page.locator('#reset-run-note').inner_text())
+    # Reopening from disk gives a saved, unmounted run that may be reset.
+    page.reload();page.wait_for_selector('#menu:not([hidden])', timeout=60000)
+    page.click('[data-go="0"]')
     page.on('dialog', lambda d: d.accept())
     page.click('#reset-run'); page.wait_for_timeout(300)
     after = page.evaluate("JSON.parse(localStorage.getItem('corgi-endless-v2'))")
     check('reset run clears only the run', after['run'] is None and after['best']['section'] >= 2)
     check('no page errors', not [e for e in errs if 'favicon' not in e], errs[:5])
     # ---- look sensitivity really scales the drag
-    page.click('#close-settings'); 
+    page.click('.np-settings [data-go="1"]')
     def drag_yaw(look):
         page.evaluate("(v) => { const s = JSON.parse(localStorage.getItem('corgi-endless-v2')); s.settings.look = v; localStorage.setItem('corgi-endless-v2', JSON.stringify(s)); }", look)
         page.click('#start'); page.wait_for_function('window.__corgi && window.__corgi.endless', timeout=60000); page.wait_for_timeout(1500)

@@ -923,9 +923,14 @@
       "bytes": 1403
     },
     {
+      "url": "/tv/channels/corgi-encounters.mjs",
+      "revision": "7ea657f78e09b4a56bd9c182372fdaef5e3e8214",
+      "bytes": 3983
+    },
+    {
       "url": "/tv/channels/corgi-endless.mjs",
-      "revision": "72e239ceadfbaa3542779500aee23ddbc54902e8",
-      "bytes": 45423
+      "revision": "e205e1ee8c939306622998e6e8b8708712c9d80f",
+      "bytes": 45752
     },
     {
       "url": "/tv/channels/corgi-hearts.mjs",
@@ -944,8 +949,8 @@
     },
     {
       "url": "/tv/channels/corgi-scare.mjs",
-      "revision": "761b73a41764e006066fa6478ed94c73e7ee2df7",
-      "bytes": 23247
+      "revision": "e0616b86d5001ba18f593368ddc9f1b940f5a22a",
+      "bytes": 23774
     },
     {
       "url": "/tv/channels/corgi-school.mjs",
@@ -954,8 +959,8 @@
     },
     {
       "url": "/tv/channels/corgi.js",
-      "revision": "20d26f9b349dd363b8ce191171cdd4a86e8aef05",
-      "bytes": 280415
+      "revision": "5ba199efe19cc7c5dd7bb025f63b597066ffccd9",
+      "bytes": 296886
     },
     {
       "url": "/tv/channels/fuel-label.mjs",
@@ -1136,5 +1141,5 @@
   "fontStyles": [
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap"
   ],
-  "version": "747827ec536d14a63a1c"
+  "version": "7122f8735ac41ace20f4"
 }

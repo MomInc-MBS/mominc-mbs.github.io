@@ -1,3 +1,4 @@
+import * as EN from './corgi-encounters.mjs';
 // Cortisol Corgi Endless: pure rules (no DOM, no three.js) so node can sweep them.
 // Layout vocabulary is the existing school's: a main corridor along +x (z in +-1.2 clear), and per area one
 // dead-end branch plus one two-mouth loop around a solid pillar (same topology as corgi.js genArea),
@@ -448,7 +449,7 @@ export const emptyStore = () => ({ v: STORE_V, best: { section: 0, traits: empty
 // genVersion = layout generator of the CURRENT section; nextGenVersion = what the next section (and a new run) uses.
 export function newRun(seed) {
   return { v: STORE_V, seed: seed >>> 0, genVersion: GEN_VERSION, nextGenVersion: GEN_VERSION, section: 1, status: 'active', quarters: BASE_QUARTERS, traits: emptyTraits(),
-    collected: [], papers: 0, offerIdx: 0, pendingOffer: null, picked: [], healed: [] };
+    collected: [], papers: 0, offerIdx: 0, pendingOffer: null, picked: [], healed: [], encounters: EN.blank(1) };
 }
 export const maxQuarters = run => perkEffects(run.traits).maxQuarters;
 const discovered = (run, id) => count(run.traits && run.traits[id]) > 0;
@@ -485,12 +486,14 @@ export function awardHealing(run, awardId) {
 // capture: four quarter-hearts; at zero the run ends and run powers clear (bests live in the store)
 export function capture(run) {
   const quarters = Math.max(0, run.quarters - CAPTURE_QUARTERS);
-  return quarters > 0 ? { ...run, quarters } : { ...run, quarters: 0, status: 'over', traits: emptyTraits(), pendingOffer: null };
+  const encounters=EN.normalise(run.encounters,run.section,!quarters);
+  EN.interrupt(encounters);
+  return quarters > 0 ? { ...run, quarters, encounters } : { ...run, quarters: 0, status: 'over', traits: emptyTraits(), pendingOffer: null, encounters };
 }
 // accepted exit transition: exactly one new section; the generator queued for the next section becomes current
 export function nextSection(run, store) {
   const section = run.section + 1;
-  return { run: { ...run, section, collected: [], picked: [], genVersion: run.nextGenVersion || GEN_VERSION, nextGenVersion: GEN_VERSION }, best: store ? { ...store.best, section: Math.max(count(store.best.section), section) } : null };
+  return { run: { ...run, section, encounters: EN.blank(section), collected: [], picked: [], genVersion: run.nextGenVersion || GEN_VERSION, nextGenVersion: GEN_VERSION }, best: store ? { ...store.best, section: Math.max(count(store.best.section), section) } : null };
 }
 
 // ---------- storage (tolerant of absence and garbage) + v1 -> v2 migration
@@ -525,6 +528,7 @@ export function migrateV1(raw) {
       quarters: over ? 0 : Math.min(max, Math.max(1, count(r.hearts) * CAPTURE_QUARTERS)), traits, collected: Array.isArray(r.collected) ? r.collected.slice(0, 64) : [],
       papers: count(r.papers), offerIdx: count(r.offerIdx), pendingOffer: null, picked: [] };
     if (!over) run.pendingOffer = cleanOffer(r.pendingOffer, run);             // pendingMilestone / ms (rank-5, full-clear) are dropped: they commit nothing and duplicate no paper
+    run.encounters=EN.blank(run.section);
     out.run = run;
   }
   return out;
@@ -537,6 +541,7 @@ function cleanRun(r) {
     pendingOffer: null, picked: Array.isArray(r.picked) ? r.picked.filter(x => typeof x === 'string').slice(0, 8) : [],
     healed: Array.isArray(r.healed) ? r.healed.filter(x => typeof x === 'string').slice(-HEALED_KEEP) : [] };
   if (!over) run.pendingOffer = cleanOffer(r.pendingOffer, run);
+  run.encounters=EN.normalise(r.encounters,run.section,over);
   const sc = r.scare;   // corner-scare scheduler state: copied field by field, validated again by corgi-scare.mjs on restore
   if (!over && sc && typeof sc === 'object') run.scare = { v: sc.v, phase: sc.phase, remaining: sc.remaining, rng: sc.rng, last: sc.last };
   return run;

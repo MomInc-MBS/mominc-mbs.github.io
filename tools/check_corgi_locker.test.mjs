@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import * as W from '../tv/channels/corgi-encounters.mjs';
 import * as E from '../tv/channels/corgi-endless.mjs';
 import * as K from '../tv/channels/corgi-locker.mjs';
 
@@ -245,4 +246,18 @@ test('A10/A14 reach at speed: spacing follows chaserSpeed; from the worst point 
     }
     assert.ok(hidden && !caught, `section ${sec} seed ${seed}: widest stretch ${gap.toFixed(2)}, pursuer ${vc.toFixed(2)} u/s`);
   }
+});
+
+test('the breath choice does not move any bank, close an exit or create a second locker inspection',()=>{
+  const {L,lockers}=withLockers(E.genEndlessSection(7419,3,2));
+  const before=JSON.stringify(lockers);
+  const choice=W.fixtures(L,lockers,E.clearSeg).find(p=>p.kind==='listen');
+  const l=lockers.find(q=>q.id===choice.locker),p=K.newPlayerLock(),s=W.blank(3);
+  assert.ok(W.start(s,'listen'));
+  const options={alive:true,section:3,locker:l,x:l.entry[0],z:l.entry[1],rects:L.collisionRects};
+  assert.ok(K.canEnter(p,options));
+  W.interrupt(s);
+  assert.equal(K.enter(p,l,{}).mode,'ENTERING');
+  assert.ok(K.canExit(null,l,L.chaserSpawn,L.collisionRects));
+  assert.equal(JSON.stringify(lockers),before);
 });

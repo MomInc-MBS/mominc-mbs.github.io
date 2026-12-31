@@ -66,6 +66,7 @@ import * as EL from "./corgi-endless.mjs";
 import * as SC from "./corgi-scare.mjs";
 import * as LK from "./corgi-locker.mjs";
 import * as SH from "./corgi-school.mjs";
+import * as EN from "./corgi-encounters.mjs";
 
 const THREE_URL = "/tv/assets/armie-intro/vendor/three.module.js";
 
@@ -1282,7 +1283,7 @@ export default {
           }
         }
         function disposeLevel() {
-          schoolClear();
+          schoolClear();workClear();
           deskLamps.length=schoolLamps.length=0;
           levelGroup.traverse(o => {
             if (o.geometry) levelExtras.add(o.geometry);
@@ -1895,7 +1896,7 @@ export default {
           }
           player.x = 1.0; player.z = 0; player.yaw = -Math.PI / 2; player.pitch = 0;
           if (!ENDLESS && MODE==="public" && LEVELS[idx].handAuthored)schoolBuild();
-          if (ENDLESS) { protect(); scare.step(player.x, player.z, true); }
+          if (ENDLESS) { workBuild();protect(); scare.step(player.x, player.z, true); }
           // 2026-10-03: in the dark school this opener is the monster's ONLY introduction now (no ambient haunts follow
           // it), so if the dog is still on the wake screen when it fires it waits, rather than being skipped as before.
           (function () { const dx = DOOR_X, builtLevel = levelGroup, dark = !!LEVELS[idx].handAuthored; const opener = () => {
@@ -1949,7 +1950,11 @@ export default {
             if(signal.hold)return;
             if(signal.alert)c.nextSniffAt=Math.max(c.nextSniffAt,now+350);
           }
-          const goal = ENDLESS ? lockerGoal() : signal?.x!=null?signal:null;   // a locker encounter (or a hidden dog) steers him; the dog is not a target then
+          const goal = ENDLESS ? (lockerGoal()||work?.goal) : signal?.x!=null?signal:null;
+          if(ENDLESS&&work?.active&&run.encounters.kind==='alert'){
+            c.sniffing=false;c.nextSniffAt=Math.max(c.nextSniffAt,now+350);
+          }
+          if(goal?.decoy)c.sniffing=false;   // a locker encounter (or a hidden dog) steers him; the dog is not a target then
           if (goal) centered = false;                   // watching through the slit never freezes a committed inspection/pass
           if (goal && goal.hold) { if (!goal.patrol) lockerInspect(now, dt); else c.sniffing = false; return; }
           if (centered) {   // watched dead-on: he freezes and stares (pose is held by poseCrawl)
@@ -1964,7 +1969,7 @@ export default {
           const cdx = (goal ? goal.x : player.x) - mp.x, cdz = (goal ? goal.z : player.z) - mp.z, cd = Math.hypot(cdx, cdz) || 1;
           if (!goal && cd < 0.45) return;
           const step = c.speed * dt, x0 = mp.x, z0 = mp.z;
-          if (ENDLESS) { endlessMove(mp, step, goal); if (goal) lockerStep([x0, z0], [mp.x, mp.z], dt); }
+          if (ENDLESS) { endlessMove(mp, step, goal); if (goal&&!goal.decoy) lockerStep([x0, z0], [mp.x, mp.z], dt); }
           else {
           // same per-axis slide as the player: each axis tested against the frame-START position, never chained
           const nx = x0 + cdx / cd * step; if (!monsterBlocked(nx, z0)) mp.x = nx;
@@ -2325,6 +2330,7 @@ export default {
           return best;
         }
         function lobbyUse() {
+          if(ENDLESS){workChoose();return;}
           if(school){chooseSchool();return;}
           const now=performance.now(),t=lobbyPick(-Math.sin(player.yaw),-Math.cos(player.yaw));
           if (!t || now < lobbyBusy) return;
@@ -2353,6 +2359,7 @@ export default {
         ctx.on(useBtn, "pointerdown", e => e.stopPropagation());
         ctx.on(useBtn, "click", lobbyUse);
         function lobbyTick(lookFx, lookFz) {
+          if(ENDLESS){actionDisplay();return;}
           if(school){schoolPrompt();return;}
           lobbyTarget = lobbyPick(lookFx, lookFz);
           const show = !!lobbyTarget;
@@ -2380,7 +2387,7 @@ export default {
         const holds = new Set(); let heldAt = 0;
         function holdGame(why) {
           if (!ENDLESS || holds.has(why)) return; holds.add(why); if (holds.size > 1) return;
-          heldAt = performance.now(); appPaused = true; audioHeld = true; stopInput(); scare.suspend();scare.pauseVisual(true); scareGate = false;
+          workHold();heldAt = performance.now(); appPaused = true; audioHeld = true; stopInput(); scare.suspend();scare.pauseVisual(true); scareGate = false;
           try { musicAudio?.suspend(); } catch { /* closed */ } persistRun();
         }
         function releaseGame(why) {
@@ -2395,6 +2402,299 @@ export default {
           last=performance.now();
           queueFrame();
         }
+        // Static printed faces, bounded pooled silhouettes and the existing
+        // hall lights. The same objects are reused until the section unloads.
+        let work=null;
+        const workLamps=[];
+        function workCard(kind){
+          return inkCard(240,272,g=>{
+            const listen=kind==='listen',copy=kind==='copy';
+            const ink='#241519',bone='#e8d4b1',red='#9f211a';
+            g.fillStyle=ink;g.fillRect(0,0,240,272);
+            g.fillStyle=copy?'#857462':listen?'#425055':'#ab844b';g.fillRect(5,6,230,260);
+            g.fillStyle='#251c1d';g.fillRect(13,14,214,43);
+            g.fillStyle=bone;g.font='900 25px Georgia';g.textAlign='center';
+            g.fillText(copy?'DUPLICATE':listen?'BREATHE':'FUSE  /  13',120,44,204);
+            for(let i=0;i<14;i++)strokeInk(g,'#30212261',1,13,65+i*11,227,64+i*11);
+            if(copy){
+              g.fillStyle=ink;g.fillRect(17,80,206,104);
+              g.fillStyle=bone;g.fillRect(42,94,156,107);
+              for(let i=0;i<7;i++)strokeInk(g,'#7a5a45',1.5,54,124+i*12,185,116+i*12);
+              g.save();g.translate(78,100);g.scale(.75,.78);handInk(g);g.restore();
+              g.fillStyle=red;g.fillRect(30,66,96,7);
+              for(const x of [159,181,203])inkOval(g,bone,x,69,5,5);
+            }else if(listen){
+              for(let j=0;j<4;j++){
+                const y=82+j*34;
+                strokeInk(g,ink,20,32,y,208,y);
+                strokeInk(g,'#857364',4,34,y+7,209,y+7);
+              }
+              inkOval(g,'#d1a682',130,116,28,8);inkOval(g,ink,134,115,8,9);
+              inkOval(g,'#ffe29a',131,113,2,3);
+              for(const x of [61,78,90,178,194]){
+                strokeInk(g,'#c59868',9,x,152,x-4,169);strokeInk(g,ink,2,x,153,x-4,159);
+              }
+            }else{
+              for(const x of [35,58,81,159,182,205]){
+                strokeInk(g,ink,10,x,86,x,185);
+                strokeInk(g,red,6,x,88,x,125);
+              }
+              strokeInk(g,ink,33,120,95,120,176);
+              strokeInk(g,bone,12,96,174,140,174);
+              strokeInk(g,'#f8d178',6,123,80,109,109,129,103,119,134);
+              for(const x of [28,52,76,151,178,206])strokeInk(g,'#482021',3,x,182,x+8,193+x%18);
+            }
+            g.fillStyle=ink;g.fillRect(10,217,220,42);g.fillStyle=bone;
+            g.font='800 18px sans-serif';
+            g.fillText(copy?'A DECOY. THEN YOU.':listen?'LISTEN BEFORE HIDING':'LIGHTS WAKE IT',120,243,207);
+          });
+        }
+        function workBuild(){
+          const sites=EN.fixtures(ES,lockers,EL.clearSeg);
+          const s=run.encounters=EN.normalise(run.encounters,run.section,run.status!=='active');
+          const root=new THREE.Group();root.name='workday-choices';levelGroup.add(root);
+          const devices=sites.map(p=>{
+            const booth=mountedProp(p),narrow=p.kind==='listen',w=narrow?.46:.78;
+            root.add(booth);
+            const box=new THREE.Mesh(new THREE.BoxGeometry(w,w*1.15,.073),caseMat);
+            box.position.set(0,.66,0);booth.add(box);
+            const face=card(booth,workCard(p.kind),w,w*1.14,0,.66,.044);
+            const flap=card(booth,inkCard(184,70,g=>{
+              if(narrow){
+                for(let k=0;k<3;k++)strokeInk(g,'#fcf6d3',4,53+38*k,61,46+38*k,40,58+38*k,14);
+                return;
+              }
+              g.fillStyle='#d8af87';g.beginPath();g.moveTo(7,1);g.lineTo(177,1);
+              for(let i=0;i<36;i++)g.lineTo(177-i*5,46+13*Math.sin(i*18.7)+9*Math.cos(i*3.1));
+              g.fill();
+              for(let i=0;i<5;i++)strokeInk(g,'#75201e',1.8,15,11+7*i,80+i*19,9+7*i);
+            }),w*.89,w*.39,0,narrow?.32:.16,.059);
+            const teeth=card(booth,inkCard(234,78,g=>{
+              inkOval(g,'#1d0b08',117,36,108,33);
+              for(let i=0;i<19;i++){
+                const x=26+i*10,y=20-5*Math.sin(i*.23);
+                strokeInk(g,'#d5bc89',6,x,y,x+4*Math.sin(i*9),37+7*Math.cos(i*1.4));
+                strokeInk(g,'#ae7351',5,x-3,51,x-6,45+4*Math.sin(i*9));
+              }
+            }),w,w*.37,0,.49,.081);
+            teeth.visible=false;
+            return {p,booth,face,flap,teeth};
+          });
+          const moving=new THREE.Group();root.add(moving);moving.visible=false;
+          const copy=card(moving,schoolNote('COPY NO. 2','NOT THE DOG','bell'),.44,.33,0,.22,0);
+          copy.material.side=THREE.DoubleSide;
+          const beast=card(moving,inkCard(256,128,crawlerInk),1.62,.94,0,WALL_H-.045,0);
+          beast.material.side=THREE.DoubleSide;
+          const shadow=card(moving,inkCard(256,128,crawlerInk),1.87,1.11,0,.017,0);
+          shadow.material.color.setHex(0x331616);
+          const strip=inkCard(128,64,g=>{
+            g.fillStyle='#dfbd83';g.fillRect(4,4,120,56);g.fillStyle='#fff8d3';g.fillRect(8,10,112,42);
+            strokeInk(g,'#70241e',5,46,44,64,19,82,44);
+          });
+          const guides=Array.from({length:8},(_,i)=>{
+            const o=card(moving,strip,.76,.28,0,i%2?.012:WALL_H-.025,0);o.material.side=THREE.DoubleSide;return o;
+          });
+          work={sites,devices,root,moving,copy,beast,shadow,guides,strip,clock:0,lit:0,phase:null,path:null,
+            inspect:0,near:false,beat:0,aim:null,objective:null,active:false,goal:null};
+          if(s.kind==='lights')plotStrip();
+          // An interrupted listen is a chance to try again, never a free
+          // result simply for reopening at the section entrance.
+          if(s.kind==='listen'){EN.interrupt(s);persistRun();}
+        }
+        function plotStrip(){
+          const used=[];
+          ES.objectives.forEach((o,i)=>{if(run.collected.includes(o.objectiveId))used.push(i);});
+          const start=work.sites.find(p=>p.kind==='lights');
+          if(!start)return;
+          const next=EL.nearestPaper(ES,start.x,0,used);
+          work.path=next?.path||EL.routePath(ES,start.x,0,...ES.doorSockets[0]);
+          work.objective=next?.index??-1;
+          for(const lamp of workLamps){
+            const base=lamp.userData.workBase;base.strip=false;
+            for(let i=1;work.path&&i<work.path.length;i++){
+              if(segPointDist(...work.path[i-1],...work.path[i],lamp.position.x,lamp.position.z)<4.25){
+                base.strip=true;break;
+              }
+            }
+          }
+          if(work.path){
+            let i=0;
+            for(const bar of work.guides){
+              const a=EN.onPath(work.path,(++i-.5)/work.guides.length,bar.position);
+              bar.rotation.set(-Math.PI/2,0,a);
+            }
+          }
+        }
+        function relight(amount){
+          if(!work||amount===work.lit)return;
+          work.lit=amount;
+          for(const lamp of workLamps){
+            const g=lamp.userData.workBase;
+            const gain=g.strip?amount:0;
+            lightAt(lamp,g.i+gain*(ES.dark?1.7:.9));
+            lamp.distance=g.r+gain*Math.max(0,6-g.r);
+          }
+        }
+        function workBlocked(now){
+          return !work||!hunting()||document.hidden||scareShowing||caught||transitioning||overlayOpen||
+            run.status!=='active'||!!run.pendingOffer||now<protectUntil||deskRead.phase!=='idle'||
+            cc.hasAttribute('data-reading')||lk.mode!=='PLAYING'||!!(enc&&enc.stage!=='DONE');
+        }
+        function workPick(){
+          if(!work||!canDecide())return null;
+          return SH.faceStation(work.sites,player.x,player.z,-Math.sin(player.yaw),-Math.cos(player.yaw),canSeeProp,1.85);
+        }
+        function listenHere(p){
+          return p?.kind==='listen'&&LK.lockerNear(lockers,player.x,player.z)?.id===p.locker;
+        }
+        function workSound(frequency,duration,volume){
+          if(!style.quiet&&store.settings.sound&&!quiet()){
+            noiseBurst(musicAudio.currentTime,duration,'bandpass',frequency,1.3,volume,musicAudio.destination);
+          }
+        }
+        function workChoose(){
+          if(workBlocked(performance.now()))return;
+          const p=workPick(),s=run.encounters;
+          if(!p||!EN.ready(s,p.kind)||p.kind==='listen'&&!listenHere(p))return;
+          if(p.kind==='copy'){
+            if(!monster.visible||!chase.active){cue('▤ Wait for the footsteps.');return;}
+            const [tx,tz]=p.branch.at(-1);
+            if(!EL.routePath(ES,monster.position.x,monster.position.z,tx,tz)){
+              cue('▤ He needs a clear path. Wait for him to turn.');return;
+            }
+          }else if(p.kind==='lights'){
+            plotStrip();
+            if(!work.path){cue('ϟ The circuit has gone dead.');return;}
+          }
+          if(!EN.start(s,p.kind))return;
+          persistRun();chPath=null;
+          if(p.kind==='copy'){
+            workSound(1160,.36,.035);cue('▤ A paper double. He’ll follow it, then hunt without stopping.',3);
+          }else if(p.kind==='lights'){
+            workSound(345,.44,.03);cue('ϟ Follow the shadow. You woke something above you.',3);
+          }else{
+            workSound(510,.25,.026);cue('≋ Listen at the vent. Stay close or move away to cancel.',2.4);
+          }
+          useBtn.hidden=true;
+        }
+        function workInput(key){
+          // HIDE/EXIT always owns E when available. Listening is optional
+          // and cannot delay entry or sidestep the real inspection.
+          if(key==='q'){workChoose();return;}
+          if(lk.mode!=='PLAYING'||LK.lockerNear(lockers,player.x,player.z))lockerAct();
+          else workChoose();
+        }
+        function workHold(){
+          if(!work)return;
+          work.active=false;work.goal=null;work.root.visible=false;relight(0);
+          useBtn.hidden=true;contextLine();delete cc.dataset.decision;
+        }
+        function workClear(){
+          workHold();work=null;workLamps.length=0;
+        }
+        function workAdvance(now,dt){
+          if(workBlocked(now)){workHold();return;}
+          const w=work,s=run.encounters;
+          w.clock+=dt;w.active=true;w.root.visible=true;w.goal=null;
+          const p=workPick();
+          const listening=s.kind==='listen';
+          const waiting=(s.kind==='copy'||s.kind==='alert')&&(!chase.active||!monster.visible);
+          if(EN.advance(s,dt,{blocked:waiting,near:!listening||listenHere(p)})){
+            chPath=null;persistRun();
+            if(s.kind==='alert'){cue('✕ He tore up your double. He’s following you.');workSound(1600,.25,.04);}
+            if(s.kind==='breath')cue('≋ Listen for his distance and direction.');
+            if(listening&&!s.kind)cue('≋ You stepped away. The vent fell silent.');
+          }
+          if(s.kind==='copy'&&!waiting){
+            const point=w.sites.find(q=>q.kind==='copy')?.branch.at(-1);
+            if(point)w.goal={x:point[0],z:point[1],decoy:true};
+          }
+          if(s.kind==='lights'&&w.objective>=0&&run.collected.includes(ES.objectives[w.objective].objectiveId))plotStrip();
+          w.aim=p;
+        }
+        function actionDisplay(){
+          if(!work?.active||workBlocked(performance.now())){workHold();return;}
+          const w=work,s=run.encounters,p=w.aim;
+          const listen=listenHere(p);
+          const offered=p&&EN.ready(s,p.kind)&&(p.kind==='listen'?listen:hideBtn.hidden);
+          useBtn.hidden=!offered;
+          if(offered){
+            useBtn.disabled=false;
+            useBtn.classList.toggle('cc-listen',listen);
+            const label=listen?'≋ Listen [Q]':p.kind==='copy'?'▤ Decoy [E]':'ϟ Lights [E]';
+            if(useBtn.textContent!==label)useBtn.textContent=label;
+          }
+          cc.toggleAttribute('data-decision',!!offered||!!s.kind);
+          const dx=monster.position.x-player.x,dz=monster.position.z-player.z;
+          const distance=monster.visible?Math.hypot(dx,dz):Infinity;
+          const seen=distance<7&&sightClear(monster.position.x,monster.position.z);
+          const danger=SC.inspection(distance,seen);
+          w.inspect=danger.level;
+          const left=Math.ceil(s.left)+'s';
+          const label=s.kind==='copy'?'▤ Double · '+left:s.kind==='alert'?'✕ Alert · '+left:
+            s.kind==='lights'?'ϟ '+(w.objective===-1?'Exit':'Paper '+(w.objective+1))+' · '+left:
+            s.kind==='listen'?'≋ Hold still · '+left:
+            s.kind==='breath'?(distance===Infinity?'◇ No movement':SC.proximity(dx,dz,-Math.sin(player.yaw),-Math.cos(player.yaw),distance).split(' · ')[0]+' · '+Math.ceil(distance)+' m'):
+            listen?'≋ Breathing vent':offered&&w.inspect>0?danger.label:'';
+          contextLine(label);
+          let close=false;
+          for(const part of w.devices){
+            const d=Math.hypot(part.p.x-player.x,part.p.z-player.z);
+            part.booth.visible=d<5.4;
+            if(!part.booth.visible)continue;
+            const vent=part.p.kind==='listen';
+            const wear=w.inspect;
+            const moving=!REDUCED&&style.mode==='normal';
+            const wave=moving?Math.sin(w.clock*(vent?3.14:6.8)):0;
+            const playing=part.p.kind===s.kind;
+            if(d<2.6){close=true;}
+            part.face.material.opacity=playing?.96:.83;
+            part.flap.position.y=vent?.31+.04*wave:.19-.023*wear+(playing?.035*wave:0);
+            part.flap.scale.y=vent?1+.25*wave:.6+.22*wear;
+            part.flap.rotation.z=vent?0:(playing?.09:.009)*wave;
+            part.teeth.visible=wear>1&&style.mode==='normal';
+            part.teeth.scale.x=1+(wear===3?.08*wave:0);
+            part.teeth.scale.y=wear===3?1.28:.78;
+          }
+          if(close&&w.inspect&&w.beat<=w.clock){
+            w.beat=w.clock+2.5-.42*w.inspect;
+            workSound(280+280*w.inspect,.45,.009+.005*w.inspect);
+            if(!cueLeft&&w.inspect!==w.lastCue){cue(danger.label);w.lastCue=w.inspect;}
+          }
+          if(!close||!w.inspect)w.lastCue=0;
+          const lights=s.kind==='lights'&&!!w.path;
+          const decoy=s.kind==='copy'&&!!w.goal;
+          w.moving.visible=lights||decoy;
+          w.copy.visible=decoy;
+          w.beast.visible=w.shadow.visible=lights&&style.mode!=='text';
+          for(const bar of w.guides)bar.visible=lights;
+          if(decoy){
+            const copier=w.sites.find(q=>q.kind==='copy');
+            const progress=REDUCED?1:Math.min(1,(EN.LENGTH.copy-s.left)/4);
+            EN.onPath(copier.branch,progress,w.copy.position);
+            w.copy.rotation.y=Math.atan2(player.x-w.copy.position.x,player.z-w.copy.position.z);
+            w.copy.rotation.z=REDUCED?0:.22*Math.sin(w.clock*9);
+          }
+          if(lights){
+            const progress=1-s.left/EN.LENGTH.lights;
+            const opacity=Math.min(1,(1-progress)*12,progress*12);
+            relight(opacity);w.strip.opacity=opacity;
+            const a=EN.onPath(w.path,REDUCED?.36:progress,w.beast.position);
+            w.beast.rotation.set(Math.PI/2,0,-a);
+            w.shadow.position.x=w.beast.position.x;w.shadow.position.z=w.beast.position.z;
+            w.shadow.rotation.set(-Math.PI/2,0,a);
+            w.shadow.material.opacity=(style.mode==='subtle'?.30:.77)*opacity;
+            w.beast.material.opacity=opacity;
+            w.shadow.scale.x=REDUCED?1:1+.10*Math.sin(6*w.clock);
+          }else relight(0);
+        }
+        function workStatus(){
+          if(!work)return null;
+          return {sites:work.sites.map(p=>({...p})),state:{...run.encounters},active:work.active,
+            inspect:work.inspect,goal:work.goal&&{...work.goal},lit:work.lit,
+            strip:workLamps.filter(l=>l.userData.workBase.strip).length,objective:work.objective,
+            shadow:work.shadow.position.toArray(),paper:work.copy.position.toArray(),moving:work.moving.visible};
+        }
         function applySound() {   // master toggle first; the ambience slider scales only the ambience bus
           audioHeld = !store.settings.sound;
           if (!store.settings.sound) { try { musicAudio?.suspend(); } catch { /* closed */ } return; }
@@ -2407,6 +2707,7 @@ export default {
             applyComfort(store.settings);
             if(!appPaused)applySound();
           });
+          ctx.on(window,"pagehide",persistRun);
           ctx.on(cc, "cc:pause", () => holdGame("app")); ctx.on(cc, "cc:resume", () => releaseGame("app"));
           ctx.on(document, "visibilitychange", () => { if (document.hidden) holdGame("hidden"); else releaseGame("hidden"); });
         }
@@ -2480,6 +2781,8 @@ export default {
           }
           const l = LK.lockerNear(lockers, player.x, player.z);
           if (!LK.canEnter(lk, { alive: run.status === "active" && !caught, section: run.section, locker: l, x: player.x, z: player.z, rects: ES.collisionRects })) return;
+          if(run.encounters.kind==='listen'){EN.interrupt(run.encounters);persistRun();}
+          workHold();
           lockerFrom = { x: player.x, z: player.z, yaw: player.yaw, pitch: player.pitch }; curLocker = l; clearCued = null;
           lk = LK.enter(lk, l, lookId); stopInput(); player.x = l.entry[0]; player.z = l.entry[1];   // the dog's body is at the door from here on; the camera follows the sequence
           setLockerFlag("entering"); lockerSound("open"); hideBtn.hidden = true;
@@ -2647,7 +2950,7 @@ export default {
         function chaseTarget(mp, goal) {
           const now = performance.now(), tx = goal ? goal.x : player.x, tz = goal ? goal.z : player.z, key = goal ? tx + "," + tz : "";
           if (!chPath || now - chAt > 300 || key !== chKey) {
-            const p = EL.routePath(ES, mp.x, mp.z, tx, tz); if (!p && goal) lockerNavFail = true;
+            const p = EL.routePath(ES, mp.x, mp.z, tx, tz); if (!p && goal&&!goal.decoy) lockerNavFail = true;
             chPath = p || [[mp.x, mp.z], [tx, tz]]; chAt = now; chIdx = 1; chKey = key;
           }
           while (chIdx < chPath.length - 1 && Math.hypot(chPath[chIdx][0] - mp.x, chPath[chIdx][1] - mp.z) < 0.03) chIdx++;
@@ -2672,7 +2975,7 @@ export default {
           const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true })); s.name = "office-page"; s.scale.set(.42, .26, 1); return s;
         }
         function buildEndlessWorld(idx, bright) {
-          const dark = ES.dark, pal = dark ? DARK_PAL : BRIGHT_PAL, lamp = (x, z, c, i, r) => { const l = new THREE.PointLight(c, i, r); l.position.set(x, 2.3, z); levelGroup.add(l); };
+          const dark = ES.dark, pal = dark ? DARK_PAL : BRIGHT_PAL, lamp = (x, z, c, i, r) => { const l = new THREE.PointLight(c, i, r); l.position.set(x, 2.3, z); l.userData.workBase={i,r,strip:false};workLamps.push(l);levelGroup.add(l); };
           DOOR_X = ES.corridorLength;
           ES.corridorWalls.forEach(w => wallBox(...w));
           for (let lx = 4; lx <= DOOR_X - 3; lx += 10) lamp(lx, 0, bright ? 0xffffff : 0xcab6ee, bright ? 0.7 : EN_LIGHT.mainI, bright ? 9 : EN_LIGHT.mainR);   // few lights: phones pay per point light
@@ -2819,7 +3122,7 @@ export default {
         }
         function endlessCapture() {
           if (!caught && !damageOk(performance.now())) return;   // the probe path asks the same question doCapture already asked
-          run = EL.capture(run); persistRun(); paintEndHud(); stopInput();
+          workHold();run = EL.capture(run); persistRun(); paintEndHud(); stopInput();
           if (run.status === "over") { cc.dataset.caught = "true"; openOver(); return; }
           announce("Caught. " + heartText(run.quarters) + " hearts left. The papers you took stay taken.");
           ctx.timeout(() => {
@@ -2845,13 +3148,14 @@ export default {
         let grants = 0;
         function endlessApi() {   // dev hook on window.__corgi.endless, like the other probes; the ordinary UI has no way to grant perks
           return {
+            get work() {return workStatus();},
             get run() { return run; }, get layout() { return ES; }, get fx() { return fx; }, get catchRange() { return fx.catchRange; }, get chaseSpeed() { return chase.speed; },
             grant(id, n) {   // raising the max is not a refill: at most one award per grant, through the one healing function
               const grew = EL.perkEffects({ ...run.traits, [id]: n }).maxQuarters > fx.maxQuarters; run = { ...run, traits: { ...run.traits, [id]: n } }; run.quarters = Math.min(run.quarters, EL.maxQuarters(run));
               if (grew) { const a = EL.awardHealing(run, "grant:" + run.seed + ":" + run.section + ":" + (++grants)); if (a.delta) healFx = run.quarters; run = a.run; }
               applyFx(); persistRun(); paintEndHud(); },
             heal(awardId) { const a = EL.awardHealing(run, String(awardId)); if (a.delta) healFx = run.quarters; run = a.run; persistRun(); paintEndHud(); return a.delta; },
-            setSection(n) { run = { ...run, section: n, collected: [] }; persistRun(); endlessRebuild(); },
+            setSection(n) { run = { ...run, section: n, encounters: EN.blank(n), collected: [] }; persistRun(); endlessRebuild(); },
             info() { const r = renderer.info; return { geometries: r.memory.geometries, textures: r.memory.textures, programs: r.programs ? r.programs.length : 0, calls: r.render.calls, lights: levelGroup.children.filter(o => o.isLight).length, children: levelGroup.children.length }; },
             teleport(x, z) { player.x = x; player.z = z; scare.step(x, z, true); }, protectUntil: () => protectUntil,
             scare: { armNow: () => scare.armNow(), get phase() { return scare.phase; }, get showing() { return scare.showing; }, ready: scare.ready, serialize: () => scare.serialize(), get audio() { return scare.audioDebug; } },   // tests only
@@ -2984,7 +3288,12 @@ export default {
         ctx.on(window, "keydown", e => { if (!hunting() || caught) return;
           if (roomCut) { if (e.key.toLowerCase() === 'f' && roomCut.stage === 'wake') leaveCut(); return; }
           keys[e.key.toLowerCase()] = true;
-          if (e.key.toLowerCase() === "f") {if(roomCut?.stage==='wake')leaveCut();else setFlash(!flashOn);} if (e.key.toLowerCase() === "r" && !ENDLESS) showBook(); if (!e.repeat && e.key.toLowerCase() === "e") { if (ENDLESS) lockerAct(); else lobbyUse(); } });
+          if (e.key.toLowerCase() === "f") {if(roomCut?.stage==='wake')leaveCut();else setFlash(!flashOn);} if (e.key.toLowerCase() === "r" && !ENDLESS) showBook();
+          if(!e.repeat){
+            const key=e.key.toLowerCase();
+            if(ENDLESS&&(key==='e'||key==='q'))workInput(key);
+            else if(key==='e')lobbyUse();
+          } });
         ctx.on(window, "keyup", e => keys[e.key.toLowerCase()] = false);
 
         function resize() {
@@ -3175,6 +3484,7 @@ export default {
           // monsterVisibleAt is the 600ms no-spawn-kill grace, which reading the paper must not burn through.
           // This is the same freeze the watched-dead-on branch below already performs on ghost.t0.
           if (!hunting() || caught || scareShowing) {
+            if(ENDLESS)workHold();
             if (!useBtn.hidden) useBtn.hidden = true;
             if (ghost.active) ghost.t0 += dt * 1000;
             if (monster.visible) monsterVisibleAt += dt * 1000;
@@ -3327,6 +3637,7 @@ export default {
           // monster. OFFICE: slides while off-frame or at the edge, holds still when watched dead-on (this only
           // changes whether the existing slide is allowed to progress). DARK SCHOOL (handAuthored, 2026-10-03): after his
           // opening appearance he CHASES at CHASE_SPEED -- see tickChase -- and still freezes when watched dead-on.
+          if(ENDLESS)workAdvance(now,dt);
           if(school)schoolTick(dt,lookFx,lookFz);
           let monsterOnscreen = false, monsterCentered = false, monsterDist = 99;
           if (monster.visible) {
