@@ -66,3 +66,13 @@ test('applyLook sets vars once and is idempotent', () => {
   els['.cc-nose'].innerHTML = 'kept'; applyLook(root, l); assert.equal(els['.cc-nose'].innerHTML, 'kept', 'same id: no redraw');
   applyLook(root, 'animal_003'); assert.notEqual(els['.cc-nose'].innerHTML, 'kept');
 });
+
+test('comfort choices survive a look change and old saves default to system motion',async()=>{
+  const {emptyStore,cleanSettings,loadStore,saveStore}=await import('../tv/channels/corgi-endless.mjs');
+  const values=new Map();const storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+  const store=emptyStore(),prefs={scares:'text',quietStartles:true,captions:false,motion:'still',contrast:true};
+  Object.assign(store.settings,prefs,{appearance:'animal_017'});
+  saveStore(storage,store);
+  assert.deepEqual(loadStore(storage).settings,store.settings);
+  assert.deepEqual(cleanSettings({scares:'url()',quietStartles:'1',motion:[],captions:null,contrast:2}),emptyStore().settings);
+});

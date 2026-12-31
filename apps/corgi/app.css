@@ -200,3 +200,11 @@ body{background:#1a130d var(--grain);color:var(--paper)}
   #menu.np:not([hidden]) .np-sheet{animation:none}.np-closing .np-leaf[data-d="0"]{transform:none}
   .lk-prev .cc-grip,.lk-door{transition-duration:.01s}
 }
+
+/* The newspaper settings are available before the first hall is mounted. */
+#menu .cc-comfort-fields{display:grid;gap:6px}
+#menu .cc-comfort-fields label{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;font:700 16px/1.2 var(--serif)}
+#menu .cc-comfort-fields select{min-height:44px;width:114px;padding:4px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:700 15px var(--serif)}
+#menu .cc-comfort-fields select:focus-visible{outline:3px double var(--stamp);outline-offset:2px}
+#host #ccCaption{top:102px}
+#host #cc[data-high] .ce-hud,#host #cc[data-high] .ce-prompt{color:#fff;background:#090609;border-color:#fff}

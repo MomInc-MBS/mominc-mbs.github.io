@@ -184,13 +184,13 @@
     },
     {
       "url": "/apps/corgi/app.css",
-      "revision": "fd205d79d6983e0f61ed469204a1ec3d13ef7f19",
-      "bytes": 23047
+      "revision": "d16ffdd5146a41d6d66348d566b4c0f25f235eb5",
+      "bytes": 23725
     },
     {
       "url": "/apps/corgi/app.mjs",
-      "revision": "bd87a817c9e95cb775dc276a7dbe013ac3b82851",
-      "bytes": 14520
+      "revision": "7b394b4cf59cf4e366331bce4ea5e015668f4186",
+      "bytes": 15606
     },
     {
       "url": "/apps/fuel/icon-192.png",
@@ -649,8 +649,8 @@
     },
     {
       "url": "/tv/channels/corgi-endless.mjs",
-      "revision": "7c44095b523310acb6dcf87994735f4b361916e1",
-      "bytes": 45221
+      "revision": "72e239ceadfbaa3542779500aee23ddbc54902e8",
+      "bytes": 45423
     },
     {
       "url": "/tv/channels/corgi-hearts.mjs",
@@ -669,13 +669,13 @@
     },
     {
       "url": "/tv/channels/corgi-scare.mjs",
-      "revision": "eca24e1a1fa6b812593c97e8fc46a0fd90127c3e",
-      "bytes": 20216
+      "revision": "761b73a41764e006066fa6478ed94c73e7ee2df7",
+      "bytes": 23247
     },
     {
       "url": "/tv/channels/corgi.js",
-      "revision": "8f580aac63460e624c51307c4db1e9425dadb3a2",
-      "bytes": 261412
+      "revision": "8c84ae9898413f9adc592375a006a5a7c7dc8497",
+      "bytes": 265420
     },
     {
       "url": "/tv/channels/fuel-label.mjs",
@@ -857,5 +857,5 @@
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Pacifico&family=Special+Elite&display=swap",
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap"
   ],
-  "version": "7504983ccafd52e4c653"
+  "version": "80e711ff1e6afe508190"
 }

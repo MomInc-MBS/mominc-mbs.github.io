@@ -89,8 +89,42 @@ export function createCrossingDetector(thresholds = [], hyst = HYST) {
 }
 
 // ---------- overlay: one page + animated grain/scan (low-contrast, never full-screen white/black flashing)
+export function proximity(dx,dz,fx,fz,distance) {
+  const front=dx*fx+dz*fz,side=dz*fx-dx*fz;
+  const direction=Math.abs(front)>=Math.abs(side)?(front>0?'▲ Ahead':'▼ Behind'):(side>0?'▶ Right':'◀ Left');
+  return direction+(distance<2.5?' · Teeth snapping':' · Scraping footsteps');
+}
+
+export function presentation(settings={}, systemMotion=false) {
+  const reduced=settings.motion==='still'||(settings.motion!=='full'&&systemMotion);
+  const mode=['subtle','text'].includes(settings.scares)?settings.scares:'normal';
+  return {reduced,mode,captions:settings.captions!==false,quiet:!!settings.quietStartles||mode!=='normal'};
+}
+
+// Both hall settings surfaces use real form controls and the same values.
+export function comfortFields(settings, change) {
+  const group=document.createElement('div');group.className='cc-comfort-fields';
+  const choice=(id,title,entries)=>{
+    const label=document.createElement('label'),select=document.createElement('select');
+    label.textContent=title;
+    select.dataset.comfort=id;
+    for(const [value,text] of entries)select.add(new Option(text,value));
+    select.value=String(settings[id]);
+    select.onchange=()=>change(id,entries[select.selectedIndex][0]);
+    label.append(select);group.append(label);
+  };
+  const toggle=[[true,'On'],[false,'Off']];
+  choice('scares','Scare intensity',[['normal','Full'],['subtle','Dimmed'],['text','Text only']]);
+  choice('quietStartles','Quiet startles',toggle);
+  choice('motion','Motion',[['system','System'],['still','Reduced'],['full','Full']]);
+  choice('captions','Sound captions',toggle);
+  choice('contrast','High contrast cues',toggle);
+  return group;
+}
+
 export function createOverlay({ document: doc = globalThis.document, reducedMotion = false, setTimeout: st = globalThis.setTimeout.bind(globalThis), clearTimeout: ct = globalThis.clearTimeout.bind(globalThis) } = {}) {
-  let root, img, grain, gctx, idata, u32, timer, raf = 0, imgs = null;
+  let root, img, grain, caption, gctx, idata, u32, timer, raf = 0, imgs = null;
+  let moving=false, remaining=0, since=0, done=null, held=false;
   const build = () => {
     root = doc.createElement('div');
     root.setAttribute('role', 'img'); root.hidden = true;
@@ -100,24 +134,49 @@ export function createOverlay({ document: doc = globalThis.document, reducedMoti
     grain.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.32;mix-blend-mode:overlay';
     const scan = doc.createElement('div');
     scan.style.cssText = 'position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 120px rgba(0,0,0,.7)';
-    root.append(img, grain, scan); doc.body.appendChild(root);
+    caption=doc.createElement('p');
+    caption.style.cssText='position:absolute;bottom:15%;left:5%;right:5%;padding:12px;background:#1b1210;color:#ffe9bb;font:bold clamp(16px,4vw,30px)/1.3 monospace;text-align:center;letter-spacing:.08em';
+    root.append(img, grain, scan,caption); doc.body.appendChild(root);
     gctx = grain.getContext('2d'); idata = gctx.createImageData(128, 128); u32 = new Uint32Array(idata.data.buffer);
   };
   const noise = () => { for (let i = 0; i < u32.length; i++) { const g = (Math.random() * 255) | 0; u32[i] = 0xFF000000 | (g << 16) | (g << 8) | g; } gctx.putImageData(idata, 0, 0); };
   const loop = () => { noise(); raf = globalThis.requestAnimationFrame(loop); };
+  const stop = () => {ct(timer); if(raf)globalThis.cancelAnimationFrame(raf);raf=0;};
+  const hide = () => {stop();if(root){root.hidden=true;root.style.display='none';}done=null;};
+  const resume = () => {
+    since=Date.now();root.style.display='flex';
+    if(moving)loop();
+    timer=st(()=>{const finish=done;hide();finish?.();},remaining);
+  };
   return {
     // fetch + decode all pages once; resolves true when every page is usable
     preload() {
       return imgs || (imgs = Promise.all(PAGES.map(p => { const i = new globalThis.Image(); i.decoding = 'async'; i.src = p.src; return (i.decode ? i.decode() : new Promise((r, j) => { i.onload = r; i.onerror = j; })).then(() => i); })).then(l => { imgs = l; return true; }, () => false));
     },
-    show(page, ms = SHOW_MS) {
+    show(page, ms = SHOW_MS, style={}) {
       if (!root) build();
-      img.src = PAGES[page].src; root.setAttribute('aria-label', PAGES[page].caption);
-      root.hidden = false;
-      if (!reducedMotion) { noise(); raf = globalThis.requestAnimationFrame(loop); } else grain.style.display = 'none';
-      return new Promise(res => { timer = st(() => { this.hide(); res(); }, ms); });
+      const text=style.mode==='text',dim=style.mode==='subtle';
+      img.src=PAGES[page].src;img.style.display=text?'none':'block';
+      img.style.opacity=dim?'.6':'1';
+      img.style.maxWidth=dim?'62%':'100%';
+      img.style.maxHeight=dim?'62%':'100%';
+      caption.textContent=PAGES[page].caption;
+      caption.hidden=!text&&!style.captions;
+      root.setAttribute('aria-label',caption.textContent);
+      root.style.background=text||dim?'#0b0907ac':'#0b0907';
+      moving=!text&&!dim&&!(style.reduced??reducedMotion);
+      grain.style.display=moving?'block':'none';
+      root.hidden=false;remaining=ms;
+      return new Promise(resolve=>{done=resolve;if(!held)resume()});
     },
-    hide() { ct(timer); if (raf) globalThis.cancelAnimationFrame(raf); raf = 0; if (root) root.hidden = true; },
+    pause(value){
+      if(held===value)return;
+      held=value;
+      if(!done)return;
+      if(held){remaining=Math.max(0,remaining-(Date.now()-since));stop();root.style.display='none';}
+      else resume();
+    },
+    hide,
     dispose() { this.hide(); if (root) root.remove(); root = null; }
   };
 }
@@ -227,7 +286,7 @@ export function createCorgiScare({ seed = 1, state, audio, reducedMotion, onStar
   const rm = reducedMotion ?? !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const ov = createOverlay({ document: doc, reducedMotion: rm });
   if (audio) au = createAudio(audio.ctx, audio.dest, { rand: audio.rand });
-  let ready = false, showing = false;
+  let ready = false, showing = false, style=presentation({},rm);
   const readyP = ov.preload().then(ok => (ready = ok));
   return {
     ready: readyP, get phase() { return sch.phase; },
@@ -237,10 +296,16 @@ export function createCorgiScare({ seed = 1, state, audio, reducedMotion, onStar
       if (showing) return null;
       const hit = det.step(x, z, teleported); if (!hit) return null;
       const page = sch.crossing(); if (page < 0) return null;
-      showing = true; const t0 = Date.now(); if (au) au.stinger(); onStart({ page });
-      ov.show(page).then(() => { showing = false; sch.finish(); det.reset(); onEnd({ pausedMs: Date.now() - t0, recoveryMs: RECOVERY_MS }); });
+      showing = true; if (au && !style.quiet) au.stinger(); onStart({ page });
+      ov.show(page,SHOW_MS,style).then(() => {
+        showing = false; sch.finish(); det.reset();
+        // Menu and hidden holds are accounted for by the hall separately.
+        onEnd({pausedMs:SHOW_MS,recoveryMs:RECOVERY_MS});
+      });
       return hit;
     },
+    setPresentation(next) { style = next; },
+    pauseVisual(value) { ov.pause(value); },
     attachAudio(a) { if (!au && a) au = createAudio(a.ctx, a.dest, { rand: a.rand }); },    // the host's AudioContext only exists after the first gesture; rand = its own seeded stream
     setAmbience(v) { au && au.setLevel(v); }, setMuffle(m) { au && au.setMuffle(m); },
     startAmbience() { au && au.start(); },

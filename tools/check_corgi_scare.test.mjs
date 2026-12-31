@@ -1,7 +1,7 @@
 // node --test tools/check_corgi_scare.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createScheduler, createCrossingDetector, thresholdsFromLayout, createAudio, PAGES, MIN_DELAY_S, MAX_DELAY_S } from '../tv/channels/corgi-scare.mjs';
+import { presentation,proximity,createOverlay, createScheduler, createCrossingDetector, thresholdsFromLayout, createAudio, PAGES, MIN_DELAY_S, MAX_DELAY_S } from '../tv/channels/corgi-scare.mjs';
 import { genEndlessSection } from '../tv/channels/corgi-endless.mjs';
 
 const first = seed => createScheduler({ seed }).remaining;
@@ -130,4 +130,39 @@ test('run.scare survives the store round trip and junk is rejected by the schedu
   assert.deepEqual(back.scare, run.scare);
   assert.equal(createScheduler({ state: back.scare }).remaining, sc.remaining);
   assert.equal(createScheduler({ seed: 1, state: { ...back.scare, remaining: 'x' } }).phase, 'cooldown');
+});
+
+test('quiet cues and text-only scares preserve directional meaning without relying on color',()=>{
+  assert.equal(presentation({},true).reduced,true);
+  assert.equal(presentation({motion:'full'},true).reduced,false);
+  assert.equal(presentation({motion:'still'}).reduced,true);
+  for(const settings of [{quietStartles:true},{scares:'text'},{scares:'subtle'}])assert.equal(presentation(settings).quiet,true);
+  assert.equal(presentation({captions:false}).captions,false);
+  assert.match(proximity(-1,0,0,-1,3),/◀ Left/);
+  assert.match(proximity(1,0,0,-1,3),/▶ Right/);
+  assert.match(proximity(0,-1,0,-1,1),/▲ Ahead.*snapping/);
+  assert.match(proximity(0,1,0,-1,6),/▼ Behind/);
+});
+
+test('text scare has no image or animation, menu hold suspends and resumes the same drawing once',async()=>{
+  const tasks=new Map(),nodes=[];
+  let n=0;
+  const doc={body:{appendChild(){}},createElement(){
+    const node={style:{},append(){},setAttribute(){},remove(){},
+      getContext:()=>({createImageData(){return {data:new Uint8ClampedArray(8)}}})};
+    nodes.push(node);return node;
+  }};
+  const ov=createOverlay({document:doc,reducedMotion:true,
+    setTimeout:(fn,ms)=>{assert.ok(ms<=650);tasks.set(++n,fn);return n},clearTimeout:id=>tasks.delete(id)});
+  const showing=ov.show(1,650,presentation({scares:'text',captions:false}));
+  const [root,img,grain,,caption]=nodes;
+  assert.equal(img.style.display,'none');assert.equal(grain.style.display,'none');
+  assert.equal(caption.hidden,false);assert.equal(caption.textContent,PAGES[1].caption);
+  assert.equal(tasks.size,1);
+  ov.pause(true);ov.pause(true);
+  assert.equal(tasks.size,0);assert.equal(root.style.display,'none');
+  ov.pause(false);ov.pause(false);
+  assert.equal(tasks.size,1);tasks.get(n)();await showing;
+  assert.equal(root.hidden,true);assert.equal(tasks.size,0);
+  ov.dispose();
 });

@@ -444,7 +444,7 @@ export function perkEffects(traits) {
 
 // ---------- run state + offers. A run is a plain object; every function returns a new one.
 export const STORE_V = 2, STORE_KEY_V1 = 'corgi-endless-v1';
-export const emptyStore = () => ({ v: STORE_V, best: { section: 0, traits: emptyTraits() }, run: null, settings: { sound: true, look: 1, appearance: 'animal_001', ambience: 0.5 }, legacy: null });
+export const emptyStore = () => ({ v: STORE_V, best: { section: 0, traits: emptyTraits() }, run: null, settings: cleanSettings(), legacy: null });
 // genVersion = layout generator of the CURRENT section; nextGenVersion = what the next section (and a new run) uses.
 export function newRun(seed) {
   return { v: STORE_V, seed: seed >>> 0, genVersion: GEN_VERSION, nextGenVersion: GEN_VERSION, section: 1, status: 'active', quarters: BASE_QUARTERS, traits: emptyTraits(),
@@ -499,7 +499,11 @@ export function nextSection(run, store) {
 const RANK_TO_STACKS = 4;
 const amb = v => (typeof v === 'number' && Number.isFinite(v)) ? Math.min(1, Math.max(0, v)) : 0.5;
 export const cleanSettings = s => ({ sound: !s || s.sound !== false, look: Math.min(2, Math.max(0.5, Number(s && s.look) || 1)),
-  appearance: s && typeof s.appearance === 'string' && /^animal_\d{3}$/.test(s.appearance) ? s.appearance : 'animal_001', ambience: amb(s && s.ambience) });
+  appearance: s && typeof s.appearance === 'string' && /^animal_\d{3}$/.test(s.appearance) ? s.appearance : 'animal_001', ambience: amb(s && s.ambience),
+  scares: ['subtle','text'].includes(s?.scares) ? s.scares : 'normal',
+  motion: ['still','full'].includes(s?.motion) ? s.motion : 'system',
+  quietStartles: s?.quietStartles === true, captions: s?.captions !== false,
+  contrast: s?.contrast === true });
 const cleanOffer = (po, run) => {
   if (!po || typeof po.objectiveId !== 'string' || !Array.isArray(po.choices)) return null;
   const ids = [...new Set(po.choices.map(c => c && c.perk).filter(id => TRAIT_IDS.includes(id)))].slice(0, 3);

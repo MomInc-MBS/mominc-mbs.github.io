@@ -1,7 +1,8 @@
 // Installed-app host for Mom's Endless Corgi Workday (the Corgi Endless app). It mounts the SAME engine as the story (tv/channels/corgi.js)
 // and selects endless by handing it ctx.endless: no query string, story mode or URL can reach that branch.
 // No story shim, receipts, redirects or hourly reset are loaded here; the engine gets no `mbs` object at all.
-import {loadStore, saveStore, PERKS, traitIcon, nextLine} from '/tv/channels/corgi-endless.mjs';
+import {comfortFields} from '/tv/channels/corgi-scare.mjs';
+import {loadStore, saveStore, cleanSettings, PERKS, traitIcon, nextLine} from '/tv/channels/corgi-endless.mjs';
 import {LOOKS, LOOK_GROUPS, DEFAULT_LOOK, lookById, applyLook} from '/tv/channels/corgi-looks.mjs';
 
 // Same disposable registry the TV runtime hands a channel (tv/channel-runtime.js makeContext), minus the TV.
@@ -126,17 +127,38 @@ export function setupSettings({refresh}) {
   const store = () => loadStore(localStorage), write = fn => { const s = store(); fn(s); saveStore(localStorage, s); };
   const start = $('start'), back = $('back');
   let paused = false;
+  // The live game can update its save between two slider events. Queue
+  // settings deltas only. Always merge into the latest run at flush time.
+  let pending=null, timer=0;
+  function flush(){
+    clearTimeout(timer);timer=0;
+    if(!pending)return;
+    const patch=pending;pending=null;
+    write(s=>{s.settings=cleanSettings({...s.settings,...patch})});
+  }
+  function change(key,value,commit=false){
+    (pending??={})[key]=value;
+    live?.root.dispatchEvent(new CustomEvent('cc:settings',{detail:{[key]:value}}));
+    clearTimeout(timer);
+    if(commit)flush();else timer=setTimeout(flush,220);
+  }
+  window.addEventListener('pagehide',flush);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+  start.addEventListener('click',flush,true);
+  back.addEventListener('click',flush,true);
+  menu.addEventListener('click',event=>{if(event.target.closest('[data-go]'))flush()},true);
 
   // ---- Settings leaf
   const sound = el('button', 'alt'); sound.type = 'button'; sound.id = 'sound';
   const paintSound = () => { const on = store().settings.sound; sound.textContent = 'Sound: ' + (on ? 'ON' : 'OFF'); sound.setAttribute('aria-pressed', String(on)); };
-  sound.onclick = () => { write(s => { s.settings.sound = !s.settings.sound; }); paintSound(); }; paintSound();
+  sound.onclick = () => { change('sound',!store().settings.sound,true);paintSound(); }; paintSound();
   const scale = (id, label, min, max, step, value, fmt, key) => {
     const input = el('input'); input.type = 'range'; input.id = id; input.min = min; input.max = max; input.step = step; input.value = value; input.setAttribute('aria-label', label);
     const out = el('output', '', fmt(Number(input.value))); out.htmlFor = id;
     const ticks = el('div', 'np-ticks'); ticks.setAttribute('aria-hidden', 'true'); ticks.append(el('span', '', fmt(Number(min))), el('span', '', fmt(Number(max))));
     const paint = () => input.style.setProperty('--p', (input.value - min) / (max - min));
-    input.oninput = () => { write(s => { s.settings[key] = Number(input.value); }); out.textContent = fmt(Number(input.value)); paint(); };
+    input.oninput = () => { change(key, Number(input.value)); out.textContent = fmt(Number(input.value)); paint(); };
+    input.onchange=flush;
     paint();
     const row = el('div', 'np-scale'); row.append(input, out); return [row, ticks];
   };
@@ -150,7 +172,8 @@ export function setupSettings({refresh}) {
   };
   const wall = el('button', 'alt', 'Open the wall'); wall.type = 'button'; wall.id = 'open-wall'; wall.onclick = openWall;
   slot.replaceChildren(panel('Sound', sound), panel('Ambience volume', ...scale('ambience', 'Ambience volume', 0, 1, .05, ambV, v => Math.round(v * 100) + '%', 'ambience')),
-    panel('Look sensitivity', ...scale('look', 'Look sensitivity', .5, 2, .1, store().settings.look, v => v.toFixed(1) + 'x', 'look')), panel('Run', reset, note), panel('The wall', wall));
+    panel('Look sensitivity', ...scale('look', 'Look sensitivity', .5, 2, .1, store().settings.look, v => v.toFixed(1) + 'x', 'look')), panel('Sight and sound', comfortFields(store().settings,(key,value)=>change(key,value,true))),
+    panel('Run', reset, note), panel('The wall', wall));
 
   // ---- Customization leaf
   const prev = $('lk-prev'), nameEl = $('lk-name'), posEl = $('lk-pos'), noteEl = $('lk-note'), useBtn = $('lk-use'), filter = $('lk-group');

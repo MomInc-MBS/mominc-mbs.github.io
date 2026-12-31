@@ -395,6 +395,30 @@ more than one reflective surface.
   #cc[data-render-quality="mobile"] .cc-static{mix-blend-mode:normal}
 
 #cc[data-school="false"] #ccFlashBtn{display:none!important}
+#cc #ccComfort{position:absolute;z-index:102;top:44px;left:8px;min-width:72px;min-height:44px;padding:4px 7px;background:#e8d9b3;color:#261810;border:2px solid #23190c;box-shadow:2px 2px #210e0e;font:bold 13px Georgia,serif;cursor:pointer}
+#cc[data-transition] #ccComfort,#cc[data-caught] #ccComfort,#cc[data-reading] #ccComfort,#cc #ccComfort[hidden]{display:none}
+#cc #ccComfortDialog{width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 28px);overflow:auto;padding:16px;color:#21160e;border:4px double #2d1a12;background:#f3e4c1;font:16px/1.3 Georgia,serif;box-sizing:border-box}
+#cc #ccComfortDialog::backdrop{background:#090507ba}
+#ccComfortDialog h2{margin:0 0 12px;text-align:left;font:bold 22px Georgia,serif}
+#ccComfortDialog label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;margin:8px 0;font:700 16px Georgia,serif}
+#ccComfortDialog select,#ccComfortDialog button{min-height:44px;min-width:108px;max-width:100%;border:2px solid #281b12;background:#fff5d5;color:#26150b;font:bold 16px Georgia,serif;padding:4px}
+#ccComfortDialog button{background:#581628;color:#fff3d2;width:100%;margin-top:8px;cursor:pointer}
+#cc #ccComfort:focus-visible,#ccComfortDialog :focus-visible{outline:3px solid #f98c31;outline-offset:1px}
+#ccCaption{position:absolute;left:50%;transform:translateX(-50%);top:96px;z-index:10;max-width:min(82%,420px);width:max-content;margin:0;padding:6px 10px;border-left:4px solid #f0b06a;background:#1c0f0df2;color:#fff3da;text-align:center;pointer-events:none;font:700 14px/1.25 Georgia,serif;text-wrap:balance}
+#ccCaption:empty,#cc[data-transition] #ccCaption,#cc[data-caught] #ccCaption{display:none}
+#cc[data-high] :is(#ccCaption,.cc-prompt,.cc-sprint,.cc-flash,.cc-readbtn,.cc-use,#ccComfort){background:black!important;color:white!important;border:2px solid white!important}
+#cc[data-still] :is(.cc-rec i,.cc-vhs .grain,.cc-burst,.cc-jolt,.cc-paw,.cc-grip,.cc-hint){animation:none!important;transition:none!important}
+#cc[data-still] .cc-static,#cc[data-dim] .cc-burst{display:none}
+#cc[data-dim] .cc-static{opacity:.14!important}
+#cc #ccReadBtn,#cc #ccFlashBtn,#cc #ccSprintBtn{min-height:44px}
+#cc #ccFlashBtn{bottom:58px}
+#cc .cc-use:not(#ccHide){bottom:108px;min-height:44px;max-width:40%;white-space:normal}
+#cc #ccSprintBtn{bottom:92px}
+#cc #ccViewport{container-type:size}
+@container(max-height:345px){
+ #cc #ccCaption,#host #cc #ccCaption{top:5px;max-width:calc(100% - 190px);font-size:12px}
+ #cc #ccViewport .cc-hint{display:none}
+}
 
 #ccTransition button{min-height:48px;justify-self:center;padding:12px 22px;border:3px outset #d6c082;background:#b99848;color:#171116;font:bold 15px monospace;cursor:pointer}#ccTransition p{max-width:560px;margin:0 auto 22px;line-height:1.6}#cc[data-transition] #ccJoy,#cc[data-transition] #ccSprintBtn,#cc[data-transition] #ccReadBtn{visibility:hidden}
 </style>
@@ -450,6 +474,13 @@ more than one reflective surface.
       <div class="cc-vhs-vig" aria-hidden="true"></div>
       <div class="cc-burst" id="ccBurst" aria-hidden="true"></div>
       <div class="cc-prompt" id="ccPrompt" aria-hidden="true"></div>
+      <p id="ccCaption" role="status" aria-live="polite" aria-atomic="true"></p>
+      <button id="ccComfort" type="button" aria-haspopup="dialog" hidden>Settings</button>
+      <dialog id="ccComfortDialog" aria-labelledby="ccComfortTitle">
+        <h2 id="ccComfortTitle">Sight and sound</h2>
+        <div id="ccComfortFields"></div>
+        <button type="button" id="ccComfortDone">Back to the hall</button>
+      </dialog>
 
       <button type="button" class="cc-flash" id="ccFlashBtn" aria-pressed="false">FLASHLIGHT<span class="batwrap"><i id="ccBatFill" style="--bat:100"></i></span></button>
       <button type="button" class="cc-readbtn" id="ccReadBtn">READ THE PAPER</button>

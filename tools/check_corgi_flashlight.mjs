@@ -12,10 +12,13 @@ const server = http.createServer((q, r) => {
   const f = path.join(root, u);
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.writeHead(404).end();
   r.writeHead(200, {'content-type': types[path.extname(f)] || 'application/octet-stream'}).end(fs.readFileSync(f));
-}).listen(0);
+}).listen(0, '127.0.0.1');
 const b = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
 const p = await (await b.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true})).newPage();
-await p.goto(`http://localhost:${server.address().port}/__h.html`);
+await new Promise(resolve=>server.listening?resolve():server.once('listening',resolve));
+const base='http://127.0.0.1:'+server.address().port;
+await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+await p.goto(base+'/__h.html');
 await p.waitForSelector('#ccFlashBtn'); await p.waitForTimeout(4000);
 // mean luminance (0-255) of the left and right wall bands, from a screenshot decoded in-page
 const walls = async png => p.evaluate(async b64 => {
@@ -28,6 +31,19 @@ const off = await walls(await p.screenshot());
 await p.tap('#ccFlashBtn'); await p.waitForTimeout(1500);
 if (await p.getAttribute('#ccFlashBtn', 'aria-pressed') !== 'true') throw new Error('flashlight button did not turn on');
 const on = await walls(await p.screenshot());
+const {battery,after,changed,pressed}=await p.evaluate(async()=>{
+  const g=window.__corgi,e=g.endless; e.locker.pause();
+  const battery=g.battery;
+  await new Promise(resolve=>setTimeout(resolve,350));
+  const after=g.battery;
+  document.getElementById('cc').dispatchEvent(new CustomEvent('cc:settings',{detail:{motion:'still',quietStartles:true,contrast:true}}));
+  e.locker.resume();
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const changed=g.battery;
+  return {battery,after,changed,pressed:document.querySelector('#ccFlashBtn').getAttribute('aria-pressed')};
+});
+if(battery!==after||changed>=after||pressed!=='true')throw Error('flashlight pause/resume failed');
+console.log({battery,after,changed,pressed});
 await b.close(); server.close();
 const gain = on / off;
 console.log(`walls off ${off.toFixed(1)} on ${on.toFixed(1)} gain x${gain.toFixed(2)}`);

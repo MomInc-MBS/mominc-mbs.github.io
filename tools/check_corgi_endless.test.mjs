@@ -315,14 +315,14 @@ test('saved v1 sections finish on v1, the next section and new runs are v2', () 
 
 test('settings: appearance id and ambience level are sanitised, defaults fill missing fields, sound/look untouched', () => {
   const mem = new Map(), st = { getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)) };
-  assert.deepEqual(E.emptyStore().settings, { sound: true, look: 1, appearance: 'animal_001', ambience: 0.5 });
+  assert.deepEqual(E.emptyStore().settings, { sound: true, look: 1, appearance: 'animal_001', ambience: 0.5, scares: 'normal', quietStartles: false, motion: 'system', captions: true, contrast: false });
   const c = E.cleanSettings;
   assert.deepEqual(c(undefined), E.emptyStore().settings);
   assert.deepEqual([c({ appearance: 'animal_042' }).appearance, c({ appearance: 'animal_999' }).appearance], ['animal_042', 'animal_999']);   // well-formed ids kept (lookById falls back)
   for (const bad of ['animal_1', 'ANIMAL_001', 'animal_0012', ' animal_001', 7, null, {}, 'corgi']) assert.equal(c({ appearance: bad }).appearance, 'animal_001');
   assert.deepEqual([0, 0.3, 1, 2, -1, NaN, '0.7', null, Infinity].map(a => c({ ambience: a }).ambience), [0, 0.3, 1, 1, 0, 0.5, 0.5, 0.5, 0.5]);
   mem.set(E.STORE_KEY, JSON.stringify({ v: 2, best: { section: 1 }, run: null, settings: { sound: false, look: 1.5 } }));   // an old v2 save without the new fields
-  assert.deepEqual(E.loadStore(st).settings, { sound: false, look: 1.5, appearance: 'animal_001', ambience: 0.5 });
+  assert.deepEqual(E.loadStore(st).settings, { sound: false, look: 1.5, appearance: 'animal_001', ambience: 0.5, scares: 'normal', quietStartles: false, motion: 'system', captions: true, contrast: false });
   const s = E.emptyStore(); s.settings.appearance = 'animal_017'; s.settings.ambience = 0.2; E.saveStore(st, s);
   assert.deepEqual([E.loadStore(st).settings.appearance, E.loadStore(st).settings.ambience], ['animal_017', 0.2]);
 });

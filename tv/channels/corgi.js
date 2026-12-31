@@ -788,7 +788,7 @@ export default {
     let musicAudio=null,musicBeat=0,alarmAt=-10;
     const quiet=()=>!musicAudio||audioHeld;   // audioHeld: an ENDLESS pause; nothing may queue on a held context
     function musicTone(hz,duration,level,type='sine'){if(quiet())return;const t=musicAudio.currentTime,o=musicAudio.createOscillator(),g=musicAudio.createGain();o.type=type;o.frequency.value=hz;g.gain.setValueAtTime(level,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g).connect(musicAudio.destination);o.start();o.stop(t+duration);o.onended=()=>{o.disconnect();g.disconnect();};}
-    function alarmSound(){if(quiet()||musicAudio.currentTime-alarmAt<3)return;alarmAt=musicAudio.currentTime;const o=musicAudio.createOscillator(),g=musicAudio.createGain(),t=musicAudio.currentTime;o.type='triangle';o.frequency.setValueAtTime(440,t);o.frequency.linearRampToValueAtTime(880,t+.6);o.frequency.linearRampToValueAtTime(440,t+1.2);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.4);o.connect(g).connect(musicAudio.destination);o.start();o.stop(t+1.4);o.onended=()=>{o.disconnect();g.disconnect();};}
+    function alarmSound(){if(style.quiet||quiet()||musicAudio.currentTime-alarmAt<3)return;alarmAt=musicAudio.currentTime;const o=musicAudio.createOscillator(),g=musicAudio.createGain(),t=musicAudio.currentTime;o.type='triangle';o.frequency.setValueAtTime(440,t);o.frequency.linearRampToValueAtTime(880,t+.6);o.frequency.linearRampToValueAtTime(440,t+1.2);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.4);o.connect(g).connect(musicAudio.destination);o.start();o.stop(t+1.4);o.onended=()=>{o.disconnect();g.disconnect();};}
     function startMusic(){if(musicAudio)return;if(ENDLESS&&!store.settings.sound)return;try{musicAudio=ctx.audio(new AudioContext());musicAudio.resume();}catch{return;}if(scare){const sg=musicAudio.createGain();sg.gain.value=1;sg.connect(musicAudio.destination);scare.attachAudio({ctx:musicAudio,dest:sg,rand:EL.mulberry32((run.seed^0xA3B1E)>>>0)});scare.setAmbience(store.settings.ambience);if(scareGate)scare.startAmbience();}ctx.interval(()=>{if(!LEVELS[state.level].handAuthored){const notes=[261.63,329.63,392,493.88,440,349.23,293.66,392];musicTone(notes[musicBeat%8],.65,.018);if(musicBeat%4===0)musicTone(notes[musicBeat%8]/2,1.5,.012,'triangle');musicBeat++;}},450);}
     ctx.on(viewport,'pointerdown',startMusic,{once:true});ctx.on(viewport,'keydown',startMusic,{once:true});
     // ---------------------------------------------------------------- 2026-10-03 dark-school sound, all synthesised
@@ -822,7 +822,7 @@ export default {
       return hallVerb = conv;
     }
     function childLaugh(layer, t0) {
-      if (quiet()) return;
+      if (style.quiet || quiet()) return;
       const a = musicAudio, t = t0 || a.currentTime + 0.03;
       const bus = a.createGain(); bus.gain.value = layer ? 0.55 : 1;
       const pan = a.createStereoPanner(), p0 = rnd() * 1.6 - 0.8; pan.pan.setValueAtTime(p0, t);
@@ -863,7 +863,7 @@ export default {
     }
     // ENDLESS creature cues (never muffled, never from rnd(): sound must not move the game's random stream): a tooth gnash, and a padded hand/knee step
     function teethSound(dist) {
-      if (quiet()) return;
+      if (style.quiet || quiet()) return;
       const a = musicAudio, prox = Math.max(0.3, Math.min(1, 1.3 - dist / 4)); let t = a.currentTime + 0.02;
       for (let i = 0, n = 3 + (Math.random() < 0.5 ? 1 : 0); i < n; i++) { noiseBurst(t, 0.03, 'bandpass', 3000 + Math.random() * 800, 2.5, 0.06 * prox, a.destination); noiseBurst(t + 0.004, 0.05, 'lowpass', 520, 0.7, 0.035 * prox, a.destination); t += 0.085 + Math.random() * 0.05; }
     }
@@ -904,7 +904,32 @@ export default {
         return true;
       } catch { return false; }
     })();
-    const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const captionEl=byId('ccCaption'),comfortKey='corgi-school-comfort-v1';
+    function loadComfort(){
+      if(ENDLESS)return store.settings;
+      try{return EL.cleanSettings(JSON.parse(localStorage.getItem(comfortKey)))}
+      catch{return EL.cleanSettings()}
+    }
+    let comfort=loadComfort(),style,REDUCED=false,cueLeft=0;
+    function applyComfort(settings){
+      comfort=EL.cleanSettings(settings);
+      style=SC.presentation(comfort,systemMotion.matches);
+      REDUCED=style.reduced;
+      cc.toggleAttribute('data-still',REDUCED);
+      cc.toggleAttribute('data-high',comfort.contrast);
+      cc.toggleAttribute('data-dim',style.mode!=='normal');
+      byId('ccPaws')?.style.setProperty('--pawdur',REDUCED?'0ms':'400ms');
+      if(!style.captions){captionEl.textContent='';cueLeft=0;}
+      scare?.setPresentation(style);
+    }
+    applyComfort(comfort);
+    if(systemMotion.addEventListener)ctx.on(systemMotion,'change',()=>applyComfort(comfort));
+    function cue(text,seconds=1.8){
+      if(!style.captions)return;
+      cueLeft=seconds;
+      if(captionEl.textContent!==text)captionEl.textContent=text;
+    }
 
     if (!glOK) { runFallback(); } else { runHunt3D(); }
 
@@ -1239,7 +1264,24 @@ export default {
         const WALL_H = 2.6;
         const collideRects = [];
         let levelGroup = new THREE.Group(); scene.add(levelGroup);
+        // Only these PointLights animate. Keeping the indices local to
+        // the current level avoids two full child scans per callback.
+        const deskLamps=[],schoolLamps=[];
+        function lightAt(light,intensity){if(light.intensity!==intensity)light.intensity=intensity;}
+        function tickLamps(now){
+          const t=now*.001;
+          for(const l of deskLamps){
+            const phase=(t+l.position.x)%5.3;
+            // A soft dip replaces the old abrupt blackout.
+            lightAt(l,REDUCED?.3:phase<.7?.48-.17*Math.sin(phase*Math.PI/.7):.48);
+          }
+          for(const l of schoolLamps){
+            const phase=(t+l.position.x*.17)%4.7;
+            lightAt(l,!REDUCED&&phase<.75?.006-.003*Math.sin(phase*Math.PI/.75):.006);
+          }
+        }
         function disposeLevel() {
+          deskLamps.length=schoolLamps.length=0;
           levelGroup.traverse(o => {
             if (o.geometry) levelExtras.add(o.geometry);
             for (const material of o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []) {
@@ -1533,7 +1575,7 @@ export default {
           // A zero-intensity light still occupies a Three.js lighting slot. The dark
           // school needs only its three desk lamps and the player's flashlight.
           if (!useHandAuthored) {
-            for (let lx = 1; lx <= DOOR_X - 2; lx += 5) { const l = new THREE.PointLight(corridorLight, bright ? 0.85 : 0.006, bright ? 9 : 1.2); l.position.set(lx, 2.4, 0); l.userData.schoolLamp=!bright; levelGroup.add(l); }
+            for (let lx = 1; lx <= DOOR_X - 2; lx += 5) { const l = new THREE.PointLight(corridorLight, bright ? 0.85 : 0.006, bright ? 9 : 1.2); l.position.set(lx, 2.4, 0); l.userData.schoolLamp=!bright; if(!bright)schoolLamps.push(l);levelGroup.add(l); }
           }
 
           if (crazy > 0) addSchoolPosters(DOOR_X, crazy);
@@ -1543,7 +1585,7 @@ export default {
 
           AREAS.forEach(a=>dressArea(a,useHandAuthored));
           if(bright)encloseOffice();
-          if(useHandAuthored){for(const a of AREAS){const lamp=new THREE.PointLight(0xc4b79b,.48,1.8,2);lamp.name="school-desk-pool";lamp.position.set(a.pagePos[0],1.45,a.pagePos[2]);lamp.userData.deskLamp=true;levelGroup.add(lamp);}}
+          if(useHandAuthored){for(const a of AREAS){const lamp=new THREE.PointLight(0xc4b79b,.48,1.8,2);lamp.name="school-desk-pool";lamp.position.set(a.pagePos[0],1.45,a.pagePos[2]);lamp.userData.deskLamp=true;deskLamps.push(lamp);levelGroup.add(lamp);}}
           const pages = LEVELS[idx].pages;
           DESKS = AREAS.map((a, i) => {
             const d = buildFurniture(useHandAuthored ? "desk" : "cubicle", pages[i].deskLabel, pages[i].deskDate);
@@ -2071,7 +2113,7 @@ export default {
         const applyFx = () => { fx = EL.perkEffects(run.traits); cc.dataset.catchRange = fx.catchRange.toFixed(2); };   // data-catch-range: the live hitbox, readable by probes
         const protect = () => { protectUntil = performance.now() + EL.BASE_GRACE_MS + fx.graceMs; };   // spawn, respawn, stand-down: finite, never renewed per frame
         // corner scare host contract: freeze (the frame's pause branch also carries ghost/visibility/protection stamps), clear input, then shift the rest and give a recovery window
-        scareHook.start = () => { scareShowing = true; stopInput(); };
+        scareHook.start = ({page}) => { scareShowing = true; stopInput();cue('✕ '+SC.PAGES[page].caption); };
         scareHook.end = ({ pausedMs, recoveryMs }) => {
           scareShowing = false; chase.nextSniffAt += pausedMs; chase.sniffT0 += pausedMs; scentAt += pausedMs; earsAt += pausedMs; chAt += pausedMs;
           protectUntil = Math.max(protectUntil, performance.now() + recoveryMs); stopInput(); persistRun();
@@ -2082,7 +2124,7 @@ export default {
         const holds = new Set(); let heldAt = 0;
         function holdGame(why) {
           if (!ENDLESS || holds.has(why)) return; holds.add(why); if (holds.size > 1) return;
-          heldAt = performance.now(); appPaused = true; audioHeld = true; stopInput(); scare.suspend(); scareGate = false;
+          heldAt = performance.now(); appPaused = true; audioHeld = true; stopInput(); scare.suspend();scare.pauseVisual(true); scareGate = false;
           try { musicAudio?.suspend(); } catch { /* closed */ } persistRun();
         }
         function releaseGame(why) {
@@ -2091,7 +2133,11 @@ export default {
           chase.nextSniffAt += ms; chase.sniffT0 += ms; scentAt += ms; earsAt += ms; chAt += ms; monsterVisibleAt += ms; protectUntil += ms; deskRead.t0 += ms; gnashUntil += ms; if (inspectSince) inspectSince += ms;
           if (ghost.active) ghost.t0 += ms; if (laughAt) laughAt += ms;
           const disk = EL.loadStore(localStorage); if (disk.best.section) store.settings = disk.settings;   // the menu may have changed sound / ambience / look
+          applyComfort(store.settings);
+          scare.pauseVisual(false);
           applySound();
+          last=performance.now();
+          queueFrame();
         }
         function applySound() {   // master toggle first; the ambience slider scales only the ambience bus
           audioHeld = !store.settings.sound;
@@ -2100,10 +2146,37 @@ export default {
           scare.setAmbience(store.settings.ambience);
         }
         if (ENDLESS) {
+          ctx.on(cc,'cc:settings',({detail})=>{
+            store.settings=EL.cleanSettings({...store.settings,...detail});
+            applyComfort(store.settings);
+            if(!appPaused)applySound();
+          });
           ctx.on(cc, "cc:pause", () => holdGame("app")); ctx.on(cc, "cc:resume", () => releaseGame("app"));
           ctx.on(document, "visibilitychange", () => { if (document.hidden) holdGame("hidden"); else releaseGame("hidden"); });
         }
         gl.extra.push({ dispose() { scare?.dispose(); } });
+        if(!ENDLESS){
+          const trigger=byId('ccComfort'),dialog=byId('ccComfortDialog');
+          trigger.hidden=false;
+          byId('ccComfortFields').replaceChildren(SC.comfortFields(comfort,(key,value)=>{
+            applyComfort({...comfort,[key]:value});
+            // Keep the finite game separate from endless saves and rewards.
+            try{
+              const {scares,motion,quietStartles,captions,contrast}=comfort;
+              localStorage.setItem(comfortKey,JSON.stringify({scares,motion,quietStartles,captions,contrast}));
+            }catch{ /* this visit still uses the selected options */ }
+          }));
+          ctx.on(trigger,'pointerdown',e=>e.stopPropagation());
+          ctx.on(trigger,'click',()=>{
+            if(!hunting()||caught||transitioning||roomCut||deskRead.phase!=='idle')return;
+            stopInput();overlayOpen=true;dialog.showModal();
+          });
+          ctx.on(dialog,'pointerdown',e=>e.stopPropagation());
+          ctx.on(dialog,'keydown',e=>e.stopPropagation());
+          ctx.on(byId('ccComfortDone'),'click',()=>dialog.close());
+          ctx.on(dialog,'close',()=>{overlayOpen=false;stopInput()});
+          gl.extra.push({dispose(){if(dialog.open)dialog.close()}});
+        }
 
         // ---- LOCKERS (section 3 on, v2 hall). Rules in corgi-locker.mjs (LK); this draws, animates, routes and plays them.
         // The dog is never a target while she is in one; every endless health loss asks damageOk() at the moment it applies.
@@ -2353,7 +2426,7 @@ export default {
           if (ES.decor) buildDecor(ES.decor); else AREAS.forEach(a => dressArea(a, dark));   // v2: pieces come from the validated layout (outside the walking lane); a saved v1 section keeps its old props
           buildLockers();
           const pages = LEVELS[idx].pages;
-          if (dark) ES.objectives.forEach(o => { const l = new THREE.PointLight(0xc4b79b, 0.48, 1.8, 2); l.name = "school-desk-pool"; l.position.set(o.pagePos[0], 1.45, o.pagePos[2]); l.userData.deskLamp = true; levelGroup.add(l); });   // a small local pool at each paper desk
+          if (dark) ES.objectives.forEach(o => { const l = new THREE.PointLight(0xc4b79b, 0.48, 1.8, 2); l.name = "school-desk-pool"; l.position.set(o.pagePos[0], 1.45, o.pagePos[2]); l.userData.deskLamp = true;deskLamps.push(l);levelGroup.add(l); });   // a small local pool at each paper desk
           DESKS = ES.objectives.map((o, i) => {
             const d = buildFurniture(dark ? "desk" : "cubicle", pages[i].deskLabel, pages[i].deskDate);
             d.position.set(o.pagePos[0], 0, o.pagePos[2]); d.rotation.y = o.deskYaw; levelGroup.add(d);
@@ -2541,7 +2614,7 @@ export default {
         // found. deskRead is the one state machine for it; data-reading (set on the <article>) is what the kill
         // paths below check to suspend while the dog's back is to the hall. Yaw locks toward the desk itself
         // (PAGE_POS[i], which now sits on the desktop) rather than a separate authored point.
-        const RISE_MS = REDUCED ? 150 : 700, STAND_MS = 400;
+        const STAND_MS = 400;
         const deskRead = { phase: "idle", t0: 0, i: -1, baseYaw: 0, faceYaw: 0 };
         const pawsEl = byId("ccPaws");
         pawsEl.style.setProperty("--pawdur", REDUCED ? "0ms" : "400ms");
@@ -2819,18 +2892,22 @@ export default {
         let secs = 0; ctx.interval(() => { if (hunting()) { secs++; const m = String(Math.floor(secs / 60)).padStart(2, "0"), s = String(secs % 60).padStart(2, "0"); tcEl.textContent = `${m}:${s}`; } }, 1000);
 
         let doorSeen = false;
-        let last = performance.now();
+        let last = performance.now(),pendingFrame=false;
+        function queueFrame(){
+          if(!pendingFrame&&!appPaused&&gl&&session===mine){
+            pendingFrame=true;ctx.frame(frame);
+          }
+        }
         function frame(now) {
+          pendingFrame=false;
           // unmounted: stop before touching the scene. ctx cancels the pending frame as well, so this guard
           // is the belt to that braces - what it actually prevents is a frame already in flight when
           // unmount() ran from rendering into a disposed renderer.
-          if (!gl || session !== mine) return;
-          const dt = Math.min(50, now - last) / 1000; last = now;
+          if (!gl || session !== mine || appPaused) return;
+          const dt = Math.max(0, Math.min(50, now - last)) / 1000; last = now;
           heartVisual?.render(now, state.lives, heartCortisol);
           if (ENDLESS) { const g = !document.hidden && hunting() && !caught && !transitioning && !audioHeld; if (g !== scareGate) { scareGate = g; if (g) scare.resume(); else scare.suspend(); } }
-          if(tickBreakRoom(now)){ctx.frame(frame);return;}
-          levelGroup.children.forEach(l=>{if(l.userData.deskLamp)l.intensity=REDUCED?.3:((now*.001+l.position.x)%5.3<.25?.015:.48);});
-          if(!REDUCED) levelGroup.children.forEach(l=>{if(l.userData.schoolLamp)l.intensity=((now*.001+l.position.x*.17)%4.7<.22)?0:.006;});
+          if(tickBreakRoom(now)){queueFrame();return;}
 
           // C035: the hall is not up, so the hall does not run. Everything below this line IS the world --
           // movement, stamina, the camera, the flashlight battery, page pickups, the door, the monster's
@@ -2841,16 +2918,17 @@ export default {
           // flight when the book went up would snap straight to its endpoint the moment it came down, and
           // monsterVisibleAt is the 600ms no-spawn-kill grace, which reading the paper must not burn through.
           // This is the same freeze the watched-dead-on branch below already performs on ghost.t0.
-          if (appPaused) { ctx.frame(frame); return; }   // ENDLESS hold: nothing in the hall moves; releaseGame() shifts every deadline by the held time
           if (!hunting() || caught || scareShowing) {
             if (!useBtn.hidden) useBtn.hidden = true;
             if (ghost.active) ghost.t0 += dt * 1000;
             if (monster.visible) monsterVisibleAt += dt * 1000;
             if (ENDLESS && protectUntil > now) protectUntil += dt * 1000;   // a pause neither spends nor refills protection
-            ctx.frame(frame);
+            queueFrame();
             return;
           }
 
+          tickLamps(now);
+          cueLeft=Math.max(0,cueLeft-dt);
           // movement
           let mx = 0, mz = 0;
           if (keys.w || keys.arrowup) mz -= 1; if (keys.s || keys.arrowdown) mz += 1;
@@ -2882,7 +2960,7 @@ export default {
 
           let camY = EYE_H + (mlen > 0.05 && !REDUCED ? Math.abs(Math.sin(now / 130)) * 0.02 : 0), camPitch = player.pitch, camYaw = player.yaw;
           if (deskRead.phase === "rising" || deskRead.phase === "standing") {
-            const rising = deskRead.phase === "rising", dur = (rising ? RISE_MS : STAND_MS) * (ENDLESS ? fx.readTime : 1);
+            const rising = deskRead.phase === "rising", dur = (rising ? (REDUCED ? 150 : 700) : STAND_MS) * (ENDLESS ? fx.readTime : 1);
             const p = Math.min(1, (now - deskRead.t0) / dur), e = 1 - Math.pow(1 - p, 3);
             const y0 = rising ? EYE_H : 0.95, y1 = rising ? 0.95 : EYE_H;
             const pitch0 = rising ? 0 : 0.44, pitch1 = rising ? 0.44 : 0;
@@ -2987,7 +3065,7 @@ export default {
           if (finalPages && canOpenBackDoor(state) && deskRead.phase === 'idle') {
             const distance = Math.hypot(player.x - finalPages.position.x, player.z - finalPages.position.z);
             if (distance < 2.5) { anyPrompt = true; promptEl.textContent = 'THE FINAL PAGES. COME CLOSER.'; promptEl.classList.add('show'); }
-            if (distance < 1.15) { finalPages.visible = false; startDreamEnding(); ctx.frame(frame); return; }
+            if (distance < 1.15) { finalPages.visible = false; startDreamEnding(); queueFrame(); return; }
           }
 
           // monster. OFFICE: slides while off-frame or at the edge, holds still when watched dead-on (this only
@@ -3049,6 +3127,12 @@ export default {
             if (!talkLine || now - talkPickedAt > 4500) { const lines = LEVELS[state.level].handAuthored ? SCHOOL_LINES : DEADLINE_LINES; talkLine = lines[Math.floor(rnd() * lines.length)]; talkPickedAt = now; }
             anyPrompt = true; promptEl.textContent = talkLine; promptEl.classList.add("show");
           }
+          if(style.captions&&cueLeft===0){
+            const dx=monster.position.x-player.x,dz=monster.position.z-player.z;
+            const audible=monster.visible&&monsterDist<7&&!lockerHeld;
+            const next=audible?SC.proximity(dx,dz,lookFx,lookFz,monsterDist):'';
+            if(captionEl.textContent!==next)captionEl.textContent=next;
+          }
           lobbyTick(lookFx, lookFz);   // optional office actions; hidden whenever the hall is paused
           if (!anyPrompt) promptEl.classList.remove("show");
 
@@ -3069,7 +3153,7 @@ export default {
             if(staticIntensity>.3)alarmSound();
             vhsGrain.style.opacity = mobileRender ? .12 : effectCap===.5?.12:Math.min(1,0.35+staticIntensity*.4);
             vhsScan.style.opacity = mobileRender ? .16 : effectCap===.5?.1:Math.min(1,0.3+staticIntensity*.3);
-            if (staticIntensity > 0.03) {
+            if (!REDUCED && style.mode!=='text' && staticIntensity > 0.03) {
               // Preserve the danger cue and its game timing; refresh only its noise
               // texture at 12 Hz on phones instead of generating it every frame.
               if (!mobileRender || now - lastStaticDraw >= 1000 / 12) { drawStaticNoise(); lastStaticDraw = now; }
@@ -3095,7 +3179,7 @@ export default {
 
           if (ENDLESS) endlessTick(now, monsterDist);
           renderer.render(scene, camera);
-          ctx.frame(frame);
+          queueFrame();
         }
         // 2026-10-03: the giggle scheduler. Only in the dark school, while hunting, not reading, not in a cutscene.
         // First one 3-6s after she can move; then 7-16s apart, tightening to 4-9s once two pages are found.
@@ -3106,12 +3190,12 @@ export default {
           const now = performance.now(), n = state.found[state.level].filter(Boolean).length;
           if (!laughAt) { laughAt = now + 3000 + rnd() * 3000; return; }
           if (now < laughAt) return;
-          childLaugh(); laughAt = now + (n >= 2 ? 4000 + rnd() * 5000 : 7000 + rnd() * 9000);
+          cue('◇ A child laughs down the hall.');childLaugh(); laughAt = now + (n >= 2 ? 4000 + rnd() * 5000 : 7000 + rnd() * 9000);
         }, 400);
         buildLevel(state.level); buildLevelTail(state.level);
         if (MODE === 'public' && state.dreamPhase === 'ending') startDreamEnding();
         if (ENDLESS) endlessResume();
-        ctx.frame(frame);
+        queueFrame();
       }).catch(err => {
         if (session !== mine) return;
         console.error("[cc] three.js failed to load", err);
