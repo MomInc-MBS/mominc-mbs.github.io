@@ -36,15 +36,17 @@ export function mountChase({root,panel}){
   window.addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);fit();
   function show(text){if(saying===text&&!say.hidden)return;saying=text;const sr=document.createElement('span');sr.className='ar-sr';sr.textContent=text;const room=Math.min(innerWidth,root.clientWidth||innerWidth)-24,h=innerWidth<420?34:44;let art=clayText(text,h);const w=parseFloat(art.style.width);if(w>room)art=clayText(text,h*room/w);say.replaceChildren(art,sr);say.hidden=false;say.classList.remove('ar-say-pop');void say.offsetWidth;say.classList.add('ar-say-pop');}
   function hide(){clearTimeout(hideTimer);say.hidden=true;saying='';}
-  function chatter(on){clearTimeout(popTimer);if(!on)return;popTimer=setTimeout(()=>{line=(line+1+Math.floor(Math.random()*3))%LINES.length;show(LINES[line]);clearTimeout(hideTimer);hideTimer=setTimeout(()=>{hide();chatter(true);},2000+Math.random()*2000);},6000+Math.random()*4000);}
+  let quietRun=false;
+  function chatter(on){clearTimeout(popTimer);if(!on||document.hidden||quietRun)return;popTimer=setTimeout(()=>{line=(line+1+Math.floor(Math.random()*3))%LINES.length;show(LINES[line]);clearTimeout(hideTimer);hideTimer=setTimeout(()=>{hide();chatter(true);},2000+Math.random()*2000);},6000+Math.random()*4000);}
   function lunging(mode){clearTimeout(lungeTimer);lunge.className='ar-coach-lunge '+(mode?'ar-lunge-'+mode:'');lunge.hidden=!mode;big.coach.roll(!!mode);root.classList.toggle('ar-coach-in',!!mode);if(mode==='hit')lungeTimer=setTimeout(()=>lunging(''),1300);}
   return {phase(state){
     const playing=root.classList.contains('ar-playing'),question=state.phase==='question'||state.phase==='feedback'&&state.from==='question',up=playing&&(state.phase==='tap'||question);
     root.dataset.phase=state.phase;root.classList.toggle('ar-phone-up',up);root.classList.toggle('ar-question-up',playing&&question);
     root.classList.remove('ar-junction-mode');if(up)root.classList.remove('ar-maze-mode');
     const target=!playing||up?phone:card;if(panel.parentNode!==target)target.append(panel);
-    card.hidden=!playing||up||state.phase==='run';hud.hidden=!playing||['plan','complete','win'].includes(state.phase);panel.scrollTop=0;fit();
+    card.hidden=!playing||up||state.phase==='run';hud.hidden=!playing||['plan','complete','win'].includes(state.phase);panel.scrollTop=0;card.scrollTop=0;fit();
     const hit=playing&&state.phase==='feedback'&&!state.good&&state.from!=='question',caught=playing&&state.phase==='caught';
+    quietRun=false;
     const beat=state.phase+'|'+state.from+'|'+state.mistakes+'|'+playing;
     if(beat!==lastBeat){lastBeat=beat;
       card.classList.toggle('ar-after-lunge',hit||caught);
@@ -53,6 +55,8 @@ export function mountChase({root,panel}){
       else{lunging('');hide();chatter(playing&&['tap','run'].includes(state.phase));}
     }
   },update(state,run){
+    const quiet=!!(state.phase==='run'&&(run?.paused||run?.status==='choosing'));
+    if(quiet!==quietRun){quietRun=quiet;hide();chatter(!quiet&&state.phase==='run');}
     const pressure=chasePressure(state,run),value=Math.round(pressure*100);
     if(value!==lastPressure){lastPressure=value;coach.coach.pressure(pressure);hud.style.setProperty('--coach-x',(5+pressure*83)+'%');hud.style.setProperty('--danger',value+'%');track.setAttribute('aria-valuenow',value);track.setAttribute('aria-valuetext',(3-state.mistakes)+' chances left; Coach is '+value+' percent of the way to you');}
     const text=state.phase==='tap'?'DISTANCE +'+Math.round((state.boost||0)*18)+'m':state.mistakes>=3?'COACH HAS YOU':state.mistakes===2?'LAST CHANCE · COACH IS CLOSE':(3-state.mistakes)+' CHANCES · KEEP YOUR DISTANCE';

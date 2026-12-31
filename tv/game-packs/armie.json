@@ -479,8 +479,8 @@
     },
     {
       "url": "/tv/assets/armie-intro/chase-ui.mjs",
-      "revision": "54cc8ae1c680a7b3fc7a9d4526b5bff877264b31",
-      "bytes": 8623
+      "revision": "2d73db893cfe6370cbbd269563bca0d3da667b1c",
+      "bytes": 8877
     },
     {
       "url": "/tv/assets/armie-intro/coach-3d.mjs",
@@ -519,8 +519,8 @@
     },
     {
       "url": "/tv/assets/armie-intro/game-scene.js",
-      "revision": "7f4171c146086e92590539da1f597012fe01562f",
-      "bytes": 4261
+      "revision": "19f596114e911b6e48af7be752ed363c3f6397ba",
+      "bytes": 4889
     },
     {
       "url": "/tv/assets/armie-intro/game-screen.png",
@@ -559,13 +559,13 @@
     },
     {
       "url": "/tv/assets/armie-intro/maze-ui.css",
-      "revision": "24c6bbe51fbd691f2e96ab9816e43090d298c243",
-      "bytes": 10580
+      "revision": "fbef611c8f9f6c9029e528e2a6c71bae15980be7",
+      "bytes": 13827
     },
     {
       "url": "/tv/assets/armie-intro/maze-ui.mjs",
-      "revision": "d5ebea3fb976325a9908e4f5ee5b68a78977fe17",
-      "bytes": 4213
+      "revision": "7a8d933291be77f795f418c45288a13b7f81b257",
+      "bytes": 10529
     },
     {
       "url": "/tv/assets/armie-intro/models/coach-hand.glb",
@@ -1194,8 +1194,8 @@
     },
     {
       "url": "/tv/channels/armie.html",
-      "revision": "04ec168e9630bb62e3aa7a15bed3234c19b2b5a4",
-      "bytes": 32076949
+      "revision": "29d67b58ee8963beecc3cedec38d803d8ce73b06",
+      "bytes": 32081121
     },
     {
       "url": "/tv/channels/corgi-dream.mjs",
@@ -1411,5 +1411,5 @@
   "fontStyles": [
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap"
   ],
-  "version": "3f2427f49b1e70c7e0c9"
+  "version": "890d236adfc094718455"
 }

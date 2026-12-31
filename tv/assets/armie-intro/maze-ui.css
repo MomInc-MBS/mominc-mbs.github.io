@@ -82,3 +82,34 @@
 #ar.ar-in-lab .ar-coach-say,#ar.ar-in-lab .ar-coach-lunge,#ar:not(.ar-playing) .ar-coach-say,#ar:not(.ar-playing) .ar-coach-lunge{display:none!important}
 /* Tap phase: keep room for the Coach dialogue strip above the phone (fixed, so SPRINT never jumps under a finger). */
 #ar.ar-playing.ar-phone-up[data-phase="tap"] .ar-phone{top:calc(var(--ar-viewport-top,0px) + 118px)!important;max-height:calc(var(--ar-viewport-height,100dvh) - 134px)!important}
+
+/* The controls sit outside the perspective phone. Keep the running tape and
+   tunnel signs exposed and allow the compact briefing to scroll independently. */
+#ar .ar-stage-card{max-height:calc(var(--ar-viewport-height,100dvh) - 132px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+#ar.ar-playing .ar-stage-card button,#ar .ar-pad-choice,#ar .ar-answer-list button{min-height:44px}
+#ar .ar-pad-choice{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:10px 12px;margin:8px 0;border:1px solid #b590c2;border-radius:6px;color:#f9e8cd;background:#291a32;font:bold 13px/1.25 monospace}
+#ar .ar-pad-choice[aria-pressed=true]{color:#201123;background:#bce6c5}
+#ar .ar-guide-list{margin:8px 0 12px;padding:0;display:grid;gap:6px;list-style:none;font:14px/1.32 monospace;color:#ffeccc}
+#ar .ar-guide-list b{color:#bce6c5}
+#ar .ar-run-buttons,#ar .ar-run-toggle{position:absolute;z-index:15;right:max(10px,env(safe-area-inset-right));top:calc(var(--ar-viewport-height,100dvh) - 62px - env(safe-area-inset-bottom))}
+#ar .ar-run-buttons{display:flex;gap:5px;width:min(330px,calc(100% - 84px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+#ar .ar-run-key,#ar .ar-run-toggle{box-sizing:border-box;flex:1;min-width:44px;min-height:50px;padding:3px 1px;box-shadow:0 3px 0 #0d0711;border:1px solid #d8b37c;border-radius:7px;background:#21162bf2;color:#ffe8c6;font:bold 12px/1.12 monospace;letter-spacing:0;touch-action:manipulation}
+#ar .ar-run-key span{display:block;color:#bbf2e0;font-size:20px}
+#ar .ar-run-key:active,#ar .ar-run-toggle:active{color:#19111a;background:#c2e9cc;transform:translateY(2px)}
+#ar .ar-run-toggle{padding-inline:12px}
+#ar .ar-maze-pause{left:max(12px,env(safe-area-inset-left))}
+#ar .ar-run-notice{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(68px + env(safe-area-inset-top));z-index:21;width:max-content;max-width:calc(100% - 128px - env(safe-area-inset-right) - env(safe-area-inset-left));color:#ffebcb;background:#211529eb;border-left:3px solid #bce6c5;padding:6px 10px;pointer-events:none;font:700 14px/1.2 monospace;text-align:center}
+#ar .ar-run-notice:empty{opacity:0}
+#ar .ar-run-notice:focus{outline:0}
+#ar .ar-run-buttons[hidden],#ar .ar-run-toggle[hidden]{display:none!important}
+#ar .ar-run-buttons button:focus-visible,#ar .ar-maze-pause:focus-visible,#ar .ar-run-toggle:focus-visible,#ar .ar-pad-choice:focus-visible{outline:3px solid #eeffff;outline-offset:2px}
+#ar.ar-run-paused .ar-chase-player,#ar.ar-run-paused .ar-speed-streaks,#ar.ar-run-paused .ar-last-life-tint{animation-play-state:paused!important}
+@media(max-height:440px){
+ #ar .ar-stage-card .ar-guide-list{font-size:13px}
+ #ar .ar-run-notice{top:58px;font-size:12px;padding:4px 7px}
+}
+
+#ar .ar-run-notice[data-now]:not([data-now=""])::after{content:attr(data-now);display:block;font-size:15px;color:#bce6c5}
+#ar .ar-guide-list+button,#ar .ar-pad-choice{cursor:pointer}
+#ar.ar-playing .ar-stage-card .ar-secondary{display:block;width:100%;margin-top:8px;min-height:44px;color:#f4e4c6;background:#302238;border:1px solid #8b7764}
+#ar .ar-pad-choice,#ar .ar-stage-card button,#ar .ar-answer-list button{white-space:normal}

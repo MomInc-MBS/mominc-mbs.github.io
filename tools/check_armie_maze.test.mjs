@@ -93,3 +93,56 @@ test('three different junctions each offer left, straight and right with one war
  assert.equal(DIRECTIONS.length,3);assert.deepEqual(ROUTES.map(r=>r.correct),[0,1,2]);
  const signs=new Set();for(const route of ROUTES){assert.equal(route.doors.length,3);route.doors.forEach((door,i)=>{const text=door.join(' ');assert.ok(!signs.has(text));signs.add(text);assert.match(text,i===route.correct?/GET OUT|KEEP RUNNING|DO NOT LOOK BACK/:/MOM|LOVE|LOVED/);});}
 });
+
+import {restoreCheckpoint,runNotice} from '../tv/assets/armie-intro/maze-ui.mjs';
+test('384 original maze runs across refresh rates, sprint strength and assistance still reach the right exit',()=>{
+  let finished=0;
+  for(let seed=0;seed<24;seed++)for(const fps of [20,30,60,120])for(const assisted of [true,false])for(const boost of [0,1]){
+    const run=createRun(seed,assisted,boost);
+    for(let i=0;i<fps*40&&run.status!=='complete';i++){act(run);step(run,1/fps);}
+    assert.equal(run.status,'complete',JSON.stringify({seed,fps,assisted,boost}));
+    finished++;
+  }
+  assert.equal(finished,384);
+});
+test('hazard notices name movement, lane, fork and pause without relying on color',()=>{
+  for(const [kind,label] of [['grid','grid'],['platform','platform'],['pit','side ledge']]){
+    const run=at(kind);assert.ok(runNotice(run).includes(label));
+    run.status='choosing';assert.match(runNotice(run),/straight/);
+    run.paused=true;assert.match(runNotice(run),/Paused/);
+  }
+});
+const base={version:2,hall:1,style:'gym',level:1,timing:0,mistakes:1};
+const restore=extra=>restoreCheckpoint({...base,...extra},{
+  fresh:()=>({quiz:0,moves:[],answers:[],rejected:[]}),styles:[['gym']],
+  levels:['Beginner','Intermediate','Advanced'],questionFor,routes:ROUTES
+});
+function answer(hall,slot){
+  const [question,opts,good]=questionFor(base.level,hall,slot);
+  return {hall,slot,question,answer:opts[good],correct:false};
+}
+test('legacy and damaged saves can never enter an unrendered or unsolvable phase',()=>{
+  for(const phase of ['direction','tap','run']){
+    const s=restore({phase,answers:[answer(0,0),null,answer(0,1),answer(0,1)],moves:[{hall:1,direction:0}]});
+    assert.equal(s.phase,'ready');assert.equal(s.hall,1);assert.equal(s.answers.length,2);
+    assert.ok(s.answers.every(a=>a.correct));assert.equal(s.timing,0);assert.equal(s.moves.length,1);
+  }
+  for(const input of [{level:23},{style:'foreign'},{hall:1.5},{version:1},{phase:'other'}])
+    assert.equal(restore({phase:'ready',...input}),null);
+  const bad=restore({phase:'feedback',from:'question',quiz:2,next:'win',good:true,answers:{},timing:-1,rejected:'0'});
+  assert.deepEqual([bad.phase,bad.quiz,bad.timing,bad.next,bad.rejected],['question',0,3000,undefined,[]]);
+  assert.equal(restore({phase:'feedback',from:'run',good:false,next:'win'}).next,'run');
+  assert.equal(restore({phase:'tap',mistakes:6}).phase,'caught');
+});
+test('canonical quiz slots, wrong answer exclusions and feedback targets survive a restart',()=>{
+  const first=answer(1,0),second=answer(1,1),good=questionFor(1,1,1)[2],wrong=(good+1)%3;
+  const raw={phase:'feedback',from:'question',good:false,next:'win',quiz:1,answers:[first],
+    rejected:[wrong,wrong,-1,good,null,999]};
+  const s=restore(raw);
+  assert.deepEqual([s.phase,s.quiz,s.next,s.rejected],['feedback',1,'question',[wrong]]);
+  const ready=restore({...raw,good:true,quiz:0});
+  assert.equal(ready.next,'nextQuestion');
+  const solved=restore({...raw,good:true,answers:[first,second]});
+  assert.equal(solved.next,'nextHall');
+  assert.equal(restore({...raw,answers:[{...first,question:'unknown'}]}).phase,'question');
+});
