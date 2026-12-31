@@ -1,21 +1,19 @@
-"""Throwaway driver for the 2026-10-03 corgi refresh: humanoid crawling villain, quarter-speed chase, a real
-break-room door, and synthesised laughter. Modelled on drive_corgi.py but rooted at THIS worktree.
-
-Headless setup known to work: the download gate fails on a local http.server so it is bypassed by an init script,
-and SwiftShader provides WebGL. window.__corgi is the channel's probe hook (door, chase, monster, player).
-
-  python tools/drive_corgi_refresh.py
+"""Local full-pack checks for School Hunt. Save screenshots in CORGI_SHOTS.
+The public route uses the actual loader with system fonts. Shorten walks with
+the existing player probe, use real input for actions, books and transitions.
+Restricted-mode checks run only in a disposable local no-account fixture.
 """
 import functools, math, os, threading, time
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-OUT = os.path.join(ROOT, "tools", "shots")
+OUT = os.environ.get("CORGI_SHOTS", os.path.join(ROOT, "tools", "shots"))
 os.makedirs(OUT, exist_ok=True)
 
 
 class _Quiet(SimpleHTTPRequestHandler):
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".js":"text/javascript", ".mjs":"text/javascript"}
     def log_message(self, *a): pass
 
 
@@ -23,7 +21,6 @@ _srv = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(_Quiet, directory
 threading.Thread(target=_srv.serve_forever, daemon=True).start()
 BASE = "http://127.0.0.1:%d" % _srv.server_address[1]
 
-BYPASS = "window.MBS_LOAD={prepare:()=>Promise.resolve(),finish(){document.documentElement.removeAttribute('data-game-loading');},failed(){},ready:Promise.resolve()};"
 AUDIO = """window.__audioLog=[];(function(){const A=window.AudioContext;
 const c=A.prototype.createConvolver;A.prototype.createConvolver=function(){window.__audioLog.push('convolver');return c.apply(this,arguments)};
 const p=A.prototype.createStereoPanner;A.prototype.createStereoPanner=function(){window.__audioLog.push('panner');return p.apply(this,arguments)};})();"""
@@ -54,17 +51,36 @@ def wait_for(page, expr, timeout=20000):
 
 errs = []
 with sync_playwright() as pw:
-    b = pw.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
-    c = b.new_context(viewport={"width": 1440, "height": 900})
-    c.add_init_script(BYPASS)
+    b = pw.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"])
+    def context(touch=False, live=False):
+        ctx = b.new_context(viewport={"width": 390 if touch else 800, "height": 740 if touch else 560},
+                            has_touch=touch, is_mobile=touch, service_workers="allow")
+        def offline(route):
+            url = route.request.url
+            if url.startswith(BASE+"/"):
+                if live and url == BASE+"/play/corgi/":
+                    with open(os.path.join(ROOT,"play","corgi","index.html"), encoding="utf-8") as html:
+                        local=html.read().replace('data-mode="public"','data-mode="live"')
+                    return route.fulfill(body=local, content_type="text/html")
+                return route.continue_()
+            if url.startswith("https://fonts.googleapis.com/"):
+                return route.fulfill(content_type="text/css", headers={"Access-Control-Allow-Origin":"*"}, body="/* local fonts */")
+            return route.abort()
+        ctx.route("**/*",offline)
+        return ctx
+
+    c = context()
     c.add_init_script(AUDIO)
     pg = c.new_page()
     pg.on("pageerror", lambda e: errs.append(str(e)))
+    pg.on("console",lambda m: print("browser:",m.text[:100]) if m.type=="error" and "ERR_FAILED" not in m.text else None)
     pg.goto(BASE + "/play/corgi/", wait_until="load")
-    check(wait_for(pg, "() => window.__corgi", 30000), "window.__corgi appears")
+    if not wait_for(pg, "() => window.__corgi", 90000):
+        raise RuntimeError([pg.locator('body').inner_text()[:300],errs])
+    check(pg.evaluate("() => !document.documentElement.hasAttribute('data-game-loading')"), "real pack released")
     pg.evaluate("s => localStorage.setItem('mbs-corgi-school-v3', JSON.stringify(%s))" % SAVE, None)
     pg.reload(wait_until="load")
-    check(wait_for(pg, "() => window.__corgi && window.__corgi.level === 0 && document.querySelector('#cc').dataset.view === 'hunt'", 30000),
+    check(wait_for(pg, "() => window.__corgi && window.__corgi.level === 0 && document.querySelector('#cc').dataset.view === 'hunt'", 60000),
           "reloaded into public level 0, hunt view")
     pg.wait_for_timeout(1500)
     vp = pg.locator("#ccViewport")
@@ -157,7 +173,149 @@ with sync_playwright() as pw:
     got = wait_for(pg, "() => window.__audioLog.includes('convolver') && window.__audioLog.includes('panner')", 20000)
     log = pg.evaluate("() => window.__audioLog")
     check(got, "convolver and stereo panner created in the dark level (log: %d convolver, %d panner)" % (log.count("convolver"), log.count("panner")))
-    c.close(); b.close()
+    def read_pages(p, touch):
+        for j in range(3):
+            p.evaluate("""j => {
+                const g=__corgi,q=g.pages[j],school=g.level===1||document.querySelector('#cc').dataset.mode==='live';
+                const x=q.x+(school?(j===1?.43:-.43):0), z=q.z+.755;
+                Object.assign(g.player,{x,z,yaw:Math.atan2(x-q.x,z-q.z),pitch:0});
+            }""",j)
+            check(wait_for(p,"() => __corgi.deskRead.phase==='held'"), f"read page {j+1}")
+            p.locator("#ccBackHunt").tap() if touch else p.locator("#ccBackHunt").press("Enter")
+            check(wait_for(p,"() => __corgi.deskRead.phase==='idle'"), "resume after paper")
 
+    def ending(p, touch):
+        check(wait_for(p,"() => __corgi.doorOpen"),"back door opened after three drawings")
+        p.evaluate("""() => { const g=__corgi,q=g.finalPages;
+            Object.assign(g.player,{x:q.x-.91,z:q.z,yaw:-Math.PI/2,pitch:0}); }""")
+        check(wait_for(p,"() => __corgi.transition==='dream-message'"),"final papers lead back to break room")
+        button=p.locator("#ccTransition button")
+        button.tap() if touch else button.press("Enter")
+        check(wait_for(p,"() => __corgi.level===0&&__corgi.dreamPhase==='done'&&!__corgi.school"),"dream resolved, actions cleared")
+
+    def investigate(p, i, touch=False):
+        point=p.evaluate("""i => {
+            const g=__corgi,q=g.school.stations[i];
+            Object.assign(g.player,{x:q.x+1.33*Math.sin(q.yaw),z:q.z+1.33*Math.cos(q.yaw),yaw:q.yaw,pitch:.23});
+            return q;
+        }""",i)
+        action=p.locator("button.cc-use").first
+        check(wait_for(p,"() => {const el=document.querySelector('button.cc-use');return el&&!el.hidden&&!el.disabled}"),f"{point['kind']} in reach")
+        if i==2 and p.evaluate("() => __corgi.school.beam"):
+            p.locator("#ccFlashBtn").tap() if touch else p.keyboard.press("f")
+        if i==2:
+            action.tap() if touch else p.keyboard.press("e")
+            check(wait_for(p,"() => __corgi.school.beam && !__corgi.school.kind"),"drawing needs the beam first")
+        check(p.evaluate("""() => {
+            const boxes=Array.from(document.querySelectorAll('#ccReadBtn,#ccFlashBtn,button.cc-use,#ccJoy,#ccSprintBtn'))
+              .filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect());
+            return boxes.every((b,i)=>b.width>=44 && b.height>=44 && b.left>=0 && b.right<=innerWidth &&
+              boxes.every((c,j)=>j===i||b.right<=c.left||b.left>=c.right||b.top>=c.bottom||b.bottom<=c.top));
+        }"""),"controls remain distinct at full target size")
+        shot(p,point["kind"]+("-touch" if touch else "")+"-ready.png")
+        before=p.evaluate("() => __corgi.monster.position.toArray()")
+        action.tap() if touch else p.keyboard.press("e")
+        check(wait_for(p,"() => !!__corgi.school?.kind"),f"pressed {point['kind']}")
+        s=p.evaluate("() => __corgi.school")
+        check(s and s["kind"]==point["kind"] and s["cool"][i]>0,"one decision committed")
+        print("  status", s, flush=True)
+        p.wait_for_timeout(750)
+        after=p.evaluate("() => __corgi.monster.position.toArray()")
+        if i==0:
+            goal=s["goal"]
+            check(goal and math.dist([before[0],before[2]],[goal["x"],goal["z"]]) >
+                       math.dist([after[0],after[2]],[goal["x"],goal["z"]]),"real chaser moves along bell route")
+            p.keyboard.press("r")
+            check(wait_for(p,"() => document.querySelector('#cc').dataset.view==='book'"),"book opened")
+            frozen=p.evaluate("() => __corgi.school.seconds")
+            p.wait_for_timeout(500)
+            check(frozen==p.evaluate("() => __corgi.school.seconds"),"lure clock is parked during reading")
+            p.locator("#ccBackHunt").press("Enter")
+        if i==1:
+            check(math.dist(before,after)<.12 and p.evaluate("() => __corgi.school.angle<-.8"),"open panel stops pursuit")
+        if i==2:
+            check(p.evaluate("() => __corgi.school.trail&&__corgi.school.route?.length>=3"),"floor route shown through the wing")
+        shot(p,point["kind"]+("-touch" if touch else "")+"-active.png")
+        if i==2:
+            p.evaluate("() => Object.assign(__corgi.player,{x:26,z:7.3,yaw:Math.PI/2,pitch:-.2})")
+            p.wait_for_timeout(320)
+            shot(p,("touch-" if touch else "")+"door-route.png")
+            p.evaluate("() => Object.assign(__corgi.player,{x:25.45,z:7.15,yaw:Math.PI,pitch:.2})")
+            check(wait_for(p,"() => !document.querySelector('button.cc-use').hidden"),"button returns when facing clue")
+            return
+        check(wait_for(p,"() => __corgi.school&&!__corgi.school.kind",65000),"playable duration expired")
+        p.keyboard.press("e")
+        check(p.evaluate("() => !__corgi.school.kind"),"cooldown blocks repeat")
+
+    print("4. KEYBOARD · SCHOOL DECISIONS")
+    # Reset the probe to the hall, safely away from the portrait test.
+    pg.evaluate("() => __corgi.monster.position.set(21,0,0)")
+    for i in range(3):
+        investigate(pg,i)
+    read_pages(pg, False)
+    ending(pg, False)
+    c.close()
+    print("5. TOUCH · NO OPTIONAL ACTIONS")
+    def open_local(touch=True, live=False, chapter=None):
+        c=context(touch, live)
+        if chapter is not None:
+            c.add_init_script("localStorage.setItem('mbs-corgi-school-v3',JSON.stringify(" + chapter + "));")
+        p=c.new_page()
+        p.on("pageerror",lambda e: errs.append(str(e)))
+        p.goto(BASE+"/play/corgi/",wait_until="load")
+        if not wait_for(p,"() => window.__corgi&&!document.documentElement.hasAttribute('data-game-loading')",90000):
+            raise RuntimeError([p.locator("body").inner_text()[:200], errs])
+        return c,p
+
+    def walk_out(p,touch):
+        p.evaluate("""() => {const g=__corgi;Object.assign(g.player,{x:g.doorX-1.45,z:0,yaw:-Math.PI/2,pitch:0});}""")
+        check(wait_for(p,"() => __corgi.doorOpen"),"three pages open the office")
+        if touch:
+            stick=p.locator("#ccJoy").bounding_box()
+            p.touchscreen.tap(stick["x"]+stick["width"]*.5,stick["y"]+stick["height"]*.16)
+        else:
+            p.keyboard.down("w")
+        check(wait_for(p,"() => __corgi.transition==='enter'"),"movement crosses the open threshold")
+        if not touch:
+            p.keyboard.up("w")
+        check(wait_for(p,"() => __corgi.transition==='wake'"),"arrived in school")
+        p.locator("#ccTransition button").tap() if touch else p.keyboard.press("f")
+        check(wait_for(p,"() => __corgi.school&&!__corgi.transition"),"school ready, encounters optional")
+
+    c,p=open_local()
+    read_pages(p,True)
+    walk_out(p,True)
+    read_pages(p,True)
+    check(p.evaluate("() => __corgi.school.cool.every(n=>n===0)"),"all six papers without optional actions")
+    ending(p,True)
+    c.close()
+
+    print("6. TOUCH · INTERRUPTION")
+    start=SAVE.replace("level:0","level:1")
+    c,p=open_local(chapter=start)
+    p.evaluate("() => __corgi.player.yaw=Math.PI/2")
+    check(wait_for(p,"() => __corgi.chase.active",40000),"natural opener landed")
+    investigate(p,2,True)
+    hit=p.locator("button.cc-use").first.bounding_box()
+    check(hit and hit["height"]>=44 and hit["width"]>=44,"touch target is at least 44 pixels")
+    p.evaluate("() => {const g=__corgi;g.monster.position.set(g.player.x+.25,0,g.player.z)}")
+    check(wait_for(p,"() => __corgi.lives===2&&!__corgi.school"),"death interrupted active route and cost one paper heart")
+    p.locator(".school-death button").tap()
+    check(wait_for(p,"() => __corgi.level===0&&!__corgi.school"),"office reset after capture")
+    c.close()
+
+    print("7. LIVE · LOCAL INERT FIXTURE")
+    c,p=open_local(touch=False,live=True)
+    check(p.evaluate("""() => document.querySelector('#cc').dataset.mode==='live'&&
+        !__corgi.school&&__corgi.level===0&&__corgi.monster.name==='school-monster'"""),"restricted mode retains its original first school")
+    read_pages(p,False)
+    p.evaluate("() => {const g=__corgi;Object.assign(g.player,{x:g.doorX-1.1,z:0,yaw:-Math.PI/2})}")
+    p.keyboard.down("w")
+    check(wait_for(p,"() => __corgi.level===1&&!__corgi.school"),"restricted branch continues to its own second level")
+    p.keyboard.up("w")
+    check(p.evaluate("() => !document.documentElement.dataset.api && !document.documentElement.dataset.missionId"),"no mission, account or redemption API")
+    c.close()
+    b.close()
 print("uncaught page errors:", errs[:6] if errs else "none")
-print("OVERALL:", "PASS" if ok else "FAIL")
+print("OVERALL:", "PASS" if ok and not errs else "FAIL")
+raise SystemExit(0 if ok and not errs else 1)

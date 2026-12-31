@@ -1228,9 +1228,14 @@
       "bytes": 23247
     },
     {
+      "url": "/tv/channels/corgi-school.mjs",
+      "revision": "62bfaf98ce03647f18f8841c3dd7957ed7e78f14",
+      "bytes": 3933
+    },
+    {
       "url": "/tv/channels/corgi.js",
-      "revision": "8c84ae9898413f9adc592375a006a5a7c7dc8497",
-      "bytes": 265420
+      "revision": "20d26f9b349dd363b8ce191171cdd4a86e8aef05",
+      "bytes": 280415
     },
     {
       "url": "/tv/channels/fuel-label.mjs",
@@ -1401,5 +1406,5 @@
   "fontStyles": [
     "https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Zilla+Slab:wght@700&family=Barlow+Condensed:wght@500;600&family=VT323&family=Anton&family=Rubik+Dirt&family=Rock+Salt&family=Special+Elite&family=Archivo+Black&family=Pacifico&family=Nunito:wght@600;800&display=swap"
   ],
-  "version": "a1365b9e6eea57693d72"
+  "version": "175e3c9d93e34b20907a"
 }

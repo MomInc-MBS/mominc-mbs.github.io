@@ -65,6 +65,7 @@ import { createPaperHearts, schoolCortisol, heartbeatBpm } from "./corgi-hearts.
 import * as EL from "./corgi-endless.mjs";
 import * as SC from "./corgi-scare.mjs";
 import * as LK from "./corgi-locker.mjs";
+import * as SH from "./corgi-school.mjs";
 
 const THREE_URL = "/tv/assets/armie-intro/vendor/three.module.js";
 
@@ -1281,6 +1282,7 @@ export default {
           }
         }
         function disposeLevel() {
+          schoolClear();
           deskLamps.length=schoolLamps.length=0;
           levelGroup.traverse(o => {
             if (o.geometry) levelExtras.add(o.geometry);
@@ -1785,6 +1787,7 @@ export default {
           if (caught || transitioning) return;
           if (ENDLESS && !damageOk(performance.now())) return;   // the one eligibility check, at application time (locker states, protection)
           caught = true;
+          schoolClear();
           burstEl.classList.remove('go'); void burstEl.offsetWidth; burstEl.classList.add('go');
           monster.visible = false; ghost.active = false; creep.active = false;
           if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
@@ -1891,6 +1894,7 @@ export default {
             light.position.set(end - 1.6, 1.7, 0); levelGroup.add(light);
           }
           player.x = 1.0; player.z = 0; player.yaw = -Math.PI / 2; player.pitch = 0;
+          if (!ENDLESS && MODE==="public" && LEVELS[idx].handAuthored)schoolBuild();
           if (ENDLESS) { protect(); scare.step(player.x, player.z, true); }
           // 2026-10-03: in the dark school this opener is the monster's ONLY introduction now (no ambient haunts follow
           // it), so if the dog is still on the wake screen when it fires it waits, rather than being skipped as before.
@@ -1939,7 +1943,13 @@ export default {
         }
         function tickChase(now, dt, centered, onscreen) {
           const c = chase, mp = monster.position;
-          const goal = ENDLESS ? lockerGoal() : null;   // a locker encounter (or a hidden dog) steers him; the dog is not a target then
+          const signal=SH.pursuit(school,mp);
+          if(signal){
+            c.sniffing=false;
+            if(signal.hold)return;
+            if(signal.alert)c.nextSniffAt=Math.max(c.nextSniffAt,now+350);
+          }
+          const goal = ENDLESS ? lockerGoal() : signal?.x!=null?signal:null;   // a locker encounter (or a hidden dog) steers him; the dog is not a target then
           if (goal) centered = false;                   // watching through the slit never freezes a committed inspection/pass
           if (goal && goal.hold) { if (!goal.patrol) lockerInspect(now, dt); else c.sniffing = false; return; }
           if (centered) {   // watched dead-on: he freezes and stares (pose is held by poseCrawl)
@@ -2057,6 +2067,250 @@ export default {
           }
           return false;
         }
+        // Layered ink on small sheets. Each texture, mesh and material lives under
+        // levelGroup and goes through disposeLevel. No canvas work in the loop.
+        function inkCard(width,height,draw) {
+          const c=document.createElement('canvas'); c.width=width;c.height=height;
+          const x=c.getContext('2d'); x.lineCap=x.lineJoin='round';
+          draw(x);
+          const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
+          return new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false,alphaTest:.02});
+        }
+        function card(group,mat,w,h,x,y,z,angle=0){
+          const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
+          m.rotation.y=angle;m.position.set(x,y,z);group.add(m);return m;
+        }
+        function strokeInk(g,color,w,...xy) {
+          g.beginPath();g.strokeStyle=color;g.lineWidth=w;
+          for(let i=0;i<xy.length;i+=2)g.lineTo(xy[i],xy[i+1]);g.stroke();
+        }
+        function inkOval(g,color,x,y,w,h,angle=0) {
+          g.beginPath();g.ellipse(x,y,w,h,angle,0,Math.PI*2);g.fillStyle=color;g.fill();
+        }
+        function crawlerInk(g) {
+          // An erased school photograph, overprinted with too many hands.
+          const umber='#1c1015',coal='#09070a',bone='#ffe0af';
+          for(let side of [-1,1]){
+            g.save();g.translate(128,0);g.scale(side,1);
+            for(let i=0;i<3;i++){
+              const a=32+i*18,b=36+i*13,y=96-i*15;
+              strokeInk(g,umber,11,10,62,a,b,a+30,y-8,a+38,y);
+              strokeInk(g,coal,7,10,63,a,b+2,a+30,y-6,a+38,y);
+              for(let j=0;j<4;j++)strokeInk(g,coal,3,a+35,y-5+j*2,a+42+j*2,y+2,a+46+j*2,y+10-j*5);
+            }
+            g.restore();
+          }
+          inkOval(g,coal,126,58,37,43,-.12);
+          inkOval(g,'#796050',128,57,27,38,.13);
+          for(let i=0;i<18;i++)strokeInk(g,'#2d1e23',1.4,105+i*2,23,121+i*1.5,53);
+          inkOval(g,coal,117,52,12,10,-.38);inkOval(g,coal,142,47,10,14,.31);
+          inkOval(g,bone,118,52,2.5,3);inkOval(g,bone,143,47,2,2);
+          inkOval(g,coal,130,80,19,24,-.1);
+          for(let i=0;i<8;i++)strokeInk(g,'#d0a683',2,117+3.5*i,65,120+2.9*i,72+5*Math.sin(i*3.9));
+          for(let i=0;i<5;i++)strokeInk(g,umber,1.7,120+i*5,91,116+i*5,114-8*Math.cos(i*2.5));
+        }
+        function handInk(g){
+          inkOval(g,'#761c0d',64,87,30,32,-.22);
+          for(let i=0;i<5;i++){
+            const start=29+i*16,end=14+i*22,tip=7+(i-2)**2*8;
+            strokeInk(g,'#86261d',10,start,82,start-3,55,end,tip);
+            strokeInk(g,'#d69478',1.8,start+3,70,start,53,end+3,tip+1);
+            strokeInk(g,'#552024',1.8,start+4,87,start+11,115+7*Math.cos(i*4));
+          }
+          strokeInk(g,'#da9c80',2,43,84,53,78,74,74);
+        }
+        function schoolNote(title,detail,emblem) {
+          return inkCard(256,176,g=>{
+            g.fillStyle='#d4be93';g.fillRect(5,4,246,165);
+            for(let i=0;i<16;i++)strokeInk(g,'#998166',.8,9,14+i*10,248,13+i*10);
+            for(let i=0;i<80;i++)strokeInk(g,'#60432e',1.6,7+(i*73)%240,i%2?165:7,10+(i*73)%239,i%2?169-i%9:10+i%5);
+            g.fillStyle='#41151a';g.textAlign='center';g.font='900 26px Georgia';g.fillText(title,128,37,226);
+            g.font='900 19px sans-serif';g.fillText(detail,128,148,224);
+            if(emblem==='bell'){
+              // A palm with an ear pressed into the ink.
+              g.save();g.translate(90,34);g.scale(.56,.70);handInk(g);g.restore();
+              inkOval(g,'#290f0e',127,93,10,15,.2);inkOval(g,'#ce9d71',127,91,6,9,.2);
+              for(let side of [-1,1])for(let i=0;i<3;i++){
+                const x=128+side*(42+i*18);
+                strokeInk(g,'#581214',3,x,53,x+side*9,77,x,111);
+              }
+            }else if(emblem==='panel'){
+              for(const center of [78,178]){
+                inkOval(g,'#5f3227',center,84,39,22,-.1);
+                inkOval(g,'#f5d9ad',center,85,33,14,-.1);
+                inkOval(g,'#251012',center+2,85,13,15);inkOval(g,'#ffeed1',center+5,81,3,3);
+                for(let j=0;j<6;j++)strokeInk(g,'#6c1617',2,center-20+j*8,100,center-24+j*8,110+11*Math.sin(j*4));
+              }
+              strokeInk(g,'#8b1218',8,40,115,213,53);
+            }
+            else{
+              strokeInk(g,'#6d191d',8,52,104,124,58,190,104,159,100,169,80);
+              strokeInk(g,'#211416',6,85,82,91,118,166,118,171,90);
+              for(let j=0;j<4;j++)inkOval(g,'#211416',108+j*14,93+Math.sin(j*7)*8,5,8);
+            }
+          });
+        }
+        function mountedProp(p){
+          const g=new THREE.Group();g.position.set(p.x,0,p.z);g.rotation.y=p.yaw;
+          g.name='cc-'+p.kind;levelGroup.add(g);return g;
+        }
+        let school=null,schoolArt=null;
+        function schoolBuild() {
+          school=SH.createSchool(AREAS,collideRects,DOOR_X);
+          const [bell,panel,drawing]=SH.STATIONS.map(mountedProp);
+          const dark=new THREE.MeshBasicMaterial({color:0x3f2520});
+          const brass=new THREE.MeshBasicMaterial({color:0xc89e51});
+          const solid=(g,geo,mat,x,y,z)=>{
+            const part=new THREE.Mesh(geo,mat);part.position.set(x,y,z);g.add(part);return part;
+          };
+          const box=(g,w,h,d,mat,x,y,z)=>solid(g,new THREE.BoxGeometry(w,h,d),mat,x,y,z);
+          card(bell,schoolNote('OFFICE BELL','IT FOLLOWS SOUND','bell'),.70,.48,0,.93,0);
+          box(bell,.56,.045,.28,caseMat,0,.37,.03);
+          box(bell,.36,.05,.24,dark,0,.42,.04);
+          const dome=solid(bell,new THREE.SphereGeometry(.16,14,8,0,Math.PI*2,0,Math.PI/2),brass,0,.45,.04);
+          solid(bell,new THREE.CylinderGeometry(.063,.035,.055,10),dark,0,.62,.04);
+          // A shallow folding desk. The lid pivots up to uncover the chalk.
+          box(panel,1.02,.06,.28,caseMat,0,.53,0);
+          for(const side of [-1,1])box(panel,.06,.54,.12,caseMat,side*.44,.27,.01);
+          card(panel,schoolNote('DON’T LOOK','FOUR SECONDS','panel'),.86,.59,0,.87,.013);
+          const hinge=new THREE.Group();hinge.position.set(0,1.20,.03);panel.add(hinge);
+          box(hinge,.94,.63,.03,caseMat,0,-.321,0);
+          const glass=new THREE.MeshBasicMaterial({color:0x807b73});
+          box(hinge,.86,.53,.025,glass,0,-.31,.027);
+          const ink=inkCard(256,128,crawlerInk);
+          const reflection=card(hinge,ink,.73,.41,0,-.325,.047);
+          card(hinge,inkCard(256,128,g=>{
+            for(const [x,y] of [[33,9],[116,0],[219,101],[242,22],[95,127]])
+              strokeInk(g,'#f0e4c7',1.6,128,58,141+(x-128)*.27,67+(y-58)*.53,x,y);
+            strokeInk(g,'#4a1412',4,12,106,106,98,155,109,240,82);
+          }),.84,.53,0,-.31,.051);
+          const under=card(panel,ink,.84,.42,0,.23,.04);
+          // The child's map answers the beam. Marks only appear on swept,
+          // walkable segments. They stop at walls and never promise immunity.
+          card(drawing,schoolNote('WAY TO THE DOOR','LIGHT SHOWS THE WAY','house'),.94,.65,0,.78,0);
+          const stain=inkCard(256,128,g=>{
+            // Small chalk figures reach out of the doorway when illuminated.
+            for(let i=0;i<3;i++){
+              const x=82+i*44,h=[46,20,37][i],r=10+i;
+              strokeInk(g,'#250e0e',7,x,h+8,x,95,x+9,117);
+              strokeInk(g,'#250e0e',5,x,94,x-12,115);
+              strokeInk(g,'#571313',5,x-23,h+1,x,h+29,x+21,h+2);
+              inkOval(g,'#260c0b',x,h,r,13);
+              inkOval(g,'#e7bc85',x-3,h,1.5,2);inkOval(g,'#e7bc85',x+3,h,1.5,2);
+            }
+            for(const x of [42,206])for(let j=0;j<5;j++)strokeInk(g,'#752020',2,x-10+j*4,42,x-14+j*5,71,x-13+j*4,95-j*4);
+          });
+          const bruise=card(drawing,stain,.78,.34,0,.775,.016);
+          const trail=new THREE.Group();levelGroup.add(trail);trail.visible=false;
+          const arrow=inkCard(128,128,g=>{
+            strokeInk(g,'#a6482b',19,17,70,63,22,111,70);
+            strokeInk(g,'#ffdd8f',10,17,70,63,22,111,70);
+            strokeInk(g,'#ffdd8f',9,64,23,64,107);
+          });
+          const route=school.route||[];
+          for(let i=1;i<route.length;i++){
+            const [x,z]=route[i-1],dx=route[i][0]-x,dz=route[i][1]-z,n=Math.ceil(Math.hypot(dx,dz)/1.18);
+            for(let j=0;j<n;j++){
+              const a=card(trail,arrow,.48,.48,x+dx*j/n,.009,z+dz*j/n);
+              a.rotation.set(-Math.PI/2,0,Math.atan2(-dx,-dz));
+            }
+          }
+          const print=inkCard(128,128,handInk);
+          const prints=school.doors.map(d=>Array.from({length:5},(_,i)=>{
+            const m=card(levelGroup,print,.31,.37,d.x+(i%2?.18:-.18),.008,(3.32-.45*i)*d.side);
+            m.rotation.set(-Math.PI/2,0,(d.side<0?Math.PI:0)+(i%2?.34:-.18));m.visible=false;
+            return m;
+          }));
+          schoolArt={bell,panel,drawing,dome,hinge,reflection,under,bruise,trail,prints,lag:0,ink,arrow};
+        }
+        const encounterLine=byId('ccEncounter');
+        function contextLine(message=''){
+          if(encounterLine.textContent!==message)encounterLine.textContent=message;
+        }
+        function schoolClear() {
+          if(!school)return;
+          school=schoolArt=null;contextLine();cueLeft=0;captionEl.textContent='';
+          useBtn.hidden=true;useBtn.disabled=false;delete cc.dataset.decision;
+        }
+        function canDecide(){
+          if(!hunting()||transitioning||roomCut||caught||scareShowing||document.hidden||
+             deskRead.phase!=='idle'||cc.hasAttribute('data-reading')||Math.hypot(player.x-DOOR_X,player.z)<2.5)return false;
+          for(const po of pageObjs)if(po&&Math.hypot(po.sprite.position.x-player.x,po.sprite.position.z-player.z)<1.7)return false;
+          return true;
+        }
+        function canSeeProp(x,z){return !lobbyBlocked(player.x,player.z,x,z,false);}
+        function schoolPick(){
+          return canDecide()?SH.faceStation(SH.STATIONS,player.x,player.z,-Math.sin(player.yaw),-Math.cos(player.yaw),canSeeProp):null;
+        }
+        function chooseSchool(){
+          const p=schoolPick();
+          if(!p||!chase.active||!monster.visible||school.remaining||school.cool[SH.STATIONS.indexOf(p)])return;
+          if(p.kind==='drawing'&&!flashOn){
+            setFlash(true);
+            cue(flashOn?'◇ Ink in the beam. Read it to trace the route.':'◇ Let the battery recover.');return;
+          }
+          if(!SH.activate(school,p,flashOn,monster.position)){
+            cue('◉ No clear path to the bell. Wait for him to turn.');return;
+          }
+          const msg=p.kind==='bell'?'◉ He follows the bell. Get out of his path.':
+            p.kind==='panel'?'▣ The mirror caught him. Move now.':'◇ Follow the arrows. He won’t pause to sniff.';
+          cue(msg,3);
+          if(!style.quiet&&!quiet()){
+            if(p.kind==='bell')musicTone(848,.55,.04);
+            else if(p.kind==='panel')doorCreak();
+            else noiseBurst(musicAudio.currentTime,.42,'bandpass',920,1,.026,musicAudio.destination);
+          }
+          schoolPrompt();
+        }
+        function schoolPrompt(){
+          const p=schoolPick();
+          const tag=school.kind==='bell'?'◉ Following bell':school.kind==='panel'?'▣ Held still':'◇ Door trail · alert';
+          contextLine(school.kind&&canDecide()?tag+' · '+Math.ceil(school.remaining)+'s':'');
+          useBtn.hidden=!p;
+          cc.toggleAttribute('data-decision',!!p||!!school.kind);
+          if(!p)return;
+          const wait=school.cool[SH.STATIONS.indexOf(p)]||school.remaining;
+          useBtn.disabled=!chase.active||!monster.visible||wait>0;
+          const label=p.symbol+' '+(!chase.active||!monster.visible?'Wait for him':wait?'Wait '+Math.ceil(wait)+'s':
+            p.kind==='drawing'&&!flashOn?'Shine light':p.title)+' [E]';
+          if(useBtn.textContent!==label)useBtn.textContent=label;
+        }
+        function schoolTick(dt,fx,fz){
+          if(!school||!hunting()||document.hidden||caught||transitioning||roomCut||
+             deskRead.phase!=='idle'||cc.hasAttribute('data-reading'))return;
+          const s=school,a=schoolArt,head=monster.userData.rig?.head;
+          SH.tick(s,dt,chase.active&&monster.visible?monster.position:null);
+          const near=g=>Math.hypot(g.position.x-player.x,g.position.z-player.z)<8;
+          a.bell.visible=near(a.bell);a.panel.visible=near(a.panel);a.drawing.visible=near(a.drawing);
+          const target=s.kind==='panel'?-1.43:0;
+          a.hinge.rotation.x=REDUCED?target:a.hinge.rotation.x+(target-a.hinge.rotation.x)*Math.min(1,dt*6);
+          a.dome.rotation.x=!REDUCED&&s.kind==='bell'?Math.sin(s.clock*14)*.095:0;
+          const turn=Math.sin(monster.rotation.y+(head?.rotation.y||0));
+          a.lag+=(turn-a.lag)*(1-Math.exp(-dt*2));
+          a.reflection.position.x=REDUCED?0:.078*a.lag;
+          a.reflection.scale.x=REDUCED?1:.86+.25*Math.abs(turn-a.lag);
+          if(a.panel.visible){
+            const dx=a.panel.position.x-player.x,dz=a.panel.position.z-player.z;
+            const lit=flashOn&&(dx*fx+dz*fz)>.82*Math.hypot(dx,dz)&&canSeeProp(a.panel.position.x,a.panel.position.z);
+            const retreat=lit?-.09:.08;
+            a.under.position.z=REDUCED?retreat:a.under.position.z+(retreat-a.under.position.z)*Math.min(1,dt*9);
+            a.under.scale.y=lit?.46:1;
+            a.under.position.x=REDUCED||lit?0:.093*Math.sin(3.2*s.clock);
+          }
+          a.bruise.visible=flashOn||s.kind==='drawing';a.trail.visible=s.kind==='drawing';
+          if(a.trail.visible)a.arrow.opacity=Math.min(1,s.remaining,13-s.remaining);
+          for(let i=0;i<s.doors.length;i++){
+            const count=SH.visiblePrints(s,s.doors[i]);
+            for(let j=0;j<5;j++)a.prints[i][j].visible=j<count;
+          }
+        }
+        function schoolStatus(){
+          if(!school)return null;
+          const s=school,a=schoolArt;
+          return {stations:SH.STATIONS,kind:s.kind,seconds:s.remaining,cool:[...s.cool],goal:SH.pursuit({...s},monster.position),
+            route:s.route?.map(p=>[...p]),trail:a.trail.visible,angle:a.hinge.rotation.x,prints:a.prints.map(row=>row.filter(m=>m.visible).length),
+            reflection:a.reflection.position.x,crawl:a.under.position.z,beam:flashOn};
+        }
         function lobbyPick(lookFx, lookFz) {
           if (!(MODE === "public" && state.level === 0 && deskRead.phase === "idle" && !roomCut && !caught && !transitioning && hunting())) return null;
           let best = null;
@@ -2071,7 +2325,8 @@ export default {
           return best;
         }
         function lobbyUse() {
-          const now = performance.now(), t = lobbyTarget;
+          if(school){chooseSchool();return;}
+          const now=performance.now(),t=lobbyPick(-Math.sin(player.yaw),-Math.cos(player.yaw));
           if (!t || now < lobbyBusy) return;
           lobbyBusy = now + 1200;   // one activation per press; holding or double-tapping cannot stack
           startMusic();
@@ -2098,6 +2353,7 @@ export default {
         ctx.on(useBtn, "pointerdown", e => e.stopPropagation());
         ctx.on(useBtn, "click", lobbyUse);
         function lobbyTick(lookFx, lookFz) {
+          if(school){schoolPrompt();return;}
           lobbyTarget = lobbyPick(lookFx, lookFz);
           const show = !!lobbyTarget;
           if (useBtn.hidden === show) useBtn.hidden = !show;
@@ -2640,7 +2896,7 @@ export default {
         // on every level transition. Never written to by game code; changes no behaviour. Removed in unmount():
         // it closes over THIS mount's player and level state, and left behind it would answer questions about,
         // and let a driver move, a school that is no longer in the document.
-        window.__corgi = { player, deskRead, get desks() { return DESKS.length; }, get level() { return state.level; }, get doorLabel() { return LEVELS[state.level].doorLabel; }, get transition(){return roomCut?.stage||null;}, get battery(){return battery;}, get lives(){return state.lives;}, get dreamPhase(){return state.dreamPhase;}, get doorX(){return DOOR_X;}, get doorOpen(){return doorOpen;}, get pages(){return PAGE_POS.map(p=>({x:p.x,z:p.z}));}, get finalPages(){return finalPages?.position.clone()||null;}, get monster(){return monster;}, get door(){return doorLeaf;}, get chase(){return {active:chase.active,speed:chase.speed,stuckFor:chase.stuckFor};}, get camera(){return roomCut?.camera||camera;} };
+        window.__corgi = { player, deskRead, get desks() { return DESKS.length; }, get level() { return state.level; }, get doorLabel() { return LEVELS[state.level].doorLabel; }, get transition(){return roomCut?.stage||null;}, get battery(){return battery;}, get lives(){return state.lives;}, get dreamPhase(){return state.dreamPhase;}, get doorX(){return DOOR_X;}, get doorOpen(){return doorOpen;}, get pages(){return PAGE_POS.map(p=>({x:p.x,z:p.z}));}, get finalPages(){return finalPages?.position.clone()||null;}, get monster(){return monster;}, get door(){return doorLeaf;}, get school(){return schoolStatus();}, get chase(){return {active:chase.active,speed:chase.speed,stuckFor:chase.stuckFor};}, get camera(){return roomCut?.camera||camera;} };
         if (ENDLESS) window.__corgi.endless = endlessApi();
         // 0901 corner-trap fix. Root cause, found live by logging position + blocked() every frame while
         // scripting a diagonal hold into three different corners: the old test expanded each wall's AABB by R
@@ -2728,7 +2984,7 @@ export default {
         ctx.on(window, "keydown", e => { if (!hunting() || caught) return;
           if (roomCut) { if (e.key.toLowerCase() === 'f' && roomCut.stage === 'wake') leaveCut(); return; }
           keys[e.key.toLowerCase()] = true;
-          if (e.key.toLowerCase() === "f") {if(roomCut?.stage==='wake')leaveCut();else setFlash(!flashOn);} if (e.key.toLowerCase() === "r" && !ENDLESS) showBook(); if (e.key.toLowerCase() === "e") { lobbyUse(); if (ENDLESS) lockerAct(); } });
+          if (e.key.toLowerCase() === "f") {if(roomCut?.stage==='wake')leaveCut();else setFlash(!flashOn);} if (e.key.toLowerCase() === "r" && !ENDLESS) showBook(); if (!e.repeat && e.key.toLowerCase() === "e") { if (ENDLESS) lockerAct(); else lobbyUse(); } });
         ctx.on(window, "keyup", e => keys[e.key.toLowerCase()] = false);
 
         function resize() {
@@ -3071,6 +3327,7 @@ export default {
           // monster. OFFICE: slides while off-frame or at the edge, holds still when watched dead-on (this only
           // changes whether the existing slide is allowed to progress). DARK SCHOOL (handAuthored, 2026-10-03): after his
           // opening appearance he CHASES at CHASE_SPEED -- see tickChase -- and still freezes when watched dead-on.
+          if(school)schoolTick(dt,lookFx,lookFz);
           let monsterOnscreen = false, monsterCentered = false, monsterDist = 99;
           if (monster.visible) {
             if (!monsterWasVisible) monsterVisibleAt = now;
@@ -3112,7 +3369,9 @@ export default {
                 monster.position.x += cdx / cd * step; monster.position.z += cdz / cd * step;
               }
               monster.lookAt(player.x, monster.position.y, player.z);
-            } else if (chase.active) tickChase(now, dt, monsterCentered, monsterOnscreen);
+            } else if (chase.active && (!school||(!document.hidden&&!transitioning&&deskRead.phase==='idle'&&!cc.hasAttribute('data-reading')))) {
+              tickChase(now, dt, monsterCentered, monsterOnscreen);
+            }
             if (LEVELS[state.level].handAuthored) poseCrawl(now, dt, monsterCentered);
             // touch-range kill: visible at least 600ms (no spawn-kills), close enough -- he can take you from
             // behind, whether or not you're facing him. Static-maxout kill is the other path, below. LIVE ONLY --

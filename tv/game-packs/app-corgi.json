@@ -123,14 +123,19 @@
       "bytes": 23247
     },
     {
+      "url": "/tv/channels/corgi-school.mjs",
+      "revision": "62bfaf98ce03647f18f8841c3dd7957ed7e78f14",
+      "bytes": 3933
+    },
+    {
       "url": "/tv/channels/corgi.html",
-      "revision": "cfa3b2bc7d270673392f5f0148c20aa933ae5190",
-      "bytes": 53875
+      "revision": "46f4b82e0f8a9917ec632c8786d9554c3c95b525",
+      "bytes": 54885
     },
     {
       "url": "/tv/channels/corgi.js",
-      "revision": "8c84ae9898413f9adc592375a006a5a7c7dc8497",
-      "bytes": 265420
+      "revision": "20d26f9b349dd363b8ce191171cdd4a86e8aef05",
+      "bytes": 280415
     },
     {
       "url": "/tv/game-loader.js",
@@ -144,5 +149,5 @@
     }
   ],
   "fontStyles": [],
-  "version": "d6a535f8f8a91d96b57b"
+  "version": "9fa43034e74226f2858f"
 }
